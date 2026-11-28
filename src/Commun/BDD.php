@@ -9,9 +9,9 @@ abstract class BDD {
             $port = 5432;
             $dbname = 'codeshelf_db';
             $username = 'postgres';
-            $password = 'pgsql_root';
+            $password = 'psql_pass';
 
-            $dsn = sprintf('pgsql:host=%s;port=$d;dbname=%s');
+            $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s', $host, $port, $dbname);
 
             self::$pdo = new PDO($dsn, $username, $password);
             self::$pdo->setAttribute(PDO::ATTR_ERRMODE,
