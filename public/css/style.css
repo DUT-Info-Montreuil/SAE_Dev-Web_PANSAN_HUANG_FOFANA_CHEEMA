@@ -1,0 +1,226 @@
+/* || PARAMETRES PAR DÉFAUT || */
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter';
+    font-size: 1.15rem;
+    background-color: white;
+}
+
+ul {
+    list-style-type: none;
+}
+
+a {
+    display: block;
+    text-decoration: none;
+    color: black;
+}
+
+input, button, textarea, hr {
+    border: 0;
+    outline: 0;
+}
+
+input, button, textarea {
+    font-family: inherit;
+    background-color: transparent;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 400;
+    src: 
+    url('../fonts/Inter-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 600;
+    src: 
+    url('../fonts/Inter-Bold.woff2') format('woff2');
+}
+
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  src:
+    local("JetBrains Mono"),
+    url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+
+
+/* Nav */
+
+header {
+    padding: 1.3rem 0;
+    background-color: #f1f5f9;
+}
+
+
+.nav-header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.nav-header-main .nav-header-contact {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-header-connexion {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    display: block;
+    padding: 0.9rem 2rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: 500;
+}
+
+.nav-header-connexion .sign-up {
+    background-color: #4b34be;
+    color: white;
+    transition: opacity .4s;
+}
+
+.nav-header-connexion .sign-up:hover {
+    opacity: 0.8;
+}
+
+.nav-header-connexion .sign-in {
+    border: 1px solid #107510;
+    transition: background-color .5s, color .3s;
+}
+
+.nav-header-connexion .sign-in:hover {
+    background-color: #107510;
+    color: white;
+}
+
+.nav-header-connexion .log-out {
+    border: 1px solid white;
+    background-color: #000000;
+    color: white;
+    transition: all .4s;
+}
+
+.nav-header-connexion .log-out:hover {
+    border-color: black;
+    background-color: #f1f5f9;
+    color: black;
+}
+
+.nav-header-main form {
+    flex: 1 1 500px;
+    max-width: 600px;
+}
+
+.search-bar-ressources {
+    position: relative;
+    border-radius: 30px;
+    border: 2.5px solid #dbe3f0;
+    background-color: white;
+    transition: border-color .3s;
+}
+
+.search-bar-ressources:has(input:focus) {
+    border-color: rgb(24, 22, 22);
+}
+
+.search-bar-input {
+    font-size: 1.05em;
+    width: 88%;
+    padding: 1.05rem;
+    border: 0;
+    border-radius: 30px;
+    outline: none;
+}
+
+.search-bar-ressources:has(.search-bar-input:focus), .search-bar-input:focus {
+    background-color: rgba(245, 245, 246, 0.823);
+}
+
+.search-bar-ressources button {
+    font-size: 1rem;
+    padding: 1.02rem;
+    position: absolute;
+    top: 50%;
+    right: 3px;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: color .3s, background-color .5s;
+}
+
+.search-bar-input:focus + button {
+    color: white;
+    background-color: rgb(24, 22, 22);
+}
+
+/* Ressources */
+.container-ressources {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.container-ressources .home-title-welcome {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.container-ressources .ressource-card {
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    background-color: #F5F8FB;
+    margin-bottom: 40px;
+    box-shadow:  0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ressource-card .ressource-card-title {
+    font-weight: 600;
+    color: #107510;
+    font-size: 2rem;
+    margin: 40px 0;
+}
+
+.ressource-card-author-name,
+.ressource-card-description{
+    margin: 20px 0;
+}
+
+.ressource-card .ressource-card-code {
+    padding: 1rem 2rem;
+    background-color: #334155;
+    color: #E2E8F0;
+    border-radius: 20px;
+}
+
+.ressource-card .result-ressource-code {
+    font-family: 'JetBrains Mono';
+}
+
+.ressource-card-options .btn-copy {
+    margin-top: 20px;
+    cursor: pointer;
+    color: white;
+    background-color: #107510;
+    transition: opacity .2s;
+}
+
+.ressource-card-options .btn-copy:hover {
+    opacity: .7;
+}
