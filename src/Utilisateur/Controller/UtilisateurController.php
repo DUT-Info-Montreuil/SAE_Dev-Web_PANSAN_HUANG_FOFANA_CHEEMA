@@ -4,7 +4,22 @@ class UtilisateurController {
     public function __construct(private UtilisateurRepository $utilisateurRepository, private UtilisateurView $utilisateurView) {}
 
     public function formulaireConnexion() : void {
-        $this->utilisateurView->afficherFormulaireConnexion();
+        $connecte = false;
+        $nom = '';
+
+        if (isset($_SESSION['id'])) {
+            $connecte = true;
+            $utilisateur = $this->utilisateurRepository->findById($_SESSION['id']);
+            $nom = $utilisateur->getNom();
+        }
+
+
+        $contexte = [
+            'connecte' => $connecte,
+            'nom' => $nom,
+        ];
+        
+        $this->utilisateurView->afficherFormulaireConnexion($contexte);
     }
 
     public function connecter() {
@@ -27,7 +42,7 @@ class UtilisateurController {
             die('Erreur : les informations envoyées sont erronées.');
         }
 
-        
+
         $utilisateur = $this->utilisateurRepository->findByEmail($email);
 
         if ($utilisateur === null || !password_verify($mdp, $utilisateur->getMdpHashe())) {
@@ -40,6 +55,7 @@ class UtilisateurController {
         $_SESSION['id_utilisateur'] = $utilisateur->getId();
 
         header('Location: index.php');
+        exit();
     }
 
     public function deconnecter() {
@@ -58,6 +74,7 @@ class UtilisateurController {
         session_destroy();
 
         header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+        exit();
 
     }
 }

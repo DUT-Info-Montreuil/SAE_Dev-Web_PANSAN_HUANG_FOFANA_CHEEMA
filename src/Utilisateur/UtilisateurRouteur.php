@@ -10,10 +10,10 @@ class UtilisateurRouteur {
             case 'formulaire_connexion':
                 $this->utilisateurController->formulaireConnexion();
                 break;
-            case 'connexion':
+            case 'connecter':
                 $this->utilisateurController->connecter();
                 break;
-            case 'deconnexion':
+            case 'deconnecter':
                 $this->utilisateurController->deconnecter();
                 break;
             default:
