@@ -23,7 +23,22 @@ class Utilisateur {
         	return $utilisateur;
 	}
 	
-	
+	// Getters et Setters
+	public function getId() : int { return $this->id; }
+
+	public function getNom() : string { return $this->nom; }
+    
+	public function getPrenom() : string { return $this->prenom; }
+
+	public function getEmail() : string { return $this->email; }
+
+	public function getMdpHashe() : string { return $this->mdpHashe; }
+
+	public function getDateCreation() : DateTimeImmutable { return $this->dateCreation; }
+    
+	public function setId(int $id) : void {
+    		$this->id = $id;
+	}
     
     
 ?>
