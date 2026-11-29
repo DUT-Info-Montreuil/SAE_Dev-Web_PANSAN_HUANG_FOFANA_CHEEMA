@@ -1,5 +1,4 @@
 <?php $connecte = $contexte['connecte'] ?? null; ?>
-<?php var_dump($contexte); ?>
 
 <header>
     <nav class="nav-header-main">
