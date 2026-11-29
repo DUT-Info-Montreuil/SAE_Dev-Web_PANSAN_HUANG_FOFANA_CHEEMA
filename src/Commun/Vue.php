@@ -7,9 +7,9 @@ abstract class Vue {
         ob_start();
     }
 
-    protected function affichePage(string $titre) : void {
+    protected function affichePage(string $titre, array $contexte = []) : void {
         $contenu = ob_get_clean();
-        Template::afficher($titre, $contenu);
+        Template::afficher($titre, $contenu, $contexte);
     }
 
 
