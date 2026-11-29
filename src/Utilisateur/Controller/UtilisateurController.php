@@ -78,6 +78,32 @@ class UtilisateurController {
 
     }
     
+    public function formulaireInscription(): void {
+   	 $contexte = ['connecte' => isset($_SESSION['id_utilisateur']), 'nom' => ''];
+    	$this->utilisateurView->afficherFormulaireInscription($contexte);
+    }
     
+    public function inscrire() : void {
+        $nom = $_POST['nom'] ?? '';
+    	$prenom = $_POST['prenom'] ?? '';
+    	$email = $_POST['email'] ?? '';
+    	$mdp = $_POST['mdp'] ?? '';
 
+    if ($nom === '' || $prenom === '' || $email === '' || $mdp === '') {
+        die('Tous les champs sont obligatoires.');
+    }
+    	$donnees = [
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'email' => $email,
+        'mdp' => $mdp
+   	 ];
+
+    $utilisateur = Utilisateur::fromFormulaire($donnees);
+
+    $id = $this->utilisateurRepository->ajouter($utilisateur);
+    $utilisateur->setId($id);
+    header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+    exit();
+    }
 }
