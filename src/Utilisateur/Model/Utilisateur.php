@@ -23,6 +23,17 @@ class Utilisateur {
         	return $utilisateur;
 	}
 	
+	public static function fromLigne(array $ligne) : self {
+        	$utilisateur = new self((int)$ligne['id_utilisateur']);
+        	$utilisateur->nom = $ligne['nom'];
+        	$utilisateur->prenom = $ligne['prenom'];
+        	$utilisateur->email = $ligne['email'];
+        	$utilisateur->mdpHashe = $ligne['mot_de_passe_hash'];
+        	$utilisateur->dateCreation = new DateTimeImmutable($ligne['date_creation']);
+
+        	return $utilisateur;
+    }
+	
 	// Getters et Setters
 	public function getId() : int { return $this->id; }
 
