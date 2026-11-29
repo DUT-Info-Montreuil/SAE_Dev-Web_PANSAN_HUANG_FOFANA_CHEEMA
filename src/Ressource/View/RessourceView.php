@@ -1,0 +1,48 @@
+<?php
+
+require_once __DIR__ . '/../../Commun/Vue.php';
+require_once __DIR__ . '/../../Commun/Xss.php';
+require_once __DIR__ . '/../../Commun/Csrf.php';
+
+class RessourceView extends Vue {
+    public function afficherFormulaireAjout(array $langages, bool $succes = false, array $contexte = []) : void {
+        $this->debutePage();
+
+        echo '<h1>Créer une ressource</h1>';
+
+        if ($succes) {
+            echo '<p>Ressource enregistrée.</p>';
+        }
+
+        if (count($langages) === 0) {
+            echo '<p>Aucun langage n\'est disponible pour le moment.</p>';
+        } else {
+            echo '
+            <form action="index.php?module=ressource&amp;route=ajouter" method="post">
+            <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+            <label for="titre">Titre</label>
+            <input type="text" name="titre" id="titre" maxlength="50" required>
+            <label for="id_langage">Langage</label>
+            <select name="id_langage" id="id_langage" required>';
+
+            foreach ($langages as $id => $libelle) {
+                echo '<option value="' . $id . '">' . e($libelle) . '</option>';
+            }
+
+            echo '
+            </select>
+
+            <label for="description">Description</label>
+            <textarea name="description" id="description" rows="4" required></textarea>
+
+            <label for="contenu">Code</label>
+            <textarea name="contenu" id="contenu" rows="15" required></textarea>
+
+            <button type="submit">Enregistrer la ressource</button>
+            </form>';
+        }
+
+        $this->affichePage('Créer une ressource', $contexte);
+    }
+
+}
