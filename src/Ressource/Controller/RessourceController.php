@@ -12,13 +12,5 @@ class RessourceController {
         if ($titre === null || !$titre) {
             die('Aucune ressource avec le nom associé trouvé.');
         }
-
-        $ressources = $this->ressourceRepository->findByTitre($titre);
-
-        $this->ressourceView->afficherRessourceRecherchee($ressources, $titre);
-    }
-
-    public function liste() : void {
-        $this->ressourceView->afficherListe($this->ressourceRepository->findAll());
     }
 }

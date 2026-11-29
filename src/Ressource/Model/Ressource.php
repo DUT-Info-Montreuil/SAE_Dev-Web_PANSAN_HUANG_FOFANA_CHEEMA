@@ -5,7 +5,7 @@ class Ressource {
     private string $titre;
     private ?string $description;
     private string $contenu;
-    private int $idUtilisateur;
+    private Utilisateur $idUtilisateur;
 
     public function __construct(?int $id = NULL) {
         $this->id = $id;
@@ -17,7 +17,6 @@ class Ressource {
         $ressource->titre = $donnees['titre'];
         $ressource->description = $donnees['description'];
         $ressource->contenu = $donnees['contenu'];
-        $ressource->idUtilisateur = (int)$donnees['id_utilisateur'];
 
         return $ressource;
     }

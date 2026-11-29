@@ -12,10 +12,6 @@ class RessourceRouteur {
             case 'rechercher':
                 $this->ressourceController->rechercher();
                 break;
-            case 'liste':
-                echo 'test';
-                $this->ressourceController->liste();
-                break;
         }
     }
 }
