@@ -11,10 +11,5 @@
             <li>Nous contacter</li>
         </ul>
 
-        <ul>
-            <li>S'inscrire</li>
-            <li>Se connecter</li>
-        </ul>
-
     </nav>
 </header>
