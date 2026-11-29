@@ -7,9 +7,9 @@ class UtilisateurController {
         $connecte = false;
         $nom = '';
 
-        if (isset($_SESSION['id'])) {
+        if (isset($_SESSION['id_utilisateur'])) {
             $connecte = true;
-            $utilisateur = $this->utilisateurRepository->findById($_SESSION['id']);
+            $utilisateur = $this->utilisateurRepository->findById($_SESSION['id_utilisateur']);
             $nom = $utilisateur->getNom();
         }
 
@@ -64,7 +64,7 @@ class UtilisateurController {
             die('Erreur : accès à la page refusée.');
         }
 
-        if (!Csrf::verifier($_POST['csrf']) ?? null) {
+        if (!Csrf::verifier($_POST['csrf'] ?? null)) {
             http_response_code(403);
             die('Erreur : Jeton CSRF invalide.');
         } 
