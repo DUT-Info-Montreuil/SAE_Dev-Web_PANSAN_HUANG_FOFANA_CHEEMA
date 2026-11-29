@@ -28,7 +28,7 @@ class UtilisateurController {
             die('Erreur : accès à la page refusée.');
         }
 
-        if (!Csrf::verifier($_POST['csrf']) ?? null) {
+        if (!Csrf::verifier($_POST['csrf'] ?? null)) {
             http_response_code(403);
             die('Erreur : Jeton CSRF invalide.');
         }
