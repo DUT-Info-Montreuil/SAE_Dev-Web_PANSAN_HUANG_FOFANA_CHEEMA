@@ -9,7 +9,7 @@ abstract class BDD {
             $port = 5432;
             $dbname = 'codeshelf_db';
             $username = 'postgres';
-            $password = 'Wh9Rpr35';
+            $password = 'psql_pass';
 
             $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s', $host, $port, $dbname);
 
