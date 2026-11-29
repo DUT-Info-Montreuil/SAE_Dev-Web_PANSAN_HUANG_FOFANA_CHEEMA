@@ -11,5 +11,11 @@
             <li>Nous contacter</li>
         </ul>
 
+        <form action="index.php?module=ressource&route=rechercher" method="get">
+            <div class="search-bar-ressources">
+                <input type="text" name="titre" id="titre" placeholder="Recherchez une ressource...">
+                <button type="submit">Rechercher</button>
+            </div>
+        </form>
     </nav>
 </header>
