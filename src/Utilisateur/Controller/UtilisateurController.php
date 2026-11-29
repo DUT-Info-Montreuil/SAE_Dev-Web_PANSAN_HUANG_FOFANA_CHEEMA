@@ -90,8 +90,13 @@ class UtilisateurController {
     	$mdp = $_POST['mdp'] ?? '';
 
     if ($nom === '' || $prenom === '' || $email === '' || $mdp === '') {
-        die('Tous les champs sont obligatoires.');
+        die('Erreur : Tous les champs sont obligatoires.');
     }
+    
+        if ($this->utilisateurRepository->emailExisteDeja($email)) {
+    		die ("Erreur : L'email existe déjà, veuillez vous connecter");
+    	}
+    	
     	$donnees = [
         'nom' => $nom,
         'prenom' => $prenom,
