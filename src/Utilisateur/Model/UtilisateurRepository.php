@@ -5,10 +5,10 @@ require_once __DIR__ . '/Utilisateur.php';
 
 class UtilisateurRepository extends BDD {
     public function findById(int $id) : ?Utilisateur {
-        $sql = 'SELECT * FROM utilisateur WHERE id = :id';
+        $sql = 'SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur';
         $requete = self::$pdo->prepare($sql);
         $requete->execute([
-            'id' => $id,
+            'id_utilisateur' => $id,
         ]);
         
         $ligne = $requete->fetch(PDO::FETCH_ASSOC);

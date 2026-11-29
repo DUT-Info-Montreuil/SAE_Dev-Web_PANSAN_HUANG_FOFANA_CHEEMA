@@ -5,10 +5,11 @@ require_once __DIR__ . '/../../Commun/Xss.php';
 require_once __DIR__ . '/../../Commun/Csrf.php';
 
 class UtilisateurView extends Vue {
-    public function afficherFormulaireConnexion() {
+    public function afficherFormulaireConnexion(array $contexte) {
         $this->debutePage();
+        
         echo '
-        <form action="index.php?module=utilisateur&route=connection" method="post">
+        <form action="index.php?module=utilisateur&route=connecter" method="post">
         <input type="hidden" name="csrf" value="'. e(Csrf::jeton()) . '">
 
         <label for="email">Email</label>
@@ -20,7 +21,7 @@ class UtilisateurView extends Vue {
         <button type="submit">Se connecter</button>
         </form>';
 
-        $this->affichePage('Formulaire de connexion');
+        $this->affichePage('Formulaire de connexion', $contexte);
         
     }
 }
