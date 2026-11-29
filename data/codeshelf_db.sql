@@ -71,4 +71,6 @@ ALTER TABLE IF EXISTS app_v1_release.ressource
     ON UPDATE NO ACTION
     ON DELETE NO ACTION;
 
+INSERT INTO app_v1_release.langage (libelle) VALUES ('PHP'), ('JavaScript'), ('Java'), ('Python'), ('SQL'), ('HTML'), ('CSS'), ('C');
+
 END;
