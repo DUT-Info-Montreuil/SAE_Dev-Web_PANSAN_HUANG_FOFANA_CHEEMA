@@ -7,10 +7,13 @@ class RessourceController {
     public function __construct(private RessourceRepository $ressourceRepository, private RessourceView $ressourceView) {}
 
     public function rechercher() : void {
-        $titre = filter_input(INPUT_POST, 'titre');
+        $titre = filter_input(INPUT_GET, 'titre');
 
         if ($titre === null || !$titre) {
-            die('Aucune ressource avec le nom associé trouvé.');
+            http_response_code(400);
+            die('Erreur : des informations n\'ont pas été envoyées.');
         }
+
+        $this->ressourceView->afficherRessourceRecherchee($this->ressourceRepository->findByTitre($titre), $titre);
     }
 }

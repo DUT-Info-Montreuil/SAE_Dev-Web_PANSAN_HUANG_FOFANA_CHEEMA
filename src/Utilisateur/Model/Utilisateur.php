@@ -36,6 +36,15 @@ class Utilisateur {
         return $utilisateur;
     }
 
+    public static function fromLigneRessource(array $ligne) : self {
+        $utilisateur = new self((int)$ligne['id_utilisateur']);
+
+        $utilisateur->nom = $ligne['nom'];
+        $utilisateur->prenom = $ligne['nom'];
+
+        return $utilisateur;
+    }
+
     public function getId() : int { return $this->id; }
 
     public function getNom() : string { return $this->nom; }

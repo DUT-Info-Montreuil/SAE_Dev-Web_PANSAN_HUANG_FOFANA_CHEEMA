@@ -1,24 +1,16 @@
 <?php
 
+require_once __DIR__ . '/../../Utilisateur/Model/Utilisateur.php';
+
 class Ressource {
     private ?int $id;
     private string $titre;
     private ?string $description;
     private string $contenu;
-    private Utilisateur $idUtilisateur;
+    private Utilisateur $utilisateur;
 
     public function __construct(?int $id = NULL) {
         $this->id = $id;
-    }
-
-    public static function fromDonnees(array $donnees, ?int $id = NULL) : self{
-        $ressource = new self((int)$id);
-
-        $ressource->titre = $donnees['titre'];
-        $ressource->description = $donnees['description'];
-        $ressource->contenu = $donnees['contenu'];
-
-        return $ressource;
     }
 
     public static function fromLigne(array $ligne) : self {
@@ -27,7 +19,9 @@ class Ressource {
         $ressource->titre = $ligne['titre'];
         $ressource->description = $ligne['description'];
         $ressource->contenu = $ligne['contenu'];
-        $ressource->idUtilisateur = (int)$ligne['id_utilisateur'];
+
+        $ressource->utilisateur = Utilisateur::fromLigneRessource($ligne);
+
         return $ressource;
     }
 
@@ -47,8 +41,12 @@ class Ressource {
         return $this->contenu;
     }
 
-    public function getIdUtilisateur(): int {
-        return $this->idUtilisateur;
+    public function getIdUtilisateur() : int {
+        return $this->utilisateur->getId();
+    }
+
+    public function getNomUtilisateur() : string {
+        return $this->utilisateur->getNom();
     }
     
 }
