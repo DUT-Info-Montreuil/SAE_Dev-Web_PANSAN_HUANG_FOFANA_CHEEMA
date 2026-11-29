@@ -9,7 +9,11 @@ class RessourceController {
     private RessourceRepository $ressourceRepository;
     private RessourceView $ressourceView;
     private UtilisateurRepository $utilisateurRepository;
-    public function __construct($ressourceRepository, $ressourceView, $utilisateurRepository) {}
+    public function __construct(RessourceRepository $ressourceRepository, RessourceView $ressourceView, UtilisateurRepository $utilisateurRepository) {
+        $this->ressourceRepository = $ressourceRepository;
+        $this->ressourceView = $ressourceView;
+        $this->utilisateurRepository = $utilisateurRepository;
+    }
 
     private function exigerConnecte() : int {
         $idUtilisateur = filter_var($_SESSION['id_utilisateur'] ?? null, FILTER_VALIDATE_INT);
