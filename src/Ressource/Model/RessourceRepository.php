@@ -44,4 +44,20 @@ class RessourceRepository extends BDD {
 
         return $idRessource;
     }
+
+    public function findByUtilisateur(int $idUtilisateur) : array{
+        $requete = self::$pdo->prepare("SELECT * FROM ressource WHERE id_utilisateur = :idUtilisateur  
+        ORDER BY id_ressource DESC ");
+        $requete->execute([
+            'idUtilisateur' => $idUtilisateur,
+        ]);
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+        $ressources = [];
+
+        foreach($lignes as $ligne){
+            $ressources[] = Ressource::fromLigne($ligne);
+        
+        }
+        return $ressources;
+    }
 }
