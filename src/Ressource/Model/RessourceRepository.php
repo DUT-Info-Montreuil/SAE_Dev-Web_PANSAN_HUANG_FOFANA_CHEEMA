@@ -17,25 +17,6 @@ class RessourceRepository extends BDD {
 		return $ligne === false ? null : Ressource::fromLigne($ligne);
     }
     
-    	public function findAll() : array {
-		$query = self::$pdo->query("SELECT * FROM ressource");
-		$listeIut = $query->fetchAll();
-		return $listeRessource;
-	}
-    
-    public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
-    	$ressourceCopiee = $this->findById($idRessource);
-    	
-    	if ($ressourceCopiee === null) {
-    		return null;
-    	}
-    	
-    	$requete = self::$pdo->prepare("INSERT INTO ressource(titre, description, contenu, id_utilisateur) VALUES( :titre, :description, :contenu, :id_utilisateur)");
-    	$requete->execute(["titre" => ressourceCopiee->getTitre(), "description" => ressourceCopiee->getDescription(), "contenu" => ressourceCopiee->getContenu(), "id_utilisateur" => $idUtilisateur]);
-    	
-    	return self::$pdo->lastInsertId();
-    }
-
     public function findLangages() : array {
         $requete = self::$pdo->query('SELECT id_langage, libelle FROM langage ORDER BY libelle');
         $langages = [];
