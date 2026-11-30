@@ -94,6 +94,11 @@ class UtilisateurController {
 			http_response_code(404);
 			die('Erreur : accès à la page refusée.');
 		}
+		
+		if (!Csrf::verifier($_POST['csrf']) ?? null) {
+			http_response_code(403);
+			die('Erreur : Jeton CSRF invalide.');
+		}
 
 	    	if ($nom === '' || $prenom === '' || $email === '' || $mdp === '' || $mdpVerif === '') {
 			die('Erreur : Tous les champs sont obligatoires.');
