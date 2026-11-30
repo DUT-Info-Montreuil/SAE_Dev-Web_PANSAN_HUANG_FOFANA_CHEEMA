@@ -27,9 +27,9 @@
           break;
         default:
           $filtreChaineSQl .= 'titre ~* :titre OR description ~* :description OR contenu ~* :contenu';
-          $marqueurs['titre'] = '\y' . $query;
-          $marqueurs['description'] = '\y' .  $query;
-          $marqueurs['contenu'] = '\y' . $query;
+          $marqueurs['titre'] = '\y' . preg_quote($query, '/');
+          $marqueurs['description'] = '\y' .  preg_quote($query, '/');
+          $marqueurs['contenu'] = '\y' . preg_quote($query, '/');
           break;
     }
 

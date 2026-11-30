@@ -19,7 +19,7 @@ class RessourceController {
         $query = filter_input(INPUT_GET, 'query');
         if ($query === null || !$query) {
             http_response_code(400);
-            die('Erreur : mot invalide.');
+            die('Erreur : aucune requête effectuée.');
         }
 
         $filtre = $_GET['filtre'] ?? null;
