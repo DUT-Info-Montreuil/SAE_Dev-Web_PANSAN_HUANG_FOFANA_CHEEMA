@@ -224,3 +224,197 @@ header {
 .ressource-card-options .btn-copy:hover {
     opacity: .7;
 }
+
+/* || CRÉATION DE RESSOURCE || */
+.wrapper-create-ressource {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 2.5rem 3rem;
+    border-radius: 30px;
+    background-color: #F5F8FB;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.wrapper-create-ressource label {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #181616;
+    margin-top: 1.4rem;
+    margin-bottom: 0.6rem;
+}
+
+.wrapper-create-ressource label:first-of-type {
+    margin-top: 0;
+}
+
+.wrapper-create-ressource input[type="text"],
+.wrapper-create-ressource select,
+.wrapper-create-ressource textarea {
+    width: 100%;
+    padding: 1rem 1.3rem;
+    font-size: 1.05rem;
+    font-family: inherit;
+    background-color: white;
+    border: 2.5px solid #dbe3f0;
+    border-radius: 20px;
+    color: #181616;
+    outline: none;
+    transition: border-color .3s, background-color .3s;
+}
+
+.wrapper-create-ressource input[type="text"]:focus,
+.wrapper-create-ressource select:focus,
+.wrapper-create-ressource textarea:focus {
+    border-color: rgb(24, 22, 22);
+    background-color: rgba(245, 245, 246, 0.823);
+}
+
+.wrapper-create-ressource select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://w3.org' viewBox='0 0 24 24' fill='none' stroke='%23181616' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1.2rem center;
+    background-size: 1.1em;
+    padding-right: 3rem;
+}
+
+.wrapper-create-ressource textarea {
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* Style éditeur sombre identique à .ressource-card-code pour le champ Code */
+.wrapper-create-ressource textarea#contenu {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.98rem;
+    background-color: #334155;
+    color: #E2E8F0;
+    border-color: #334155;
+}
+
+.wrapper-create-ressource textarea#contenu:focus {
+    background-color: #1e293b;
+    border-color: #107510;
+}
+
+.wrapper-create-ressource button[type="submit"] {
+    align-self: flex-start;
+    margin-top: 2rem;
+    padding: 0.9rem 2.2rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: white;
+    background-color: #107510;
+    cursor: pointer;
+    transition: opacity .25s, transform .15s;
+}
+
+.wrapper-create-ressource button[type="submit"]:hover {
+    opacity: 0.8;
+}
+
+.wrapper-create-ressource button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* || FORMULAIRES CONNEXION & INSCRIPTION || */
+.wrapper-connexion-form,
+.wrapper-inscription-form {
+    width: 90%;
+    max-width: 520px;
+    margin: 50px auto 20px;
+    padding: 2.5rem 3rem;
+    border-radius: 30px;
+    background-color: #F5F8FB;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.wrapper-connexion-form label,
+.wrapper-inscription-form label {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #181616;
+    margin-top: 1.3rem;
+    margin-bottom: 0.6rem;
+}
+
+.wrapper-connexion-form label:first-of-type,
+.wrapper-inscription-form label:first-of-type {
+    margin-top: 0;
+}
+
+.wrapper-connexion-form input,
+.wrapper-inscription-form input {
+    width: 100%;
+    padding: 1rem 1.3rem;
+    font-size: 1.05rem;
+    font-family: inherit;
+    background-color: white;
+    border: 2.5px solid #dbe3f0;
+    border-radius: 30px;
+    color: #181616;
+    outline: none;
+    transition: border-color .3s, background-color .3s;
+}
+
+.wrapper-connexion-form input:focus,
+.wrapper-inscription-form input:focus {
+    border-color: rgb(24, 22, 22);
+    background-color: rgba(245, 245, 246, 0.823);
+}
+
+/* Bouton Connexion (assorti à .sign-in) */
+.wrapper-connexion-form button[type="submit"],
+.wrapper-inscription-form button[type="submit"] {
+    margin-top: 2rem;
+    padding: 0.95rem 2rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: white;
+    cursor: pointer;
+    transition: opacity .3s, transform .15s;
+}
+
+.wrapper-connexion-form button[type="submit"] {
+    background-color: #107510;
+}
+
+/* Bouton Inscription (assorti à .sign-up) */
+.wrapper-inscription-form button[type="submit"] {
+    background-color: #4b34be;
+}
+
+.wrapper-connexion-form button[type="submit"]:hover,
+.wrapper-inscription-form button[type="submit"]:hover {
+    opacity: 0.8;
+}
+
+.wrapper-connexion-form button[type="submit"]:active,
+.wrapper-inscription-form button[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* Lien "Inscrivez-vous" sous le formulaire de connexion */
+.wrapper-connexion-form + a {
+    width: fit-content;
+    margin: 0 auto 40px;
+    padding: 0.6rem 1.2rem;
+    color: #4b34be;
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-align: center;
+    transition: opacity .25s;
+}
+
+.wrapper-connexion-form + a:hover {
+    opacity: 0.75;
+    text-decoration: underline;
+}
