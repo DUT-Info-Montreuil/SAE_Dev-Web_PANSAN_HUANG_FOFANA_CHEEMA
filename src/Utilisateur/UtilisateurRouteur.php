@@ -11,12 +11,12 @@ class UtilisateurRouteur {
         $route = $_GET['route'] ?? null;
 
         switch ($route) {
-        	case 'formulaire_inscription':
-        		$this->utilisateurController->formulaireInscription();
-        		break;
-        	case 'inscrire':
-        		$this->utilisateurController->inscrire();
-        		break;
+            case 'formulaire_inscription':
+        	$this->utilisateurController->formulaireInscription();
+        	break;
+            case 'inscrire':
+        	$this->utilisateurController->inscrire();
+        	break;
             case 'formulaire_connexion':
                 $this->utilisateurController->formulaireConnexion();
                 break;
