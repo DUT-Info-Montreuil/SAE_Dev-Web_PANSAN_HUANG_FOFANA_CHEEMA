@@ -48,6 +48,12 @@ class RessourceController {
         $this->ressourceView->afficherFormulaireAjout($langages, $succes, $this->contexte($idUtilisateur));
     }
 
+        public function liste() : void{
+        $idUtilisateur = $this->exigerConnecte();
+        $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
+        $this->ressourceView->afficherListe($ressources, $this->contexte($idUtilisateur));
+    }
+
     public function ajouter() : void {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
@@ -107,6 +113,5 @@ class RessourceController {
         header('Location: index.php?module=ressource&route=formulaire_ajout&succes=1');
         exit();
     }
-
 
 }

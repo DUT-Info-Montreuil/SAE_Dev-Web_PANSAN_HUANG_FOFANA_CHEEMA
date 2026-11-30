@@ -44,5 +44,28 @@ class RessourceView extends Vue {
 
         $this->affichePage('Créer une ressource', $contexte);
     }
+	    public function afficherListe(array $ressources, array $contexte = []) : void {
+        $this->debutePage();
 
+        echo '<h1>Mes ressources</h1>';
+        echo '<a href="index.php?module=ressource&amp;route=formulaire_ajout">+ Ajouter une ressource</a>';
+
+        if (count($ressources) === 0) {
+            echo '<p>Vous n\'avez pas encore de ressource.</p>';
+        } else {
+            echo '<ul>';
+            foreach ($ressources as $ressource) {
+                echo '<li>';
+                echo '<a href="index.php?module=ressource&amp;route=detail&amp;id='
+                    . (int) $ressource->getId() . '">'
+                    . e($ressource->getTitre())
+                    . '</a>';
+                echo '<p>' . e($ressource->getDescription()) . '</p>';
+                echo '</li>';
+            }
+            echo '</ul>';
+        }
+
+        $this->affichePage('Mes ressources', $contexte);
+    }
 }
