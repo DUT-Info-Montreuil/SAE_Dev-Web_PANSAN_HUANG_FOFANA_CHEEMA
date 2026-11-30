@@ -7,6 +7,7 @@
       parent::__construct();
    }
 
+   // TODO: PREG_QUOTE() !!!
     public function filtrer(string $query, string $filtre) : ?array {
     $filtreChaineSQl = '';
     $marqueurs = [];
@@ -26,9 +27,9 @@
           break;
         default:
           $filtreChaineSQl .= 'titre ~* :titre OR description ~* :description OR contenu ~* :contenu';
-          $marqueurs['titre'] = $query;
-          $marqueurs['description'] = $query;
-          $marqueurs['contenu'] = $query;
+          $marqueurs['titre'] = '\y' . $query;
+          $marqueurs['description'] = '\y' .  $query;
+          $marqueurs['contenu'] = '\y' . $query;
           break;
     }
 
