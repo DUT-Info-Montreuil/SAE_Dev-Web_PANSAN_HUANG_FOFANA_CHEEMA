@@ -17,8 +17,7 @@ class RessourceRouteur {
                 $this->ressourceController->ajouter();
                 break;
             default:
-                http_response_code(404);
-                die('Erreur : aucune route correspondante.');
+                $this->ressourceController->liste();
                 break;
         }
     }
