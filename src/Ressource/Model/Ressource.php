@@ -25,6 +25,15 @@ class Ressource {
         return $ressource;
     }
 
+    public static function filtresValides() : array {
+        return [
+            'tous',
+            'titre',
+            'description',
+            'contenu',
+        ];
+    }
+
     public function getId(): ?int {
         return $this->id;
     }

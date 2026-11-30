@@ -6,7 +6,7 @@ require_once __DIR__ . '/../Model/Ressource.php';
 
 class RessourceView extends Vue {
 
-    public function afficherRessourceRecherchee(array $ressources, string $query) {
+    public function afficherRecherche(array $ressources, string $query) {
         $this->debutePage();
         
         echo '
@@ -23,6 +23,22 @@ class RessourceView extends Vue {
         }
 
         else {
+        echo '
+        <form action="index.php" method="get">
+            <input type="hidden" name="module" value="ressource">
+            <input type="hidden" name="route" value="rechercher">
+            <div class="search-bar-ressources">
+                <input type="text" name="query" id="query" placeholder="Recherchez une ressource...">
+                <select name="filtre" id="filtre">
+                    <option value="tous">Mots-clés</option>
+                    <option value="titre">Titre uniquement</option>
+                    <option value="description">Description uniquement</option>
+                    <option value="contenu">Contenu uniquement</option>
+                </select>
+                <button type="submit">Rechercher</button>
+            </div>
+        </form>
+        ';
             foreach ($ressources as $ressource) {
                 echo '<li class="ressource-card">
                     <div class="ressource-card-header">

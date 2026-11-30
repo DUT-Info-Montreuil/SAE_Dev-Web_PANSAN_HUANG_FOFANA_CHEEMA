@@ -7,22 +7,54 @@
       parent::__construct();
    }
 
-   public function findByTitre(string $titre) : array {
+    public function filtrer(string $query, string $filtre) : ?array {
+    $filtreChaineSQl = '';
+    $marqueurs = [];
+
+    switch ($filtre) {
+      case 'titre':
+          $filtreChaineSQl .= 'titre ~* :titre';
+          $marqueurs['titre'] = $query;
+          break;
+        case 'description':
+          $filtreChaineSQl .= 'description ~* :description';
+          $marqueurs['description'] = $query;
+          break;
+        case 'contenu':
+          $filtreChaineSQl .= 'contenu ~* :contenu';
+          $marqueurs['contenu'] = $query;
+          break;
+        default:
+          $filtreChaineSQl .= 'titre ~* :titre OR description ~* :description OR contenu ~* :contenu';
+          $marqueurs['titre'] = $query;
+          $marqueurs['description'] = $query;
+          $marqueurs['contenu'] = $query;
+          break;
+    }
+
+    return [
+      'filtre_chaine' => $filtreChaineSQl,
+      'marqueurs' => $marqueurs,
+    ];
+
+   }
+
+   public function rechercher(string $query, string $filtre = 'tous') : array {
+
     $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom 
-    FROM ressource r INNER JOIN utilisateur u USING(id_utilisateur)
-    WHERE titre ~* :titre';
+    FROM ressource r INNER JOIN utilisateur u USING(id_utilisateur) WHERE ';
+
+    $filtreTab = $this->filtrer($query, $filtre);
+    $sql .= $filtreTab['filtre_chaine'];
+
     $requete = self::$pdo->prepare($sql);
-    $requete->execute([
-      'titre' => '\y' . preg_quote($titre, '/'),
-      /* '\y\ en postgresql permet de ne vérifier que le debut de chaque mot 
-          preg_quote permet d'échapper les caractères spéciaux que l'utilisateur peut entrer ('\', '*', ...)
-      */
-    ]);
+    $requete->execute($filtreTab['marqueurs']);
 
     $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
 
     return array_map([Ressource::class, 'fromLigne'], $lignes);
 
    }
+
    
  }

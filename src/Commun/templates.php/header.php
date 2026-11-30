@@ -38,7 +38,7 @@
             <input type="hidden" name="module" value="ressource">
             <input type="hidden" name="route" value="rechercher">
             <div class="search-bar-ressources">
-                <input type="text" name="titre" id="titre" placeholder="Recherchez une ressource...">
+                <input type="text" name="query" id="query" placeholder="Recherchez une ressource...">
                 <button type="submit">Rechercher</button>
             </div>
         </form>
