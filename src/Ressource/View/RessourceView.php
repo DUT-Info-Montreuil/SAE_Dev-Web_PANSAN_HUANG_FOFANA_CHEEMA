@@ -18,7 +18,7 @@ class RessourceView extends Vue {
             echo '<p>Aucun langage n\'est disponible pour le moment.</p>';
         } else {
             echo '
-            <form action="index.php?module=ressource&amp;route=ajouter" method="post">
+            <form class="wrapper-create-ressource" action="index.php?module=ressource&amp;route=ajouter" method="post">
             <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
             <label for="titre">Titre</label>
             <input type="text" name="titre" id="titre" maxlength="50" required>
