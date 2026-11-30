@@ -48,6 +48,12 @@ class RessourceController {
         $this->ressourceView->afficherFormulaireAjout($langages, $succes, $this->contexte($idUtilisateur));
     }
 
+    public function liste() : void{
+        $idUtilisateur = $this->exigerConnecte();
+        $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
+        $this->ressourceView->afficherListe($user ,$this->contexte($idUtilisateur));
+    }
+
     public function ajouter() : void {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             http_response_code(405);
