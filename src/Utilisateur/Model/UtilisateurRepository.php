@@ -10,7 +10,8 @@ class UtilisateurRepository extends BDD {
         $requete->execute([
             'id_utilisateur' => $id,
         ]);
-        
+
+
         $ligne = $requete->fetch(PDO::FETCH_ASSOC);
 
         return $ligne === false ? null : Utilisateur::fromLigne($ligne);
