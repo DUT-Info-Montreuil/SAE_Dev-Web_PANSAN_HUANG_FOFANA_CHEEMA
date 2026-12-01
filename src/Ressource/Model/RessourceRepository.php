@@ -19,7 +19,7 @@ class RessourceRepository extends BDD {
     
     	public function findAll() : array {
 		$query = self::$pdo->query("SELECT * FROM ressource");
-		$listeIut = $query->fetchAll();
+		$listeRessource = $query->fetchAll();
 		return $listeRessource;
 	}
     
