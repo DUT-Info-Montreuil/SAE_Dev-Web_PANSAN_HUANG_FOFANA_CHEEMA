@@ -6,7 +6,7 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 
 class RessourceView extends Vue {
 
-	public function afficherListe(array $ressources) {
+	public function afficherListetous(array $ressources) {
 		foreach ($ressources as $ressource) {
 			echo '<li class="ressource-card">
                     <div class="ressource-card-header">

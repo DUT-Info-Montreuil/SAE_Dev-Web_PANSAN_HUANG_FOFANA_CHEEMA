@@ -39,7 +39,7 @@ class RessourceController {
         ];
     }
     
-    public function liste() : void {
+    public function listeTous() : void {
     	$tab = $this->ressourceRepository->findAll();
 	$this->ressourceView->afficherListe($tab);
     }
