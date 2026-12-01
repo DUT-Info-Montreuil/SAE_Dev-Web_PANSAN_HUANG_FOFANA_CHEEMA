@@ -8,7 +8,7 @@
 body {
     font-family: 'Inter';
     font-size: 1.15rem;
-    background-color: white;
+    background-color: #DCEAF9;
 }
 
 ul {
@@ -87,6 +87,7 @@ header {
     font-size: 1.1rem;
     text-align: center;
     font-weight: 500;
+    cursor: pointer;
 }
 
 .nav-header-connexion .sign-up {
@@ -140,7 +141,7 @@ header {
 }
 
 .search-bar-input {
-    font-size: 1.05em;
+    font-size: 0.92em;
     width: 88%;
     padding: 1.05rem;
     border: 0;
@@ -153,11 +154,11 @@ header {
 }
 
 .search-bar-ressources button {
-    font-size: 1rem;
+    font-size: 1.15rem;
     padding: 1.02rem;
     position: absolute;
     top: 50%;
-    right: 3px;
+    right: 0;
     transform: translateY(-50%);
     border: 0;
     border-radius: 30px;
@@ -215,7 +216,6 @@ header {
 
 .ressource-card-options .btn-copy {
     margin-top: 20px;
-    cursor: pointer;
     color: white;
     background-color: #107510;
     transition: opacity .2s;
@@ -223,4 +223,100 @@ header {
 
 .ressource-card-options .btn-copy:hover {
     opacity: .7;
+}
+
+/* Formulaire d'inscription */
+
+.form-login {
+    display: flex;
+    flex-direction: column;
+    margin: 40px auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.wrapper-sign-in {
+    max-width: 750px;
+    padding: 2.5rem;
+    gap: 50px;
+}
+
+.wrapper-sign-in .sign-in-email,
+.wrapper-sign-in .sign-in-password {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-login h1 {
+    font-family: 'JetBrains Mono';
+    text-align: center;
+}
+
+
+.form-login label {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+
+.form-login input {
+    font-size: 1.05rem;
+    padding: 1.2rem;
+    border: 2.5px solid rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color .5s;
+}
+
+.form-login input::placeholder {
+    letter-spacing: 0.05rem;
+}
+
+.form-login input:focus {
+    border-color: #1e64af;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-sign-btn {
+    width: 100%;
+    background-color: #cadaeb;
+    color: black;
+    transition: all .4s;
+}
+
+.form-sign-btn:hover {
+    background-color: #1e64af;
+    color: white;
+}
+
+.sign-complementary {
+    display: flex;
+    justify-content: space-around;
+}
+
+.sign-complementary a {
+    color: #1e64af;
+    text-decoration: underline;
+}
+
+/* Formulaire inscription */
+.wrapper-signup{
+    max-width: 850px;
+    padding: 2.5rem;
+    gap: 40px;
+}
+
+.wrapper-signup .signup-name-wrapper {
+    display: flex;
+    gap: 40px;
+}
+
+.signup-name-wrapper .form-column {
+    flex: 1;
 }
