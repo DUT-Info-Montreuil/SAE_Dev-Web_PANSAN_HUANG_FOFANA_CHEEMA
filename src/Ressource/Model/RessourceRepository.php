@@ -17,6 +17,12 @@ class RessourceRepository extends BDD {
 		return $ligne === false ? null : Ressource::fromLigne($ligne);
     }
     
+    	public function findAll() : array {
+		$query = self::$pdo->query("SELECT * FROM ressource");
+		$listeIut = $query->fetchAll();
+		return $listeRessource;
+	}
+    
     public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
     	$ressourceCopiee = $this->findById($idRessource);
     	
@@ -25,7 +31,7 @@ class RessourceRepository extends BDD {
     	}
     	
     	$requete = self::$pdo->prepare("INSERT INTO ressource(titre, description, contenu, id_utilisateur) VALUES( :titre, :description, :contenu, :id_utilisateur)");
-    	$requete->execute(["titre" => ressourceCopiee->getTitre(), "description" => ressourceCopiee->getDescription(), "contenu" => ressourceCopiee->getContenu(), "id_utilisateur" => $idUtilisateur]);
+    	$requete->execute(["titre" => $ressourceCopiee->getTitre(), "description" => $ressourceCopiee->getDescription(), "contenu" => $ressourceCopiee->getContenu(), "id_utilisateur" => $idUtilisateur]);
     	
     	return self::$pdo->lastInsertId();
     }
@@ -38,6 +44,21 @@ class RessourceRepository extends BDD {
             $langages[(int) $ligne['id_langage']] = $ligne['libelle'];
         }
         return $langages;
+    }
+
+        public function findByUtilisateur(int $idUtilisateur) : array{
+        $requete = self::$pdo->prepare("SELECT * FROM ressource WHERE id_utilisateur = :idUtilisateur
+        ORDER BY id_ressource DESC ");
+        $requete->execute([
+            'idUtilisateur' => $idUtilisateur,
+        ]);
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+        $ressources = [];
+
+        foreach($lignes as $ligne){
+            $ressources[] = Ressource::fromLigne($ligne);
+        }
+        return $ressources;
     }
 
     public function ajouter(Ressource $ressource, int $idLangage) : int {
@@ -70,4 +91,5 @@ class RessourceRepository extends BDD {
 
         return $idRessource;
     }
+
 }
