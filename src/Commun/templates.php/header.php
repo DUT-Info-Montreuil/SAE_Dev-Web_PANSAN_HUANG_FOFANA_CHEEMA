@@ -33,7 +33,6 @@
                         <button class="btn log-out" type="submit">Se déconnecter</button>
                     </form>
                 </li>
-                li
             <?php else : ?>
             <li>
                 <a class="btn sign-up" href="index.php?module=utilisateur&route=formulaire_inscription">S'inscrire</a>
