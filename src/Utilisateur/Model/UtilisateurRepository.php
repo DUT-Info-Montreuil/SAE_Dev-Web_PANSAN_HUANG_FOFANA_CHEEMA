@@ -5,7 +5,7 @@ require_once __DIR__ . '/Utilisateur.php';
 
 class UtilisateurRepository extends BDD {
     public function findById(int $id) : ?Utilisateur {
-        $sql = 'SELECT * FROM utilisateur WHERE id_utilisateur = :id_utilisateur';
+        $sql = 'SELECT * FROM utilisateur2 WHERE id_utilisateur = :id_utilisateur';
         $requete = self::$pdo->prepare($sql);
         $requete->execute([
             'id_utilisateur' => $id,
@@ -17,7 +17,7 @@ class UtilisateurRepository extends BDD {
     }
 
     public function findByEmail(string $email) : ?Utilisateur {
-        $sql = 'SELECT * FROM utilisateur WHERE email = :email';
+        $sql = 'SELECT * FROM utilisateur2 WHERE email = :email';
         $requete = self::$pdo->prepare($sql);
         $requete->execute([
             'email' => $email,
