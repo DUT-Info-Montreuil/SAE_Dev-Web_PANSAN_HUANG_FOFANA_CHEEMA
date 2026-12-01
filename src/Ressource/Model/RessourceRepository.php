@@ -30,7 +30,7 @@ class RessourceRepository extends BDD {
     	return self::$pdo->lastInsertId();
     }
 
-}
+
     public function findLangages() : array {
         $requete = self::$pdo->query('SELECT id_langage, libelle FROM langage ORDER BY libelle');
         $langages = [];
