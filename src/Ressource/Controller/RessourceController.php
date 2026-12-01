@@ -38,6 +38,11 @@ class RessourceController {
             'nom' => $utilisateur->getNom(),
         ];
     }
+    
+    public function liste() : void {
+    	$tab = $this->ressourceRepository->findAll();
+	$this->ressourceView->afficherListe($tab);
+    }
 
     public function formulaireAjout() : void {
         $idUtilisateur = $this->exigerConnecte();
