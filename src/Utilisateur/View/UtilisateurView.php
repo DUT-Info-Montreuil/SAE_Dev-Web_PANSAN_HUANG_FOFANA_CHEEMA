@@ -55,6 +55,11 @@ class UtilisateurView extends Vue {
                 <input placeholder="Dupont" type="text" name="prenom" id="prenom" required>
             </div>
         </div>
+        
+        <div class="form-column">
+            <label for="nomUtilisateur">Nom d\'utilisateur</label>
+            <input placeholder="username" type="text" name="nomUtilisateur" id="nomUtilisateur" required>
+        </div>
 
         <div class="form-column">
             <label for="email">Email</label>
