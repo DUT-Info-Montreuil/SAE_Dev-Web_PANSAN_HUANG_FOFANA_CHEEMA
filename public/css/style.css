@@ -1,0 +1,346 @@
+/* || PARAMETRES PAR DÉFAUT || */
+*, *::before, *::after {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter';
+    font-size: 1.05rem;
+    background-color: #DCEAF9;
+}
+
+ul {
+    list-style-type: none;
+}
+
+a {
+    display: block;
+    text-decoration: none;
+    color: black;
+}
+
+input, button, textarea, select, hr {
+    border: 0;
+    outline: 0;
+}
+
+input, button, textarea {
+    font-family: inherit;
+    background-color: transparent;
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 400;
+    src: 
+    url('../fonts/Inter-Regular.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter';
+    font-weight: 600;
+    src: 
+    url('../fonts/Inter-Bold.woff2') format('woff2');
+}
+
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 400;
+  src:
+    local("JetBrains Mono"),
+    url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+}
+
+
+/* Nav */
+
+header {
+    padding: 1.3rem 0;
+    background-color: #f1f5f9;
+}
+
+
+.nav-header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.nav-header-main .nav-header-contact {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-header-connexion {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.btn {
+    display: block;
+    padding: 0.9rem 2rem;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.nav-header-connexion .sign-up {
+    background-color: #4b34be;
+    color: white;
+    transition: opacity .4s;
+}
+
+.nav-header-connexion .sign-up:hover {
+    opacity: 0.8;
+}
+
+.nav-header-connexion .sign-in {
+    border: 1px solid #107510;
+    transition: background-color .5s, color .3s;
+}
+
+.nav-header-connexion .sign-in:hover {
+    background-color: #107510;
+    color: white;
+}
+
+.nav-header-connexion .log-out {
+    background-color: #000000;
+    color: white;
+    transition: all .4s;
+}
+
+.nav-header-connexion .log-out:hover {
+    border-color: black;
+    background-color: #f1f5f9;
+    color: black;
+}
+
+.nav-header-main form {
+    flex: 1 1 500px;
+    max-width: 600px;
+}
+
+.search-bar-ressources {
+    position: relative;
+    border-radius: 30px;
+    border: 2.5px solid #dbe3f0;
+    background-color: white;
+    transition: border-color .3s;
+}
+
+.search-bar-ressources:has(input:focus) {
+    border-color: rgb(24, 22, 22);
+}
+
+.search-bar-input {
+    font-size: 0.92em;
+    width: 88%;
+    padding: 1.05rem;
+    border: 0;
+    border-radius: 30px;
+    outline: none;
+}
+
+.search-bar-ressources:has(.search-bar-input:focus), .search-bar-input:focus {
+    background-color: rgba(245, 245, 246, 0.823);
+}
+
+.search-bar-ressources button {
+    font-size: 1.15rem;
+    padding: 1.02rem;
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: color .3s, background-color .5s;
+}
+
+.search-bar-input:focus + button {
+    color: white;
+    background-color: rgb(24, 22, 22);
+}
+
+/* Ressources */
+.container-ressources {
+    width: 90%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.container-ressources .home-title-welcome {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.container-ressources .ressource-card {
+    padding: 1rem 2rem;
+    border-radius: 30px;
+    background-color: #F5F8FB;
+    margin-bottom: 40px;
+    box-shadow:  0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.ressource-card .ressource-card-title {
+    font-weight: 600;
+    color: #107510;
+    font-size: 2rem;
+    margin: 40px 0;
+}
+
+.ressource-card-author-name {
+    color: #cadaeb;
+}
+
+.ressource-card-author-name,
+.ressource-card-description{
+    margin: 20px 0;
+}
+
+.ressource-card .ressource-card-code {
+    padding: 1rem 2rem;
+    background-color: #334155;
+    color: #E2E8F0;
+    border-radius: 20px;
+}
+
+.ressource-card .result-ressource-code {
+    font-family: 'JetBrains Mono';
+}
+
+.ressource-card-options .btn-copy {
+    margin-top: 20px;
+    color: white;
+    background-color: #107510;
+    transition: opacity .2s;
+}
+
+.ressource-card-options .btn-copy:hover {
+    opacity: .7;
+}
+
+/* Formulaire d'inscription */
+
+.form-login {
+    display: flex;
+    flex-direction: column;
+    margin: 40px auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.wrapper-sign-in {
+    max-width: 750px;
+    padding: 2.5rem;
+    gap: 50px;
+}
+
+.wrapper-sign-in .sign-in-email,
+.wrapper-sign-in .sign-in-password {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-login h1 {
+    font-family: 'JetBrains Mono';
+    text-align: center;
+}
+
+
+.form-login label {
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+.form-login input,
+.wrapper-create-ressource textarea {
+    font-size: 1.05rem;
+    padding: 1.05rem;
+    border: 2.5px solid rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: border-color .3s;
+}
+
+.form-login input::placeholder {
+    letter-spacing: 0.05rem;
+}
+
+.form-login input:focus,
+.wrapper-create-ressource textarea:focus {
+    border-color: #1e64af;
+}
+
+.form-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-sign-btn {
+    width: 100%;
+    background-color: #cadaeb;
+    color: black;
+    transition: all .4s;
+}
+
+.form-sign-btn:hover {
+    background-color: #1e64af;
+    color: white;
+}
+
+.sign-complementary {
+    display: flex;
+    justify-content: space-around;
+}
+
+.sign-complementary a {
+    color: #1e64af;
+    text-decoration: underline;
+}
+
+/* Formulaire inscription */
+.wrapper-signup{
+    max-width: 850px;
+    padding: 2.5rem;
+    gap: 40px;
+}
+
+.wrapper-signup .signup-name-wrapper {
+    display: flex;
+    gap: 40px;
+}
+
+.signup-name-wrapper .form-column {
+    flex: 1;
+}
+
+/* Formulaire création ressource */
+.wrapper-create-ressource {
+    max-width: 850px;
+    padding: 2.5rem;
+    gap: 30px;
+}
+
+.wrapper-create-ressource textarea {
+    resize: vertical;
+}
+
+.wrapper-create-ressource select {
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: #b4d0ee;
+    border: 2.5px solid rgba(0, 0, 0, 0.4);
+}

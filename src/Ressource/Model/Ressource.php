@@ -20,6 +20,17 @@ class Ressource {
         $ressource->idUtilisateur = $donnees['id_utilisateur'];
         return $ressource;
     }
+    
+        public static function fromLigne(array $ligne) : self {
+		$ressource = new self((int)$ligne['id_ressource']);
+
+		$ressource->titre = $ligne['titre'];
+		$ressource->description = $ligne['description'];
+		$ressource->contenu = $ligne['contenu'];
+		$ressource->idUtilisateur = $ligne['id_utilisateur'];
+
+		return $ressource;
+    }
 
     public function getId() : ?int {
         return $this->id;
@@ -41,12 +52,4 @@ class Ressource {
         return $this->idUtilisateur;
     }
 
-    public static function fromLigne(array $ligne): self{
-        $ressource = new self((int)$ligne["id_ressource"]);
-        $ressource->titre = $ligne["titre"];
-        $ressource->description = $ligne["description"];
-        $ressource->contenu = $ligne["contenu"];
-        $ressource->idUtilisateur = ((int) $ligne["id_utilisateur"]);
-        return $ressource;
-    }
 }

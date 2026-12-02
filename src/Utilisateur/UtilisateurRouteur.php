@@ -1,12 +1,22 @@
 <?php
 
 class UtilisateurRouteur {
-    public function __construct(private UtilisateurController $utilisateurController) {}
+    private UtilisateurController $utilisateurController;
+
+    public function __construct(UtilisateurController $utilisateurController) {
+        $this->utilisateurController = $utilisateurController;
+    }
 
     public function router() : void {
         $route = $_GET['route'] ?? null;
 
         switch ($route) {
+            case 'formulaire_inscription':
+        	$this->utilisateurController->formulaireInscription();
+        	break;
+            case 'inscrire':
+        	$this->utilisateurController->inscrire();
+        	break;
             case 'formulaire_connexion':
                 $this->utilisateurController->formulaireConnexion();
                 break;

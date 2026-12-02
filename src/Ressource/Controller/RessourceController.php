@@ -38,6 +38,11 @@ class RessourceController {
             'nom' => $utilisateur->getNom(),
         ];
     }
+    
+    public function listeTouteLesRessources() : void {
+    	$tab = $this->ressourceRepository->findAll();
+	    $this->ressourceView->afficherListetous($tab);
+    }
 
     public function formulaireAjout() : void {
         $idUtilisateur = $this->exigerConnecte();
@@ -48,10 +53,10 @@ class RessourceController {
         $this->ressourceView->afficherFormulaireAjout($langages, $succes, $this->contexte($idUtilisateur));
     }
 
-    public function liste() : void{
+        public function liste() : void{
         $idUtilisateur = $this->exigerConnecte();
         $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
-        $this->ressourceView->afficherListe($ressources ,$this->contexte($idUtilisateur));
+        $this->ressourceView->afficherListe($ressources, $this->contexte($idUtilisateur));
     }
 
     public function ajouter() : void {
@@ -113,6 +118,5 @@ class RessourceController {
         header('Location: index.php?module=ressource&route=formulaire_ajout&succes=1');
         exit();
     }
-
 
 }
