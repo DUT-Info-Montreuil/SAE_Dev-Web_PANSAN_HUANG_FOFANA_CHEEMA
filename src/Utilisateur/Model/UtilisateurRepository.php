@@ -38,11 +38,19 @@ class UtilisateurRepository extends BDD {
 	
 	
 	public function emailExisteDeja(string $email): bool {
- 	   $sql = 'SELECT COUNT(*) FROM utilisateur2 WHERE email = :email';
-  	  $requete = self::$pdo->prepare($sql);
- 	   $requete->execute(['email' => $email]);
+		$sql = 'SELECT COUNT(*) FROM utilisateur2 WHERE email = :email';
+		$requete = self::$pdo->prepare($sql);
+		$requete->execute(['email' => $email]);
 
- 	   return $requete->fetchColumn() > 0;
+ 	 	 return $requete->fetchColumn() > 0;
+	}
+	
+	public function nomUtilisateurExisteDeja(string $nomUtilisateur) : bool {
+		$sql = 'SELECT COUNT(*) FROM utilisateur2 WHERE nom_utilisateur = :nomUtilisateur';
+		$requete = self::$pdo->prepare($sql);
+		$requete->execute(['nomUtilisateur' => $nomUtilisateur]);
+
+ 	 	return $requete->fetchColumn() > 0;
 	}
 
 }
