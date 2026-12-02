@@ -21,7 +21,7 @@ a {
     color: black;
 }
 
-input, button, textarea, hr {
+input, button, textarea, select, hr {
     border: 0;
     outline: 0;
 }
@@ -112,7 +112,6 @@ header {
 }
 
 .nav-header-connexion .log-out {
-    border: 1px solid white;
     background-color: #000000;
     color: white;
     transition: all .4s;
@@ -199,6 +198,10 @@ header {
     margin: 40px 0;
 }
 
+.ressource-card-author-name {
+    color: #cadaeb;
+}
+
 .ressource-card-author-name,
 .ressource-card-description{
     margin: 20px 0;
@@ -261,20 +264,22 @@ header {
     font-weight: 600;
 }
 
-.form-login input {
+.form-login input,
+.wrapper-create-ressource textarea {
     font-size: 1.05rem;
     padding: 1.2rem;
     border: 2.5px solid rgba(0, 0, 0, 0.4);
     border-radius: 8px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-    transition: background-color .5s;
+    transition: border-color .3s;
 }
 
 .form-login input::placeholder {
     letter-spacing: 0.05rem;
 }
 
-.form-login input:focus {
+.form-login input:focus,
+.wrapper-create-ressource textarea:focus {
     border-color: #1e64af;
 }
 
@@ -320,4 +325,22 @@ header {
 
 .signup-name-wrapper .form-column {
     flex: 1;
+}
+
+/* Formulaire création ressource */
+.wrapper-create-ressource {
+    max-width: 850px;
+    padding: 2.5rem;
+    gap: 30px;
+}
+
+.wrapper-create-ressource textarea {
+    resize: vertical;
+}
+
+.wrapper-create-ressource select {
+    padding: 1rem;
+    border-radius: 5px;
+    background-color: #b4d0ee;
+    border: 2.5px solid rgba(0, 0, 0, 0.4);
 }
