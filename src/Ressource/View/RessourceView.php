@@ -6,9 +6,9 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 
 class RessourceView extends Vue {
 
-	public function afficherListetous(array $ressources) {
-		foreach ($ressources as $ressource) {
-			echo '<li class="ressource-card">
+    public function afficherListe(array $ressources) {
+        foreach ($ressources as $ressource) {
+            echo '<li class="ressource-card">
                     <div class="ressource-card-header">
                         <h2 class="ressource-card-title">' . e($ressource->getTitre()) . '</h2>
                     </div>
@@ -17,19 +17,17 @@ class RessourceView extends Vue {
                     </div>
                     <p class="ressource-card-description">' . e($ressource->getDescription()) . '</p>
                     <pre class="ressource-card-code"><code class="result-ressource-code">' . e($ressource->getContenu()) . '</code></pre>
-		         
+                 
                     <div class="ressource-card-options">
                         <button class="btn btn-copy" type="button">Copier</button>
                     </div>
                     </li>
                 ';
-		}
-	}
+        }
+    }
 
     public function afficherFormulaireAjout(array $langages, bool $succes = false, array $contexte = []) : void {
         $this->debutePage();
-
-        echo '<h1>Créer une ressource</h1>';
 
         if ($succes) {
             echo '<p>Ressource enregistrée.</p>';
@@ -39,10 +37,15 @@ class RessourceView extends Vue {
             echo '<p>Aucun langage n\'est disponible pour le moment.</p>';
         } else {
             echo '
-            <form action="index.php?module=ressource&amp;route=ajouter" method="post">
+            <form class="form-login wrapper-create-ressource" action="index.php?module=ressource&amp;route=ajouter" method="post">
+            <h1>Créer une ressource</h1>
             <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
-            <label for="titre">Titre</label>
-            <input type="text" name="titre" id="titre" maxlength="50" required>
+            
+            <div class="form-column">
+              <label for="titre">Titre</label>
+              <input type="text" name="titre" id="titre" maxlength="50" required>
+            </div>
+            
             <label for="id_langage">Langage</label>
             <select name="id_langage" id="id_langage" required>';
 
@@ -52,41 +55,22 @@ class RessourceView extends Vue {
 
             echo '
             </select>
+            
+            <div class="form-column">
+              <label for="description">Description</label>
+              <textarea name="description" id="description" rows="4" required></textarea>
+            </div>
 
-            <label for="description">Description</label>
-            <textarea name="description" id="description" rows="4" required></textarea>
+            <div class="form-column">
+                <label for="contenu">Code</label>
+                <textarea name="contenu" id="contenu" rows="15" required></textarea>
+            </div>
 
-            <label for="contenu">Code</label>
-            <textarea name="contenu" id="contenu" rows="15" required></textarea>
-
-            <button type="submit">Enregistrer la ressource</button>
+            <button class="btn form-sign-btn" type="submit">Enregistrer la ressource</button>
             </form>';
         }
 
         $this->affichePage('Créer une ressource', $contexte);
     }
-	    public function afficherListe(array $ressources, array $contexte = []) : void {
-        $this->debutePage();
-
-        echo '<h1>Mes ressources</h1>';
-        echo '<a href="index.php?module=ressource&amp;route=formulaire_ajout">+ Ajouter une ressource</a>';
-
-        if (count($ressources) === 0) {
-            echo '<p>Vous n\'avez pas encore de ressource.</p>';
-        } else {
-            echo '<ul>';
-            foreach ($ressources as $ressource) {
-                echo '<li>';
-                echo '<a href="index.php?module=ressource&amp;route=detail&amp;id='
-                    . (int) $ressource->getId() . '">'
-                    . e($ressource->getTitre())
-                    . '</a>';
-                echo '<p>' . e($ressource->getDescription()) . '</p>';
-                echo '</li>';
-            }
-            echo '</ul>';
-        }
-
-        $this->affichePage('Mes ressources', $contexte);
-    }
 }
+      
