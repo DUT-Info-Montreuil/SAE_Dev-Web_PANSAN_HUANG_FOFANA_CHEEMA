@@ -65,13 +65,10 @@ class UtilisateurView extends Vue {
             <label for="mdp">Mot de passe</label>
             <input placeholder="*******" type="password" name="mdp" id="mdp" required>
         </div>
-
-        <label for="mdp">Mot de passe</label>
-        <input type="password" name="mdp" id="mdp" required>
         
-        <div class="form-column"
+        <div class="form-column">
             <label for="mdpVerif">Mot de passe de confirmation</label>
-            <input type="password" name="mdpVerif" id="mdpVerif" required>
+            <input placeholder="*******" type="password" name="mdpVerif" id="mdpVerif" required>
         </div>
    
         <button class="btn form-sign-btn" type="submit">Créer mon compte</button>
