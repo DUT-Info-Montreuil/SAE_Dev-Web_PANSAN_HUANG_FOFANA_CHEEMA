@@ -72,5 +72,5 @@ class RessourceView extends Vue {
 
         $this->affichePage('Créer une ressource', $contexte);
     }
-
 }
+      

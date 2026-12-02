@@ -100,9 +100,9 @@ class UtilisateurController {
 			die('Erreur : Jeton CSRF invalide.');
 		}
 
-	    	if ($nom === '' || $prenom === '' || $email === '' || $mdp === '' || $mdpVerif === '') {
-			die('Erreur : Tous les champs sont obligatoires.');
-	   	 }
+        if ($nom === '' || $prenom === '' || $email === '' || $mdp === '' || $mdpVerif === '') {
+            die('Erreur : Tous les champs sont obligatoires.');
+        }
 	   	 
 	   	if ($mdp !== $mdpVerif) {
 	    		die ('Erreur : les mots de passe doivent être les mêmes.');
@@ -112,9 +112,9 @@ class UtilisateurController {
 	    		die ("Erreur : L'email existe déjà, veuillez vous connecter");
 	    	}
 	    	
-	    	if (strlen($mdp) < 8) {
-	    		die("Erreur : le mot de passe doit contenir au moins 8 caractères.");
-	    	}
+        if (strlen($mdp) < 8) {
+            die("Erreur : le mot de passe doit contenir au moins 8 caractères.");
+        }
 	    	
 	    	$donnees = [
 		'nom' => $nom,

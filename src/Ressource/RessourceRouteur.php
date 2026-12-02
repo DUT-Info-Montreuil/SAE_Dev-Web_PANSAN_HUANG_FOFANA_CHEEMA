@@ -6,8 +6,7 @@ class RessourceRouteur {
     public function __construct(private RessourceController $ressourceController) {}
 
     public function router() : void {
-        // TODO Route par défaut provisoire : à changer quand la liste des ressources (UC04) existera.
-        $route = $_GET['route'] ?? 'formulaire_ajout';
+                $route = $_GET['route'] ?? 'liste';
 
         switch ($route) {
             case 'formulaire_ajout':
@@ -15,9 +14,12 @@ class RessourceRouteur {
                 break;
             case 'ajouter':
                 $this->ressourceController->ajouter();
+		break;
+	     case 'liste':
+                $this->ressourceController->liste();
                 break;
             default:
-                $this->ressourceController->liste();
+                $this->ressourceController->listeTouteLesRessources();
                 break;
         }
     }
