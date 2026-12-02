@@ -19,7 +19,7 @@ class RessourceRouteur {
                 $this->ressourceController->liste();
                 break;
             default:
-                $this->ressourceController->listeTous();
+                $this->ressourceController->listeTouteLesRessources();
                 break;
         }
     }

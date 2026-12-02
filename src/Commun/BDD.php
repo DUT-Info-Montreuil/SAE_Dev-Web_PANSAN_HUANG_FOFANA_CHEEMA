@@ -5,20 +5,16 @@ abstract class BDD {
 
     public function __construct() {
         if (self::$pdo === null) {
-            $host = 'localhost';
-            $port = 5432;
-            $dbname = 'codeshelf_db';
-            $username = 'postgres';
-            $password = 'psql_pass';
+            $host = 'database-etudiants';
+            $port = 3306;
+            $dbname = 'dutinfopw20166';
+            $username = 'dutinfopw20166';
+            $password = 'jebesymy';
 
-            $dsn = sprintf('pgsql:host=%s;port=%d;dbname=%s', $host, $port, $dbname);
+            $dsn = sprintf('mysql:host=%s;port=%d;dbname=%s;charset=utf8mb4', $host, $port, $dbname);
 
             self::$pdo = new PDO($dsn, $username, $password);
-            self::$pdo->setAttribute(PDO::ATTR_ERRMODE,
-            PDO::ERRMODE_EXCEPTION);
-
-            // mettre app_v1_release comme schéma par defaut
-            self::$pdo->exec('SET SEARCH_PATH TO app_v1_release');
+            self::$pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         }
     }
 }

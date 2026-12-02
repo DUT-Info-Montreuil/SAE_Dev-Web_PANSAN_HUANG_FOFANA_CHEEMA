@@ -17,10 +17,10 @@ class RessourceRepository extends BDD {
 		return $ligne === false ? null : Ressource::fromLigne($ligne);
     }
     
-    	public function findAll() : array {
-		$query = self::$pdo->query("SELECT * FROM ressource");
-		$listeRessource = $query->fetchAll();
-		return $listeRessource;
+    public function findAll() : array {
+		  $query = self::$pdo->query("SELECT * FROM ressource");
+     $listeRessource = $query->fetchAll();
+		  return $listeRessource;
 	}
     
     public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
@@ -72,7 +72,7 @@ class RessourceRepository extends BDD {
             'contenu' => $ressource->getContenu(),
             'id_utilisateur' => $ressource->getIdUtilisateur(),
         ]);
-        $idRessource = (int) self::$pdo->lastInsertId('ressource_id_ressource_seq');
+        $idRessource = (int) self::$pdo->lastInsertId();
 
         try {
             $requete = self::$pdo->prepare(
