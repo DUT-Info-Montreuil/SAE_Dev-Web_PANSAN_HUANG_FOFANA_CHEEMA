@@ -4,7 +4,7 @@ class Utilisateur {
 	private ?int $id;
 	private string $nom;
 	private string $prenom;
-	private string $nomutilisateur;
+	private string $nomUtilisateur;
 	private string $email;
 	private string $mdpHashe;
 	private DateTimeImmutable $dateCreation;
@@ -43,6 +43,8 @@ class Utilisateur {
 	public function getNom() : string { return $this->nom; }
     
 	public function getPrenom() : string { return $this->prenom; }
+	
+	public function getNomUtilisateur() : string { return $this->nomUtilisateur; }
 
 	public function getEmail() : string { return $this->email; }
 
