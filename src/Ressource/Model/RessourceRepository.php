@@ -16,14 +16,16 @@ class RessourceRepository extends BDD {
 
 		return $ligne === false ? null : Ressource::fromLigne($ligne);
     }
-    
+   
+  
+  
     public function findAll() : array {
 		  $query = self::$pdo->query("SELECT * FROM ressource");
      $listeRessource = $query->fetchAll();
 		  return $listeRessource;
 	}
     
-    public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
+  public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
     	$ressourceCopiee = $this->findById($idRessource);
     	
     	if ($ressourceCopiee === null) {
@@ -35,7 +37,6 @@ class RessourceRepository extends BDD {
     	
     	return self::$pdo->lastInsertId();
     }
-
 
     public function findLangages() : array {
         $requete = self::$pdo->query('SELECT id_langage, libelle FROM langage ORDER BY libelle');

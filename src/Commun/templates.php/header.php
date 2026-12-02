@@ -6,33 +6,42 @@
         <a href="">
             <img src="" alt="Logo CodeShelf">
         </a>
-    
-        <ul>
-            <li><a href="index.php">Home</a></li>
-            <li><a href="#">À propos de nous</a></li>
-            <li><a href="#">Nous contacter</a></li>
+        
+        <ul class="nav-header-contact">
+            <li><a href="">Accueil</a></li>
+            <li><a href="">À propos</a></li>
+            <li><a href="">Nous contacter</a></li>
         </ul>
 
-        <ul>
-            <?php if ($connecte !== null && $connecte) : ?>
+        <form action="index.php?module=ressource&route=rechercher" method="get">
+            <div class="search-bar-ressources">
+                <input class="search-bar-input" type="search" name="titre" id="titre" placeholder="Recherchez une ressource...">
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </form>
+
+        <ul class="nav-header-connexion">
+            <?php if($connecte != null && $connecte) :  ?>
                 <li>
-                    <p><?= e($contexte['nom']) ?></p>
+                    <p class="header-user-name"> <?= e($contexte['nom']) ?></p>
                 </li>
                 <li>
                     <form action="index.php?module=utilisateur&route=deconnecter" method="post">
                         <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
-                        <button type="submit">Se déconnecter</button>
+                        <button class="btn log-out" type="submit">Se déconnecter</button>
                     </form>
                 </li>
             <?php else : ?>
-                <li>
-                    <a href="index.php?module=utilisateur&route=formulaire_inscription">S'inscrire</a>
-                </li>
-                <li>
-                    <a href="index.php?module=utilisateur&route=formulaire_connexion">Se connecter</a>
-                </li>
+            <li>
+                <a class="btn sign-up" href="index.php?module=utilisateur&route=formulaire_inscription">S'inscrire</a>
+            </li>
+
+            <li>
+                <a class="btn sign-in" href="index.php?module=utilisateur&route=formulaire_connexion">Se connecter</a>
+            </li>
             <?php endif; ?>
         </ul>
-
     </nav>
 </header>
