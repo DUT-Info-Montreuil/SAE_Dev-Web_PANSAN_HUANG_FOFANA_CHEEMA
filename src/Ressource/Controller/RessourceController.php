@@ -51,7 +51,7 @@ class RessourceController {
     public function liste() : void{
         $idUtilisateur = $this->exigerConnecte();
         $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
-        $this->ressourceView->afficherListe($user ,$this->contexte($idUtilisateur));
+        $this->ressourceView->afficherListe($ressources ,$this->contexte($idUtilisateur));
     }
 
     public function ajouter() : void {
