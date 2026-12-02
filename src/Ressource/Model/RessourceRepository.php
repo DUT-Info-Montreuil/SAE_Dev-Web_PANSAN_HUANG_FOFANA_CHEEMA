@@ -7,29 +7,28 @@
       parent::__construct();
    }
 
-   // TODO: PREG_QUOTE() !!!
     public function filtrer(string $query, string $filtre) : ?array {
     $filtreChaineSQl = '';
     $marqueurs = [];
 
     switch ($filtre) {
       case 'titre':
-          $filtreChaineSQl .= 'titre ~* :titre';
-          $marqueurs['titre'] = $query;
+          $filtreChaineSQl .= 'titre REGEXP :titre';
+          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
           break;
         case 'description':
-          $filtreChaineSQl .= 'description ~* :description';
-          $marqueurs['description'] = $query;
+          $filtreChaineSQl .= 'description REGEXP :description';
+          $marqueurs['description'] = '[[:<:]]' . preg_quote($query, '/');
           break;
         case 'contenu':
-          $filtreChaineSQl .= 'contenu ~* :contenu';
-          $marqueurs['contenu'] = $query;
+          $filtreChaineSQl .= 'contenu REGEXP :contenu';
+          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
           break;
         default:
-          $filtreChaineSQl .= 'titre ~* :titre OR description ~* :description OR contenu ~* :contenu';
-          $marqueurs['titre'] = '\y' . preg_quote($query, '/');
-          $marqueurs['description'] = '\y' .  preg_quote($query, '/');
-          $marqueurs['contenu'] = '\y' . preg_quote($query, '/');
+          $filtreChaineSQl .= 'titre REGEXP :titre OR description REGEXP :description OR contenu REGEXP :contenu';
+          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['description'] = '[[:<:]]' .  preg_quote($query, '/');
+          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
           break;
     }
 
