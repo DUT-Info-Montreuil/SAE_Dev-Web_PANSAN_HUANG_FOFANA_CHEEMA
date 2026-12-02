@@ -51,8 +51,8 @@ class UtilisateurView extends Vue {
         <label for="mdp">Mot de passe</label>
         <input type="password" name="mdp" id="mdp" required>
         
-        <label for="mdpConfirmation">Mot de passe de confirmation</label>
-        <input type="password" name="mdpConfirmation" id="mdpConfirmation" required>
+        <label for="mdpVerif">Mot de passe de confirmation</label>
+        <input type="password" name="mdpVerif" id="mdpVerif" required>
 
         <button type="submit">Créer mon compte</button>
 
