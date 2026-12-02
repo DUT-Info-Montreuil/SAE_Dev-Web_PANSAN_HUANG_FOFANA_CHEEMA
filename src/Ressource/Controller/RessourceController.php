@@ -39,9 +39,9 @@ class RessourceController {
         ];
     }
     
-    public function listeTous() : void {
+    public function listeTouteLesRessources() : void {
     	$tab = $this->ressourceRepository->findAll();
-	$this->ressourceView->afficherListe($tab);
+	    $this->ressourceView->afficherListetous($tab);
     }
 
     public function formulaireAjout() : void {
