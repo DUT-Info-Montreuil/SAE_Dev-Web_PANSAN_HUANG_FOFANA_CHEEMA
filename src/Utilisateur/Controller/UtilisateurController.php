@@ -52,7 +52,10 @@ class UtilisateurController {
 				session_regenerate_id(true);
 	
 				$_SESSION['id_utilisateur'] = $utilisateur->getId();
-
+				$contexte = [
+       		 	'connecte' => isset($_SESSION['id_utilisateur']),
+      			 'nom' => '',
+    			];
 				header('Location: index.php');
 				exit();
 			}
