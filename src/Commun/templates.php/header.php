@@ -13,7 +13,9 @@
             <li><a href="">Nous contacter</a></li>
         </ul>
 
-        <form action="index.php?module=ressource&route=rechercher" method="get">
+        <form action="index.php" method="get">
+            <input type="hidden" name="module" value="ressource">
+            <input type="hidden" name="route" value="rechercher">
             <div class="search-bar-ressources">
                 <input class="search-bar-input" type="search" name="titre" id="titre" placeholder="Recherchez une ressource...">
                 <button type="submit">

@@ -38,7 +38,7 @@ class Utilisateur {
         $utilisateur = new self((int)$ligne['id_utilisateur']);
 
         $utilisateur->nom = $ligne['nom'];
-        $utilisateur->prenom = $ligne['nom'];
+        $utilisateur->prenom = $ligne['prenom'];
 
         return $utilisateur;
     }

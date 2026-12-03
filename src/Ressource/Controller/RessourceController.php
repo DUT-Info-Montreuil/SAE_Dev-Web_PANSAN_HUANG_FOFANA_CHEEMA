@@ -119,7 +119,6 @@ class RessourceController {
         exit();
     }
 
-    
     public function rechercher() : void {
         $module = filter_input(INPUT_GET, 'module');
         $route = filter_input(INPUT_GET, 'route');
@@ -136,20 +135,9 @@ class RessourceController {
             die('Erreur : aucune requête effectuée.');
         }
 
-        $filtre = $_GET['filtre'] ?? null;
+        $filtre = $_GET['filtre'] ?? 'tous';
 
-        if ($filtre) {
-            if (!in_array($_GET['filtre'], Ressource::filtresValides())) {
-                http_response_code(400);
-                die('Erreur : filtre invalide.');
-            }
-
-            $ressource = $this->ressourceRepository->rechercher($query, $filtre);
-        }
-
-        else {
-            $ressource = $this->ressourceRepository->rechercher($query);
-        }
+        $ressource = $this->ressourceRepository->rechercher($query);
 
         $this->ressourceView->afficherRecherche($ressource, $query);
     }

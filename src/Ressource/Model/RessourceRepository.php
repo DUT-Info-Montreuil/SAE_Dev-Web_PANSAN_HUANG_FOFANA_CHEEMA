@@ -110,7 +110,7 @@ class RessourceRepository extends BDD {
           $filtreChaineSQl .= 'contenu REGEXP :contenu';
           $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
           break;
-        default:
+        case 'tous':
           $filtreChaineSQl .= 'titre REGEXP :titre OR description REGEXP :description OR contenu REGEXP :contenu';
           $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
           $marqueurs['description'] = '[[:<:]]' .  preg_quote($query, '/');
@@ -138,7 +138,8 @@ class RessourceRepository extends BDD {
 
     $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
 
-      return array_map([Ressource::class, 'fromLigne'], $lignes);
-  }
+    return array_map([Ressource::class, 'fromLigne'], $lignes);
+
+    }
 
 }
