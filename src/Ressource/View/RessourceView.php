@@ -7,6 +7,8 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 class RessourceView extends Vue {
 
     public function afficherListe(array $ressources) {
+        $this->debutePage();
+        echo '<div class="container-ressources"><h1 class="home-title-welcome">Liste des ressources</h1><ul>';
         foreach ($ressources as $ressource) {
             echo '<li class="ressource-card">
                     <div class="ressource-card-header">
@@ -24,6 +26,8 @@ class RessourceView extends Vue {
                     </li>
                 ';
         }
+        echo '</ul></div>';
+        $this->affichePage('Ressources');
     }
 
     public function afficherFormulaireAjout(array $langages, bool $succes = false, array $contexte = []) : void {
