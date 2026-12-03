@@ -15,12 +15,20 @@ class Ressource {
 
     public static function fromLigne(array $ligne) : self {
         $ressource = new self($ligne['id_ressource']);
-
         $ressource->titre = $ligne['titre'];
         $ressource->description = $ligne['description'];
         $ressource->contenu = $ligne['contenu'];
-
         $ressource->utilisateur = Utilisateur::fromLigneRessource($ligne);
+
+        return $ressource;
+    }
+
+    public static function fromFormulaire(array $donnees, ?int $id = NULL) : self {
+        $ressource = new self($id);
+        $ressource->titre = $donnees['titre'];
+        $ressource->description = $donnees['description'];
+        $ressource->contenu = $donnees['contenu'];
+        $ressource->utilisateur = new Utilisateur((int) $donnees['id_utilisateur']);
 
         return $ressource;
     }

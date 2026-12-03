@@ -24,6 +24,10 @@
             </div>
         </form>
 
+        <a class="btn" href="index.php?module=ressource&amp;route=formulaire_ajout">
+            Créer une ressource
+        </a>
+
         <ul class="nav-header-connexion">
             <?php if($connecte != null && $connecte) :  ?>
                 <li>
