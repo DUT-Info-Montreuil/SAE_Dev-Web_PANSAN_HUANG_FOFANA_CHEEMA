@@ -7,11 +7,13 @@ CREATE TABLE IF NOT EXISTS utilisateur2
     id_utilisateur INT NOT NULL AUTO_INCREMENT,
     nom VARCHAR(50) NOT NULL,
     prenom VARCHAR(50) NOT NULL,
+    nom_utilisateur VARCHAR(50) NOT NULL,
     email VARCHAR(50) NOT NULL,
     mot_de_passe_hash VARCHAR(255) NOT NULL,
     date_creation DATETIME NOT NULL,
     PRIMARY KEY (id_utilisateur),
-    CONSTRAINT unique_utilisateur_email UNIQUE (email)
+    CONSTRAINT unique_utilisateur_email UNIQUE (email),
+    CONSTRAINT unique_utilisateur_nom_utilisateur UNIQUE (nom_utilisateur)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS langage
