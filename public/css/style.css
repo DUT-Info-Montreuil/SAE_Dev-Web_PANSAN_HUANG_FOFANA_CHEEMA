@@ -344,3 +344,10 @@ header {
     background-color: #b4d0ee;
     border: 2.5px solid rgba(0, 0, 0, 0.4);
 }
+
+/* Formulaire inscription erreur pour les champs */
+.erreur {
+    color: red;
+    
+   
+}
