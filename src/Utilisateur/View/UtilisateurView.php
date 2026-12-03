@@ -7,7 +7,7 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 class UtilisateurView extends Vue {
     public function afficherFormulaireConnexion(array $contexte) {
         $this->debutePage();
-        
+        $erreurs = $contexte['erreurs'] ?? [];
         echo '
         <form class="form-login wrapper-sign-in" action="index.php?module=utilisateur&route=connecter" method="post">
             <h1>Connexion</h1>
@@ -21,6 +21,7 @@ class UtilisateurView extends Vue {
             <div class="sign-in-password">
                 <label for="mdp">Mot de passe</label>
                 <input placeholder="********" type="password" name="mdp" id="mdp">
+                '.(!empty($erreurs['connexion']) ? '<p class="erreur">'.htmlspecialchars($erreurs['connexion']).'</p>' : '').'
             </div>
 
             <button class="btn form-sign-btn" type="submit">Se connecter</button>

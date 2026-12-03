@@ -36,26 +36,36 @@ class UtilisateurController {
 		$email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
 		$mdp = filter_input(INPUT_POST, 'mdp');
 
+		$erreurs = [];
+
 		if ($email === null || !$email
 		|| $mdp === null || !$mdp) {
-		    http_response_code(400);
-		    die('Erreur : les informations envoyées sont erronées.');
+		    $erreurs['connexion'] = "Veuillez remplir tous les champs.";
 		}
+		else {
+			$utilisateur = $this->utilisateurRepository->findByEmail($email);
 
+			if ($utilisateur === null || !password_verify($mdp, $utilisateur->getMdpHashe())) {
+		 	  $erreurs['connexion'] = "L'adresse e-mail ou le mot de passe est incorrect.";
+			}
+			else {
+				session_regenerate_id(true);
+	
+				$_SESSION['id_utilisateur'] = $utilisateur->getId();
 
-		$utilisateur = $this->utilisateurRepository->findByEmail($email);
-
-		if ($utilisateur === null || !password_verify($mdp, $utilisateur->getMdpHashe())) {
-		    http_response_code(400);
-		    die('Erreur : les informations ne correspondent pas.');
+				header('Location: index.php');
+				exit();
+			}
 		}
-
-		session_regenerate_id(true);
-
-		$_SESSION['id_utilisateur'] = $utilisateur->getId();
-
-		header('Location: index.php');
-		exit();
+		
+		if (!empty($erreurs)) {
+  		 	$contexte = [
+       		 	'connecte' => isset($_SESSION['id_utilisateur']),
+      			 'nom' => '',
+        	 	'erreurs' => $erreurs
+    			];
+    			$this->utilisateurView->afficherFormulaireConnexion($contexte);
+		}
         }
 
         public function deconnecter() {
