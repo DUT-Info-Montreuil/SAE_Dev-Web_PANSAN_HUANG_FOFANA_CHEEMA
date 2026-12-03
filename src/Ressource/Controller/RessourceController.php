@@ -19,8 +19,8 @@ class RessourceController {
         $idUtilisateur = filter_var($_SESSION['id_utilisateur'] ?? null, FILTER_VALIDATE_INT);
 
         if ($idUtilisateur === false) {
-            http_response_code(401);
-            die('Erreur : vous devez être connecté.');
+            header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+            exit();
         }
         return $idUtilisateur;
     }
@@ -29,8 +29,8 @@ class RessourceController {
         $utilisateur = $this->utilisateurRepository->findById($idUtilisateur);
 
         if ($utilisateur === null) {
-            http_response_code(401);
-            die('Erreur : vous devez être connecté.');
+            header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+            exit();
         }
 
         return [
