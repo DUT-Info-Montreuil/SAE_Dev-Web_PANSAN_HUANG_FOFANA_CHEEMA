@@ -1,35 +1,37 @@
 <?php
 
-class Ressource {
+require_once __DIR__ . '/../../Utilisateur/Model/Utilisateur.php';
 
+class Ressource {
     private ?int $id;
     private string $titre;
-    private string $description;
+    private ?string $description;
     private string $contenu;
-    private int $idUtilisateur;
+    private Utilisateur $utilisateur;
 
     public function __construct(?int $id = NULL) {
         $this->id = $id;
     }
 
-    public static function fromFormulaire(array $donnees, ?int $id = NULL) : self {
-        $ressource = new self($id);
-        $ressource->titre = $donnees['titre'];
-        $ressource->description = $donnees['description'];
-        $ressource->contenu = $donnees['contenu'];
-        $ressource->idUtilisateur = $donnees['id_utilisateur'];
+    public static function fromLigne(array $ligne) : self {
+        $ressource = new self($ligne['id_ressource']);
+
+        $ressource->titre = $ligne['titre'];
+        $ressource->description = $ligne['description'];
+        $ressource->contenu = $ligne['contenu'];
+
+        $ressource->utilisateur = Utilisateur::fromLigneRessource($ligne);
+
         return $ressource;
     }
-    
-        public static function fromLigne(array $ligne) : self {
-		$ressource = new self((int)$ligne['id_ressource']);
 
-		$ressource->titre = $ligne['titre'];
-		$ressource->description = $ligne['description'];
-		$ressource->contenu = $ligne['contenu'];
-		$ressource->idUtilisateur = $ligne['id_utilisateur'];
-
-		return $ressource;
+    public static function filtresValides() : array {
+        return [
+            'tous',
+            'titre',
+            'description',
+            'contenu',
+        ];
     }
 
     public function getId() : ?int {
@@ -49,7 +51,11 @@ class Ressource {
     }
 
     public function getIdUtilisateur() : int {
-        return $this->idUtilisateur;
+        return $this->utilisateur->getId();
+    }
+
+    public function getNomUtilisateur() : string {
+        return $this->utilisateur->getNom();
     }
 
 }

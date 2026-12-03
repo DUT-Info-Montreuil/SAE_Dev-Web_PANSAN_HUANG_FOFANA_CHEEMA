@@ -36,26 +36,36 @@ class UtilisateurController {
 		$email = filter_input(INPUT_POST, 'email', FILTER_VALIDATE_EMAIL);
 		$mdp = filter_input(INPUT_POST, 'mdp');
 
+		$erreurs = [];
+
 		if ($email === null || !$email
 		|| $mdp === null || !$mdp) {
-		    http_response_code(400);
-		    die('Erreur : les informations envoyées sont erronées.');
+		    $erreurs['connexion'] = "Veuillez remplir tous les champs.";
 		}
+		else {
+			$utilisateur = $this->utilisateurRepository->findByEmail($email);
 
+			if ($utilisateur === null || !password_verify($mdp, $utilisateur->getMdpHashe())) {
+		 	  $erreurs['connexion'] = "L'adresse e-mail ou le mot de passe est incorrect.";
+			}
+			else {
+				session_regenerate_id(true);
+	
+				$_SESSION['id_utilisateur'] = $utilisateur->getId();
 
-		$utilisateur = $this->utilisateurRepository->findByEmail($email);
-
-		if ($utilisateur === null || !password_verify($mdp, $utilisateur->getMdpHashe())) {
-		    http_response_code(400);
-		    die('Erreur : les informations ne correspondent pas.');
+				header('Location: index.php');
+				exit();
+			}
 		}
-
-		session_regenerate_id(true);
-
-		$_SESSION['id_utilisateur'] = $utilisateur->getId();
-
-		header('Location: index.php');
-		exit();
+		
+		if (!empty($erreurs)) {
+  		 	$contexte = [
+       		 	'connecte' => isset($_SESSION['id_utilisateur']),
+      			 'nom' => '',
+        	 	'erreurs' => $erreurs
+    			];
+    			$this->utilisateurView->afficherFormulaireConnexion($contexte);
+		}
         }
 
         public function deconnecter() {
@@ -86,6 +96,7 @@ class UtilisateurController {
         public function inscrire() : void {
                 $nom = $_POST['nom'] ?? '';
     	        $prenom = $_POST['prenom'] ?? '';
+    	        $nomUtilisateur = $_POST['nomUtilisateur'] ?? '';
     	        $email = $_POST['email'] ?? '';
     	        $mdp = $_POST['mdp'] ?? '';
     	        $mdpVerif = $_POST['mdpVerif'] ?? '';
@@ -99,35 +110,76 @@ class UtilisateurController {
 			http_response_code(403);
 			die('Erreur : Jeton CSRF invalide.');
 		}
+		
+		$erreurs = [];
 
-        if ($nom === '' || $prenom === '' || $email === '' || $mdp === '' || $mdpVerif === '') {
-            die('Erreur : Tous les champs sont obligatoires.');
-        }
-	   	 
-	   	if ($mdp !== $mdpVerif) {
-	    		die ('Erreur : les mots de passe doivent être les mêmes.');
-	    	}
-	    
-		if ($this->utilisateurRepository->emailExisteDeja($email)) {
-	    		die ("Erreur : L'email existe déjà, veuillez vous connecter");
-	    	}
-	    	
-        if (strlen($mdp) < 8) {
-            die("Erreur : le mot de passe doit contenir au moins 8 caractères.");
-        }
-	    	
-	    	$donnees = [
-		'nom' => $nom,
-		'prenom' => $prenom,
-		'email' => $email,
-		'mdp' => $mdp
-	   	 ];
+		if ($nom === '') {
+		    $erreurs['nom'] = "Le nom est obligatoire.";
+		}
+		
+		if ($prenom === '') {
+			$erreurs['prenom'] = "Le prénom est obligatoire.";
+		}
+		
+		if ($nomUtilisateur === '') {
+			$erreurs['nomUtilisateur'] = "Le nom d'utilisateur est obligatoire.";
+		}
+		
+		elseif ($this->utilisateurRepository->nomUtilisateurExisteDeja($nomUtilisateur)) {
+			$erreurs['nomUtilisateur'] = "Le nom d'utilisateur existe déjà, veuillez vous connecter.";
+		}
+		
+		if ($email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+			$erreurs['email'] = "Veuillez saisir une adresse e-mail valide.";
+		}
+		
+		elseif($this->utilisateurRepository->emailExisteDeja($email)) {
+			$erreurs['email'] = "L'e-mail existe déjà, veuillez vous connecter.";
+		}
+		
+		if ($mdp === '') {
+			$erreurs['mdp'] = "Le mot de passe est obligatoire.";
+		}
+		
+		elseif (strlen($mdp) < 8) {
+			$erreurs['mdp'] = "Le mot de passe doit contenir au moins 8 caractères.";
+		}
+		
+		if ($mdpVerif === '') {
+			$erreurs['mdpVerif'] = "La vérification du mot de passe est obligatoire.";
+		}
+		
+		elseif ($mdp !== $mdpVerif ){
+			$erreurs['mdpVerif'] = "Les mots de passe doivent être les mêmes.";
+		}	 
+		   	 
+		if (!empty($erreurs)) {
+			$contexte = [
+				'connecte' => isset($_SESSION['id_utilisateur']),
+				'nom' => $nom,
+				'prenom' => $prenom,
+				'nomUtilisateur' => $nomUtilisateur,
+				'email' => $email,
+				'erreurs' => $erreurs
+			];
+			$this->utilisateurView->afficherFormulaireInscription($contexte);
+		}
+		
+		else {
+		    	$donnees = [
+			'nom' => $nom,
+			'prenom' => $prenom,
+			'nomUtilisateur' => $nomUtilisateur,
+			'email' => $email,
+			'mdp' => $mdp
+		   	 ];
 
-		$utilisateur = Utilisateur::fromFormulaire($donnees);
+			$utilisateur = Utilisateur::fromFormulaire($donnees);
 
-		$id = $this->utilisateurRepository->ajouter($utilisateur);
-		$utilisateur->setId($id);
-		header('Location: index.php?module=utilisateur&route=formulaire_connexion');
-		exit();
-	    }
+			$id = $this->utilisateurRepository->ajouter($utilisateur);
+			$utilisateur->setId($id);
+			header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+			exit();
+		}
+	}
 }

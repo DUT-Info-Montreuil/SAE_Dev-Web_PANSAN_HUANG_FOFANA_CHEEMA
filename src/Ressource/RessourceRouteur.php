@@ -15,11 +15,11 @@ class RessourceRouteur {
             case 'ajouter':
                 $this->ressourceController->ajouter();
 		break;
-	     case 'liste':
-                $this->ressourceController->liste();
+        case 'recherche':
+                $this->ressourceController->rechercher();
                 break;
             default:
-                $this->ressourceController->listeTouteLesRessources();
+                $this->ressourceController->liste();
                 break;
         }
     }

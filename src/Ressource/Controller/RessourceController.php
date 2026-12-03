@@ -53,10 +53,13 @@ class RessourceController {
         $this->ressourceView->afficherFormulaireAjout($langages, $succes, $this->contexte($idUtilisateur));
     }
 
-        public function liste() : void{
-        $idUtilisateur = $this->exigerConnecte();
+    public function listeUtilisateur() : void{
         $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
-        $this->ressourceView->afficherListe($ressources, $this->contexte($idUtilisateur));
+        $this->ressourceView->afficherListe($ressources);
+    }
+
+    public function liste() : void {
+        $this->ressourceView->afficherListe($this->ressourceRepository->findAll());
     }
 
     public function ajouter() : void {
@@ -117,6 +120,29 @@ class RessourceController {
         // dès que cette page existera.
         header('Location: index.php?module=ressource&route=formulaire_ajout&succes=1');
         exit();
+    }
+
+    public function rechercher() : void {
+        $module = filter_input(INPUT_GET, 'module');
+        $route = filter_input(INPUT_GET, 'route');
+
+        if ($module === null || !$module || $module !== 'ressource'
+        || $route === null || !$route || $route !== 'rechercher') {
+            http_response_code(403);
+            die('Erreur : accès à la page refusée.');
+        }
+
+        $query = filter_input(INPUT_GET, 'query');
+        if ($query === null || !$query) {
+            http_response_code(400);
+            die('Erreur : aucune requête effectuée.');
+        }
+
+        $filtre = $_GET['filtre'] ?? 'tous';
+
+        $ressource = $this->ressourceRepository->rechercher($query);
+
+        $this->ressourceView->afficherRecherche($ressource, $query);
     }
 
 }

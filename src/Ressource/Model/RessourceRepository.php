@@ -6,7 +6,8 @@ require_once __DIR__ . '/Ressource.php';
 class RessourceRepository extends BDD {
 	
 	public function findById(int $id) : ?Ressource {
-		$sql = 'SELECT * FROM ressource WHERE id_ressource = :id_ressource';
+		$sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+            FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_ressource = :id_ressource';
 		$requete = self::$pdo->prepare($sql);
 		$requete->execute([
 		    'id_ressource' => $id,
@@ -16,14 +17,33 @@ class RessourceRepository extends BDD {
 
 		return $ligne === false ? null : Ressource::fromLigne($ligne);
     }
-   
-  
+
   
     public function findAll() : array {
-		  $query = self::$pdo->query("SELECT * FROM ressource");
-     $listeRessource = $query->fetchAll();
-		  return $listeRessource;
+        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur)';
+
+		$requete = self::$pdo->query($sql);
+
+        $lignes = $requete->fetchAll();
+
+		return array_map([Ressource::class, 'fromLigne'], $lignes);
 	}
+
+    public function findByUtilisateur(int $idUtilisateur) : array {
+        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+        FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_utilisateur = :id_utilisateur';
+        $requete = self::$pdo->prepare($sql);
+        $requete->execute([
+            'id_utilisateur' => $idUtilisateur,
+        ]);
+
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        return array_map([Ressource::class, 'fromLigne'], $lignes);
+    }
+
+
     
   public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
     	$ressourceCopiee = $this->findById($idRessource);
@@ -47,20 +67,6 @@ class RessourceRepository extends BDD {
         return $langages;
     }
 
-        public function findByUtilisateur(int $idUtilisateur) : array{
-        $requete = self::$pdo->prepare("SELECT * FROM ressource WHERE id_utilisateur = :idUtilisateur
-        ORDER BY id_ressource DESC ");
-        $requete->execute([
-            'idUtilisateur' => $idUtilisateur,
-        ]);
-        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
-        $ressources = [];
-
-        foreach($lignes as $ligne){
-            $ressources[] = Ressource::fromLigne($ligne);
-        }
-        return $ressources;
-    }
 
     public function ajouter(Ressource $ressource, int $idLangage) : int {
         $requete = self::$pdo->prepare(
@@ -91,6 +97,55 @@ class RessourceRepository extends BDD {
         }
 
         return $idRessource;
+    }
+
+    public function filtrer(string $query, string $filtre) : ?array {
+    $filtreChaineSQl = '';
+    $marqueurs = [];
+
+    switch ($filtre) {
+      case 'titre':
+          $filtreChaineSQl .= 'titre REGEXP :titre';
+          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+        case 'description':
+          $filtreChaineSQl .= 'description REGEXP :description';
+          $marqueurs['description'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+        case 'contenu':
+          $filtreChaineSQl .= 'contenu REGEXP :contenu';
+          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+        case 'tous':
+          $filtreChaineSQl .= 'titre REGEXP :titre OR description REGEXP :description OR contenu REGEXP :contenu';
+          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['description'] = '[[:<:]]' .  preg_quote($query, '/');
+          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+    }
+
+    return [
+      'filtre_chaine' => $filtreChaineSQl,
+      'marqueurs' => $marqueurs,
+    ];
+
+   }
+
+  public function rechercher(string $query, string $filtre = 'tous') : array {
+
+    $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE ';
+
+    $filtreTab = $this->filtrer($query, $filtre);
+    $sql .= $filtreTab['filtre_chaine'];
+
+    $requete = self::$pdo->prepare($sql);
+    $requete->execute($filtreTab['marqueurs']);
+
+    $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+    return array_map([Ressource::class, 'fromLigne'], $lignes);
+
     }
 
 }
