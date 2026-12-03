@@ -143,6 +143,7 @@ class UtilisateurController {
 			$erreurs['mdpVerif'] = "Les mots de passe doivent être les mêmes.";
 		}
 		   	 
+		   	 
 		if (!empty($erreurs)) {
 			$contexte = [
 				'connecte' => isset($_SESSION['id_utilisateur']),
