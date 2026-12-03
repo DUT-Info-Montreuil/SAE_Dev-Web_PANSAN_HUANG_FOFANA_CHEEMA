@@ -119,8 +119,8 @@ class UtilisateurController {
 			$erreurs['nomUtilisateur'] = "Le nom d'utilisateur existe déjà, veuillez vous connecter.";
 		}
 		
-		if ($email === '') {
-			$erreurs['email'] = "L'email est obligatoire.";
+		if ($email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+			$erreurs['email'] = "Veuillez saisir une adresse email valide.";
 		}
 		
 		elseif($this->utilisateurRepository->emailExisteDeja($email)) {
@@ -141,8 +141,7 @@ class UtilisateurController {
 		
 		elseif ($mdp !== $mdpVerif ){
 			$erreurs['mdpVerif'] = "Les mots de passe doivent être les mêmes.";
-		}
-		   	 
+		}	 
 		   	 
 		if (!empty($erreurs)) {
 			$contexte = [
