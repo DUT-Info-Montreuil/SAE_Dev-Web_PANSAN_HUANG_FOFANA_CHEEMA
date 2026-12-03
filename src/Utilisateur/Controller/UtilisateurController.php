@@ -130,11 +130,11 @@ class UtilisateurController {
 		}
 		
 		if ($email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-			$erreurs['email'] = "Veuillez saisir une adresse email valide.";
+			$erreurs['email'] = "Veuillez saisir une adresse e-mail valide.";
 		}
 		
 		elseif($this->utilisateurRepository->emailExisteDeja($email)) {
-			$erreurs['email'] = "L'email existe déjà, veuillez vous connecter.";
+			$erreurs['email'] = "L'e-mail existe déjà, veuillez vous connecter.";
 		}
 		
 		if ($mdp === '') {
