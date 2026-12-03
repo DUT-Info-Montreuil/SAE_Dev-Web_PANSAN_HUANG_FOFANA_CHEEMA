@@ -1,0 +1,54 @@
+<?php $connecte = $contexte['connecte'] ?? null; ?>
+
+<header>
+    <nav class="nav-header-main">
+        
+        <a href="">
+            <img src="" alt="Logo CodeShelf">
+        </a>
+        
+        <ul class="nav-header-contact">
+            <li><a href="">Accueil</a></li>
+            <li><a href="">À propos</a></li>
+            <li><a href="">Nous contacter</a></li>
+        </ul>
+
+
+        <form action="index.php" method="get">
+            <input type="hidden" name="module" value="ressource">
+            <input type="hidden" name="route" value="rechercher">
+            <div class="search-bar-ressources">
+                <input class="search-bar-input" type="search" name="titre" id="titre" placeholder="Recherchez une ressource...">
+                <button type="submit">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </form>
+
+        <a class="btn" href="index.php?module=ressource&amp;route=formulaire_ajout">
+            Créer une ressource
+        </a>
+
+        <ul class="nav-header-connexion">
+            <?php if($connecte != null && $connecte) :  ?>
+                <li>
+                    <p class="header-user-name"> <?= e($contexte['nom']) ?></p>
+                </li>
+                <li>
+                    <form action="index.php?module=utilisateur&route=deconnecter" method="post">
+                        <input type="hidden" name="csrf" value="<?= e(Csrf::jeton()) ?>">
+                        <button class="btn log-out" type="submit">Se déconnecter</button>
+                    </form>
+                </li>
+            <?php else : ?>
+            <li>
+                <a class="btn sign-up" href="index.php?module=utilisateur&route=formulaire_inscription">S'inscrire</a>
+            </li>
+
+            <li>
+                <a class="btn sign-in" href="index.php?module=utilisateur&route=formulaire_connexion">Se connecter</a>
+            </li>
+            <?php endif; ?>
+        </ul>
+    </nav>
+</header>

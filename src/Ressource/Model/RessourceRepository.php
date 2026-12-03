@@ -1,0 +1,151 @@
+<?php
+
+require_once __DIR__ . '/../../Commun/BDD.php';
+require_once __DIR__ . '/Ressource.php';
+
+class RessourceRepository extends BDD {
+	
+	public function findById(int $id) : ?Ressource {
+		$sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+            FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_ressource = :id_ressource';
+		$requete = self::$pdo->prepare($sql);
+		$requete->execute([
+		    'id_ressource' => $id,
+		]);
+		
+		$ligne = $requete->fetch(PDO::FETCH_ASSOC);
+
+		return $ligne === false ? null : Ressource::fromLigne($ligne);
+    }
+
+  
+    public function findAll() : array {
+        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur)';
+
+		$requete = self::$pdo->query($sql);
+
+        $lignes = $requete->fetchAll();
+
+		return array_map([Ressource::class, 'fromLigne'], $lignes);
+	}
+
+    public function findByUtilisateur(int $idUtilisateur) : array {
+        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+        FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_utilisateur = :id_utilisateur';
+        $requete = self::$pdo->prepare($sql);
+        $requete->execute([
+            'id_utilisateur' => $idUtilisateur,
+        ]);
+
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        return array_map([Ressource::class, 'fromLigne'], $lignes);
+    }
+
+
+    
+  public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
+    	$ressourceCopiee = $this->findById($idRessource);
+    	
+    	if ($ressourceCopiee === null) {
+    		return null;
+    	}
+    	
+    	$requete = self::$pdo->prepare("INSERT INTO ressource(titre, description, contenu, id_utilisateur) VALUES( :titre, :description, :contenu, :id_utilisateur)");
+    	$requete->execute(["titre" => $ressourceCopiee->getTitre(), "description" => $ressourceCopiee->getDescription(), "contenu" => $ressourceCopiee->getContenu(), "id_utilisateur" => $idUtilisateur]);
+    	
+    	return self::$pdo->lastInsertId();
+    }
+
+    public function findLangages() : array {
+        $requete = self::$pdo->query('SELECT id_langage, libelle FROM langage ORDER BY libelle');
+        $langages = [];
+        while ($ligne = $requete->fetch(PDO::FETCH_ASSOC)) {
+            $langages[(int) $ligne['id_langage']] = $ligne['libelle'];
+        }
+        return $langages;
+    }
+
+
+    public function ajouter(Ressource $ressource, int $idLangage) : int {
+        $requete = self::$pdo->prepare(
+            'INSERT INTO ressource (titre, description, contenu, id_utilisateur) 
+                    VALUES (:titre, :description, :contenu, :id_utilisateur)'
+        );
+        $requete->execute([
+            'titre' => $ressource->getTitre(),
+            'description' => $ressource->getDescription(),
+            'contenu' => $ressource->getContenu(),
+            'id_utilisateur' => $ressource->getIdUtilisateur(),
+        ]);
+        $idRessource = (int) self::$pdo->lastInsertId();
+
+        try {
+            $requete = self::$pdo->prepare(
+                'INSERT INTO ressource_language (id_ressource, id_langage)
+                        VALUES (:id_ressource, :id_langage)'
+            );
+            $requete->execute([
+                'id_ressource' => $idRessource,
+                'id_langage' => $idLangage,
+            ]);
+        } catch (PDOException $e) {
+            $requete = self::$pdo->prepare('DELETE FROM ressource WHERE id_ressource = :id_ressource');
+            $requete->execute(['id_ressource' => $idRessource]);
+            throw $e;
+        }
+
+        return $idRessource;
+    }
+
+    public function filtrer(string $query, string $filtre) : ?array {
+    $filtreChaineSQl = '';
+    $marqueurs = [];
+
+    switch ($filtre) {
+      case 'titre':
+          $filtreChaineSQl .= 'titre REGEXP :titre';
+          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+        case 'description':
+          $filtreChaineSQl .= 'description REGEXP :description';
+          $marqueurs['description'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+        case 'contenu':
+          $filtreChaineSQl .= 'contenu REGEXP :contenu';
+          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+        case 'tous':
+          $filtreChaineSQl .= 'titre REGEXP :titre OR description REGEXP :description OR contenu REGEXP :contenu';
+          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['description'] = '[[:<:]]' .  preg_quote($query, '/');
+          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
+          break;
+    }
+
+    return [
+      'filtre_chaine' => $filtreChaineSQl,
+      'marqueurs' => $marqueurs,
+    ];
+
+   }
+
+  public function rechercher(string $query, string $filtre = 'tous') : array {
+
+    $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE ';
+
+    $filtreTab = $this->filtrer($query, $filtre);
+    $sql .= $filtreTab['filtre_chaine'];
+
+    $requete = self::$pdo->prepare($sql);
+    $requete->execute($filtreTab['marqueurs']);
+
+    $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+    return array_map([Ressource::class, 'fromLigne'], $lignes);
+
+    }
+
+}
