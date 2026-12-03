@@ -8,7 +8,7 @@
         </a>
         
         <ul class="nav-header-contact">
-            <li><a href="">Accueil</a></li>
+            <li><a href="index.php">Accueil</a></li>
             <li><a href="">À propos</a></li>
             <li><a href="">Nous contacter</a></li>
         </ul>
