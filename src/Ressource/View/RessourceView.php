@@ -6,9 +6,7 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 
 class RessourceView extends Vue {
 
-    public function afficherListe(array $ressources) {
-        $this->debutePage();
-        echo '<div class="container-ressources"><h1 class="home-title-welcome">Liste des ressources</h1><ul>';
+    public function afficherToutes(array $ressources) {
         foreach ($ressources as $ressource) {
             echo '<li class="ressource-card">
                     <div class="ressource-card-header">
@@ -29,6 +27,33 @@ class RessourceView extends Vue {
         echo '</ul></div>';
         $this->affichePage('Ressources');
     }
+
+    public function afficherListe(array $ressources, array $contexte = []) : void {
+        $this->debutePage();
+
+        echo '<h1>Mes ressources</h1>';
+        echo '<a href="index.php?module=ressource&amp;route=formulaire_ajout">+ Ajouter une ressource</a>';
+
+        if (count($ressources) === 0) {
+            echo '<p>Vous n\'avez pas encore de ressource.</p>';
+        } else {
+            echo '<ul>';
+            foreach ($ressources as $ressource) {
+                echo '<li>';
+                echo '<a href="index.php?module=ressource&amp;route=detail&amp;id='
+                    . (int) $ressource->getId() . '">'
+                    . e($ressource->getTitre())
+                    . '</a>';
+                echo '<p>' . e($ressource->getDescription()) . '</p>';
+                echo '</li>';
+            }
+            echo '</ul>';
+        }
+
+        $this->affichePage('Mes ressources', $contexte);
+    }
+
+
 
     public function afficherFormulaireAjout(array $langages, bool $succes = false, array $contexte = []) : void {
         $this->debutePage();
