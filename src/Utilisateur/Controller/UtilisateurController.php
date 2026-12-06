@@ -52,7 +52,10 @@ class UtilisateurController {
 				session_regenerate_id(true);
 	
 				$_SESSION['id_utilisateur'] = $utilisateur->getId();
-
+				$contexte = [
+       		 	'connecte' => isset($_SESSION['id_utilisateur']),
+      			 'nom' => '',
+    			];
 				header('Location: index.php');
 				exit();
 			}
@@ -94,92 +97,92 @@ class UtilisateurController {
         }
     
         public function inscrire() : void {
-                $nom = $_POST['nom'] ?? '';
-    	        $prenom = $_POST['prenom'] ?? '';
-    	        $nomUtilisateur = $_POST['nomUtilisateur'] ?? '';
-    	        $email = $_POST['email'] ?? '';
-    	        $mdp = $_POST['mdp'] ?? '';
-    	        $mdpVerif = $_POST['mdpVerif'] ?? '';
+            $nom = trim($_POST['nom'] ?? '');
+            $prenom = trim($_POST['prenom'] ?? '');
+            $nomUtilisateur = trim($_POST['nomUtilisateur'] ?? '');
+            $email = trim($_POST['email'] ?? '');
+            $mdp = trim($_POST['mdp'] ?? '');
+            $mdpVerif = trim($_POST['mdpVerif'] ?? '');
     	
-    	        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-			http_response_code(404);
-			die('Erreur : accès à la page refusée.');
-		}
+            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+				http_response_code(404);
+				die('Erreur : accès à la page refusée.');
+			}
 		
-		if (!Csrf::verifier($_POST['csrf']) ?? null) {
-			http_response_code(403);
-			die('Erreur : Jeton CSRF invalide.');
-		}
-		
-		$erreurs = [];
+			if (!Csrf::verifier($_POST['csrf']) ?? null) {
+				http_response_code(403);
+				die('Erreur : Jeton CSRF invalide.');
+			}
+			
+			$erreurs = [];
 
-		if ($nom === '') {
-		    $erreurs['nom'] = "Le nom est obligatoire.";
-		}
-		
-		if ($prenom === '') {
-			$erreurs['prenom'] = "Le prénom est obligatoire.";
-		}
-		
-		if ($nomUtilisateur === '') {
-			$erreurs['nomUtilisateur'] = "Le nom d'utilisateur est obligatoire.";
-		}
-		
-		elseif ($this->utilisateurRepository->nomUtilisateurExisteDeja($nomUtilisateur)) {
-			$erreurs['nomUtilisateur'] = "Le nom d'utilisateur existe déjà, veuillez vous connecter.";
-		}
-		
-		if ($email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-			$erreurs['email'] = "Veuillez saisir une adresse e-mail valide.";
-		}
-		
-		elseif($this->utilisateurRepository->emailExisteDeja($email)) {
-			$erreurs['email'] = "L'e-mail existe déjà, veuillez vous connecter.";
-		}
-		
-		if ($mdp === '') {
-			$erreurs['mdp'] = "Le mot de passe est obligatoire.";
-		}
-		
-		elseif (strlen($mdp) < 8) {
-			$erreurs['mdp'] = "Le mot de passe doit contenir au moins 8 caractères.";
-		}
-		
-		if ($mdpVerif === '') {
-			$erreurs['mdpVerif'] = "La vérification du mot de passe est obligatoire.";
-		}
-		
-		elseif ($mdp !== $mdpVerif ){
-			$erreurs['mdpVerif'] = "Les mots de passe doivent être les mêmes.";
-		}	 
-		   	 
-		if (!empty($erreurs)) {
-			$contexte = [
-				'connecte' => isset($_SESSION['id_utilisateur']),
-				'nom' => $nom,
-				'prenom' => $prenom,
-				'nomUtilisateur' => $nomUtilisateur,
-				'email' => $email,
-				'erreurs' => $erreurs
-			];
-			$this->utilisateurView->afficherFormulaireInscription($contexte);
-		}
-		
-		else {
-		    	$donnees = [
-			'nom' => $nom,
-			'prenom' => $prenom,
-			'nomUtilisateur' => $nomUtilisateur,
-			'email' => $email,
-			'mdp' => $mdp
-		   	 ];
+			if ($nom === '') {
+			    $erreurs['nom'] = "Le nom est obligatoire.";
+			}
+			
+			if ($prenom === '') {
+				$erreurs['prenom'] = "Le prénom est obligatoire.";
+			}
+			
+			if ($nomUtilisateur === '') {
+				$erreurs['nomUtilisateur'] = "Le nom d'utilisateur est obligatoire.";
+			}
+			
+			elseif ($this->utilisateurRepository->nomUtilisateurExisteDeja($nomUtilisateur)) {
+				$erreurs['nomUtilisateur'] = "Le nom d'utilisateur existe déjà, veuillez vous connecter.";
+			}
+			
+			if ($email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+				$erreurs['email'] = "Veuillez saisir une adresse e-mail valide.";
+			}
+			
+			elseif($this->utilisateurRepository->emailExisteDeja($email)) {
+				$erreurs['email'] = "L'e-mail existe déjà, veuillez vous connecter.";
+			}
+			
+			if ($mdp === '') {
+				$erreurs['mdp'] = "Le mot de passe est obligatoire.";
+			}
+			
+			elseif (strlen($mdp) < 8) {
+				$erreurs['mdp'] = "Le mot de passe doit contenir au moins 8 caractères.";
+			}
+			
+			if ($mdpVerif === '') {
+				$erreurs['mdpVerif'] = "La vérification du mot de passe est obligatoire.";
+			}
+			
+			elseif ($mdp !== $mdpVerif ){
+				$erreurs['mdpVerif'] = "Les mots de passe doivent être les mêmes.";
+			}	 
+			   	 
+			if (!empty($erreurs)) {
+				$contexte = [
+					'connecte' => isset($_SESSION['id_utilisateur']),
+					'nom' => $nom,
+					'prenom' => $prenom,
+					'nomUtilisateur' => $nomUtilisateur,
+					'email' => $email,
+					'erreurs' => $erreurs
+				];
+				$this->utilisateurView->afficherFormulaireInscription($contexte);
+			}
+			
+			else {
+			    $donnees = [
+					'nom' => $nom,
+					'prenom' => $prenom,
+					'nomUtilisateur' => $nomUtilisateur,
+					'email' => $email,
+					'mdp' => $mdp
+			   	 ];
 
-			$utilisateur = Utilisateur::fromFormulaire($donnees);
+				$utilisateur = Utilisateur::fromFormulaire($donnees);
 
-			$id = $this->utilisateurRepository->ajouter($utilisateur);
-			$utilisateur->setId($id);
-			header('Location: index.php?module=utilisateur&route=formulaire_connexion');
-			exit();
-		}
+				$id = $this->utilisateurRepository->ajouter($utilisateur);
+				$utilisateur->setId($id);
+				header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+				exit();
+			}
 	}
 }

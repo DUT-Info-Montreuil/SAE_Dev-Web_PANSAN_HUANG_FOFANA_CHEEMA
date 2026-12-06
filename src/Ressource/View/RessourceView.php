@@ -15,13 +15,15 @@ class RessourceView extends Vue {
                         <h2 class="ressource-card-title">' . e($ressource->getTitre()) . '</h2>
                     </div>
                     <div class="ressource-card-author-languagage">
-                        <p class="ressource-card-author-name">Auteur : ' . e($ressource->getNomUtilisateur()) . ' </p>
+                        <p class="ressource-card-author-name">Auteur : ' . e($ressource->getNomUtilisateur()) . ', a ' . e($ressource->getDateCreation()->format('H:i:s d/m/Y')) . ' </p>
                     </div>
                     <p class="ressource-card-description">' . e($ressource->getDescription()) . '</p>
                     <pre class="ressource-card-code"><code class="result-ressource-code">' . e($ressource->getContenu()) . '</code></pre>
                  
                     <div class="ressource-card-options">
                         <button class="btn btn-copy" type="button">Copier</button>
+                            <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() .'">Télécharger
+   				</a>
                     </div>
                     </li>
                 ';

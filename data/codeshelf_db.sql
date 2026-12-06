@@ -20,7 +20,10 @@ CREATE TABLE IF NOT EXISTS langage
 (
     id_langage INT NOT NULL AUTO_INCREMENT,
     libelle VARCHAR(30) NOT NULL,
-    PRIMARY KEY (id_langage)
+    extension VARCHAR(10) NOT NULL,
+    PRIMARY KEY (id_langage),
+    CONSTRAINT unique_langage_libelle UNIQUE (libelle),
+    CONSTRAINT unique_langage_extension UNIQUE (extension)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS ressource
@@ -30,16 +33,21 @@ CREATE TABLE IF NOT EXISTS ressource
     description TEXT NOT NULL,
     contenu MEDIUMTEXT NOT NULL,
     id_utilisateur INT NOT NULL,
+    date_creation DATETIME NOT NULL,
     PRIMARY KEY (id_ressource),
     CONSTRAINT fk_ressource_utilisateur FOREIGN KEY (id_utilisateur)
     REFERENCES utilisateur2 (id_utilisateur)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-CREATE TABLE IF NOT EXISTS ressource_language
+CREATE TABLE IF NOT EXISTS ressource_langage
 (
     id_ressource INT NOT NULL,
     id_langage INT NOT NULL,
-    PRIMARY KEY (id_ressource, id_langage)
+    PRIMARY KEY (id_ressource, id_langage),
+    CONSTRAINT fk_ressource_langage_ressource FOREIGN KEY (id_ressource)
+    REFERENCES ressource (id_ressource),
+    CONSTRAINT fk_ressource_langage_langage FOREIGN KEY (id_langage)
+    REFERENCES langage (id_langage)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS partager_ressource
@@ -58,6 +66,6 @@ CREATE TABLE IF NOT EXISTS partager_ressource
     REFERENCES utilisateur2 (id_utilisateur)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO langage (libelle) VALUES ('PHP'), ('JavaScript'), ('Java'), ('Python'), ('SQL'), ('HTML'), ('CSS'), ('C');
+INSERT INTO langage (libelle,extension) VALUES ('PHP','php'), ('JavaScript','js'), ('Java','java'), ('Python','py'), ('SQL','sql'), ('HTML','html'), ('CSS','css'), ('C','c');
 
 COMMIT;

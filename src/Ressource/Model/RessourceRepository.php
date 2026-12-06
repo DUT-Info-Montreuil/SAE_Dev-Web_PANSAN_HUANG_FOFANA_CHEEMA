@@ -6,7 +6,7 @@ require_once __DIR__ . '/Ressource.php';
 class RessourceRepository extends BDD {
 	
 	public function findById(int $id) : ?Ressource {
-		$sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+		$sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
             FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_ressource = :id_ressource';
 		$requete = self::$pdo->prepare($sql);
 		$requete->execute([
@@ -20,7 +20,7 @@ class RessourceRepository extends BDD {
 
   
     public function findAll() : array {
-        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
     FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur)';
 
 		$requete = self::$pdo->query($sql);
@@ -31,7 +31,7 @@ class RessourceRepository extends BDD {
 	}
 
     public function findByUtilisateur(int $idUtilisateur) : array {
-        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
         FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_utilisateur = :id_utilisateur';
         $requete = self::$pdo->prepare($sql);
         $requete->execute([
@@ -41,6 +41,14 @@ class RessourceRepository extends BDD {
         $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
 
         return array_map([Ressource::class, 'fromLigne'], $lignes);
+    }
+    
+    public function findExtensionById(int $idRessource) : ?string {
+    	$sql = 'SELECT extension FROM ressource INNER JOIN ressource_langage USING(id_ressource) INNER JOIN langage USING(id_langage) WHERE id_ressource = :id_ressource';
+    	$requete = self::$pdo->prepare($sql);
+    	$requete->execute(['id_ressource' => $idRessource]);
+    	$ligne = $requete->fetchColumn();
+    	return $ligne !== false ? $ligne : null;
     }
 
 
@@ -70,20 +78,21 @@ class RessourceRepository extends BDD {
 
     public function ajouter(Ressource $ressource, int $idLangage) : int {
         $requete = self::$pdo->prepare(
-            'INSERT INTO ressource (titre, description, contenu, id_utilisateur) 
-                    VALUES (:titre, :description, :contenu, :id_utilisateur)'
+            'INSERT INTO ressource (titre, description, contenu, id_utilisateur, date_creation) 
+                    VALUES (:titre, :description, :contenu, :id_utilisateur, :date_creation)'
         );
         $requete->execute([
             'titre' => $ressource->getTitre(),
             'description' => $ressource->getDescription(),
             'contenu' => $ressource->getContenu(),
             'id_utilisateur' => $ressource->getIdUtilisateur(),
+            'date_creation' => $ressource->getDateCreation()->format('Y-m-d H:i:s'),
         ]);
         $idRessource = (int) self::$pdo->lastInsertId();
 
         try {
             $requete = self::$pdo->prepare(
-                'INSERT INTO ressource_language (id_ressource, id_langage)
+                'INSERT INTO ressource_langage (id_ressource, id_langage)
                         VALUES (:id_ressource, :id_langage)'
             );
             $requete->execute([
@@ -133,7 +142,7 @@ class RessourceRepository extends BDD {
 
   public function rechercher(string $query, string $filtre = 'tous') : array {
 
-    $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, u.id_utilisateur, u.nom, u.prenom
+    $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
     FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE ';
 
     $filtreTab = $this->filtrer($query, $filtre);

@@ -8,6 +8,7 @@ class Ressource {
     private ?string $description;
     private string $contenu;
     private Utilisateur $utilisateur;
+    private DateTimeImmutable $dateCreation; 
 
     public function __construct(?int $id = NULL) {
         $this->id = $id;
@@ -19,6 +20,7 @@ class Ressource {
         $ressource->description = $ligne['description'];
         $ressource->contenu = $ligne['contenu'];
         $ressource->utilisateur = Utilisateur::fromLigneRessource($ligne);
+        $ressource->dateCreation = new DateTimeImmutable($ligne['date_creation']);
 
         return $ressource;
     }
@@ -29,6 +31,7 @@ class Ressource {
         $ressource->description = $donnees['description'];
         $ressource->contenu = $donnees['contenu'];
         $ressource->utilisateur = new Utilisateur((int) $donnees['id_utilisateur']);
+        $ressource->dateCreation = new DateTimeImmutable();
 
         return $ressource;
     }
@@ -65,5 +68,7 @@ class Ressource {
     public function getNomUtilisateur() : string {
         return $this->utilisateur->getNom();
     }
+    
+    public function getDateCreation() : DateTimeImmutable { return $this->dateCreation; }
 
 }
