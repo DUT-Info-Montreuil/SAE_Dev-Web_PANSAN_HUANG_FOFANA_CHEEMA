@@ -18,7 +18,10 @@ class RessourceRouteur {
         case 'recherche':
                 $this->ressourceController->rechercher();
                 break;
-            default:
+        case 'telecharger':
+   		$this->ressourceController->telecharger();
+   		break;
+        default:
                 $this->ressourceController->liste();
                 break;
         }

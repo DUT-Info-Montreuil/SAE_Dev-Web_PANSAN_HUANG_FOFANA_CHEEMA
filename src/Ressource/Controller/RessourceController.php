@@ -24,6 +24,42 @@ class RessourceController {
         }
         return $idUtilisateur;
     }
+    
+    public function telecharger(): void {
+    $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT);
+
+    if (!$id || $id <= 0) {
+        http_response_code(400);
+        die('ERREUR : Identifiant invalide.');
+    }
+
+    $ressource = $this->ressourceRepository->findById($id);
+
+    if ($ressource === null) {
+        http_response_code(404);
+        die('ERREUR : Ressource introuvable.');
+    }
+
+    $contenu = $ressource->getContenu();
+
+    $nomFichier = $ressource->getTitre();
+    $nomFichier = preg_replace('/[^a-zA-Z0-9_-]/', '_', $nomFichier);
+
+    $extension = $this->ressourceRepository->findExtensionById($id);
+    
+    if ($extension === null) {
+    	$extension = 'txt';
+    }
+    
+    $nomFichier .= '.' . $extension;
+
+    header('Content-Type: text/plain; charset=utf-8');
+    header('Content-Disposition: attachment; filename="' . $nomFichier . '"');
+    header('Content-Length: ' . strlen($contenu));
+
+    echo $contenu;
+    exit();
+}
 
     private function contexte(int $idUtilisateur) : array {
         $utilisateur = $this->utilisateurRepository->findById($idUtilisateur);
@@ -106,7 +142,7 @@ class RessourceController {
             $this->ressourceRepository->ajouter($ressource, $idLangage);
         } catch (PDOException $e) {
             http_response_code(500);
-            die('Erreur : impossible d\'enregistrer la ressource.');
+            die('Erreur : impossible d\'enregistrer la ressource.' . $e->getMessage());
         }
 
         // TODO (UC06) : cette redirection vers le formulaire avec le message "Ressource enregistrée"
