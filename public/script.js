@@ -4,5 +4,6 @@ document.querySelectorAll('.btn-copy').forEach((button) => {
 
   button.addEventListener('click', () => {
     navigator.clipboard.writeText(content.textContent);
+    button.textContent = "Copié !";
   });
 });
