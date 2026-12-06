@@ -15,7 +15,7 @@ class RessourceView extends Vue {
                         <h2 class="ressource-card-title">' . e($ressource->getTitre()) . '</h2>
                     </div>
                     <div class="ressource-card-author-languagage">
-                        <p class="ressource-card-author-name">Auteur : ' . e($ressource->getNomUtilisateur()) . ' </p>
+                        <p class="ressource-card-author-name">Auteur : ' . e($ressource->getNomUtilisateur()) . ', a ' . e($ressource->getDateCreation()->format('H:i:s d/m/Y')) . ' </p>
                     </div>
                     <p class="ressource-card-description">' . e($ressource->getDescription()) . '</p>
                     <pre class="ressource-card-code"><code class="result-ressource-code">' . e($ressource->getContenu()) . '</code></pre>

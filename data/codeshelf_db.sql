@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS ressource
     description TEXT NOT NULL,
     contenu MEDIUMTEXT NOT NULL,
     id_utilisateur INT NOT NULL,
+    date_creation DATETIME NOT NULL,
     PRIMARY KEY (id_ressource),
     CONSTRAINT fk_ressource_utilisateur FOREIGN KEY (id_utilisateur)
     REFERENCES utilisateur2 (id_utilisateur)
