@@ -22,6 +22,8 @@ class RessourceView extends Vue {
                  
                     <div class="ressource-card-options">
                         <button class="btn btn-copy" type="button">Copier</button>
+                            <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() .'">Télécharger
+   				</a>
                     </div>
                     </li>
                 ';

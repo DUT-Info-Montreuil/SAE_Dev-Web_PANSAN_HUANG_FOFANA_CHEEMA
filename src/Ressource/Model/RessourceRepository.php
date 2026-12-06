@@ -42,6 +42,14 @@ class RessourceRepository extends BDD {
 
         return array_map([Ressource::class, 'fromLigne'], $lignes);
     }
+    
+    public function findExtensionById(int $idRessource) : ?string {
+    	$sql = 'SELECT extension FROM ressource INNER JOIN ressource_langage USING(id_ressource) INNER JOIN langage USING(id_langage) WHERE id_ressource = :id_ressource';
+    	$requete = self::$pdo->prepare($sql);
+    	$requete->execute(['id_ressource' => $idRessource]);
+    	$ligne = $requete->fetchColumn();
+    	return $ligne !== false ? $ligne : null;
+    }
 
 
     
@@ -84,7 +92,7 @@ class RessourceRepository extends BDD {
 
         try {
             $requete = self::$pdo->prepare(
-                'INSERT INTO ressource_language (id_ressource, id_langage)
+                'INSERT INTO ressource_langage (id_ressource, id_langage)
                         VALUES (:id_ressource, :id_langage)'
             );
             $requete->execute([

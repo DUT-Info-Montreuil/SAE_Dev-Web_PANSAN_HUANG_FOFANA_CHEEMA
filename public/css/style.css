@@ -218,14 +218,21 @@ header {
     font-family: 'JetBrains Mono';
 }
 
-.ressource-card-options .btn-copy {
+/* Les boutons et lien des ressource*/
+.ressource-card-options {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ressource-card-options > *{
     margin-top: 20px;
     color: white;
     background-color: #107510;
     transition: opacity .2s;
 }
 
-.ressource-card-options .btn-copy:hover {
+.ressource-card-options > *:hover{
     opacity: .7;
 }
 
@@ -348,6 +355,4 @@ header {
 /* Formulaire inscription erreur pour les champs */
 .erreur {
     color: red;
-    
-   
 }
