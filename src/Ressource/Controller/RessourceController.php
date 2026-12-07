@@ -142,7 +142,7 @@ class RessourceController {
             $this->ressourceRepository->ajouter($ressource, $idLangage);
         } catch (PDOException $e) {
             http_response_code(500);
-            die('Erreur : impossible d\'enregistrer la ressource.' . $e->getMessage());
+            die('Erreur : impossible d\'enregistrer la ressource.');
         }
 
         header('Location: index.php?module=ressource&route=formulaire_ajout&succes=1');
