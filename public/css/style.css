@@ -243,7 +243,7 @@ header {
 
 /* Le bouton supprimer reprend .btn (arrondi 30px, texte blanc) en rouge */
 .ressource-card-options .btn-delete {
-    background-color: #dc2626;
+    background-color: #c32525;
     color: white;
     transition: opacity .2s;
 }
