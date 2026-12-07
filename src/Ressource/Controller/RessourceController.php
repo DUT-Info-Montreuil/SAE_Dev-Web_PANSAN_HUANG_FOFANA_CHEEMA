@@ -145,10 +145,6 @@ class RessourceController {
             die('Erreur : impossible d\'enregistrer la ressource.' . $e->getMessage());
         }
 
-        // TODO (UC06) : cette redirection vers le formulaire avec le message "Ressource enregistrée"
-        // est PROVISOIRE. À REMPLACER par une redirection vers la page de détail de la ressource
-        // créée (index.php?module=ressource&route=detail&id=<id retourné par ajouter()>)
-        // dès que cette page existera.
         header('Location: index.php?module=ressource&route=formulaire_ajout&succes=1');
         exit();
     }
@@ -175,5 +171,51 @@ class RessourceController {
 
         $this->ressourceView->afficherRecherche($ressource, $query);
     }
+
+    public function supprimer() : void {
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            die('Erreur : accès à la page refusé.');
+        }
+
+        $idUtilisateur = $this->exigerConnecte();
+
+        if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+            http_response_code(403);
+            die('Erreur : Jeton CSRF invalide.');
+        }
+
+        $idRessource = filter_var($_POST['id_ressource'] ?? null, FILTER_VALIDATE_INT);
+
+        if (!$idRessource || $idRessource <= 0) {
+            http_response_code(400);
+            die('Erreur : Identifiant de ressource invalide.');
+        }
+
+        $ressource = $this->ressourceRepository->findById($idRessource);
+
+        if ($ressource === null) {
+            http_response_code(404);
+            die('Erreur : Ressource introuvable.');
+        }
+
+        if ($ressource->getIdUtilisateur() !== $idUtilisateur) {
+            http_response_code(403);
+            die('Erreur : Vous n\'avez pas le droit de supprimer cette ressource.');
+        }
+
+        try {
+            $this->ressourceRepository->supprimer($idRessource);
+        } catch (PDOException $e) {
+            http_response_code(500);
+            die('Erreur : impossible de supprimer la ressource.');
+        }
+
+        header('Location: index.php?module=ressource&route=liste');
+        exit();
+    }
+
+
 
 }
