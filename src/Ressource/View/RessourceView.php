@@ -7,7 +7,10 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 class RessourceView extends Vue {
 
     public function afficherListe(array $ressources) {
+
         $this->debutePage();
+        $idUtilisateurConnecte = filter_var($_SESSION['id_utilisateur'] ?? null, FILTER_VALIDATE_INT);
+
         echo '<div class="container-ressources"><h1 class="home-title-welcome">Liste des ressources</h1><ul>';
         foreach ($ressources as $ressource) {
             echo '<li class="ressource-card">
@@ -22,8 +25,18 @@ class RessourceView extends Vue {
                  
                     <div class="ressource-card-options">
                         <button class="btn btn-copy" type="button">Copier</button>
-                            <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() .'">Télécharger
-   				</a>
+                        <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() . '">Télécharger</a>';
+
+            if ($idUtilisateurConnecte !== false && $idUtilisateurConnecte === $ressource->getIdUtilisateur()) {
+                echo '
+                        <form action="index.php?module=ressource&amp;route=supprimer" method="post" onsubmit="return confirm(\'Voulez-vous vraiment supprimer cette ressource ?\');">
+                            <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+                            <input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
+                            <button class="btn btn-delete" type="submit">Supprimer</button>
+                        </form>';
+            }
+
+            echo '
                     </div>
                     </li>
                 ';

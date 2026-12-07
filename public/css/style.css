@@ -236,6 +236,23 @@ header {
     opacity: .7;
 }
 
+/* Le formulaire de suppression ne doit pas avoir de fond vert */
+.ressource-card-options form {
+    background-color: transparent;
+}
+
+/* Le bouton supprimer reprend .btn (arrondi 30px, texte blanc) en rouge */
+.ressource-card-options .btn-delete {
+    background-color: #dc2626;
+    color: white;
+    transition: opacity .2s;
+}
+
+.ressource-card-options .btn-delete:hover {
+    opacity: .7;
+}
+
+
 /* Formulaire d'inscription */
 
 .form-login {

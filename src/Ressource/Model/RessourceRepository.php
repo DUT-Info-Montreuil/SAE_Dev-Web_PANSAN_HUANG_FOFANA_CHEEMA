@@ -53,7 +53,7 @@ class RessourceRepository extends BDD {
 
 
     
-  public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
+    public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
     	$ressourceCopiee = $this->findById($idRessource);
     	
     	if ($ressourceCopiee === null) {
@@ -113,7 +113,7 @@ class RessourceRepository extends BDD {
     $marqueurs = [];
 
     switch ($filtre) {
-      case 'titre':
+        case 'titre':
           $filtreChaineSQl .= 'titre REGEXP :titre';
           $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
           break;
@@ -138,9 +138,9 @@ class RessourceRepository extends BDD {
       'marqueurs' => $marqueurs,
     ];
 
-   }
+    }
 
-  public function rechercher(string $query, string $filtre = 'tous') : array {
+    public function rechercher(string $query, string $filtre = 'tous') : array {
 
     $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
     FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE ';
@@ -155,6 +155,17 @@ class RessourceRepository extends BDD {
 
     return array_map([Ressource::class, 'fromLigne'], $lignes);
 
+    }
+
+    public function supprimer(int $idRessource) : bool {
+        $requetePartage = self::$pdo->prepare('DELETE FROM partager_ressource WHERE id_ressource = :id_ressource');
+        $requetePartage->execute(['id_ressource' => $idRessource]);
+
+        $requeteLangage = self::$pdo->prepare('DELETE FROM ressource_langage WHERE id_ressource = :id_ressource');
+        $requeteLangage->execute(['id_ressource' => $idRessource]);
+
+        $requete = self::$pdo->prepare('DELETE FROM ressource WHERE id_ressource = :id_ressource');
+        return $requete->execute(['id_ressource' => $idRessource]);
     }
 
 }

@@ -3,10 +3,12 @@
 require_once __DIR__ . '/Controller/RessourceController.php';
 
 class RessourceRouteur {
+
     public function __construct(private RessourceController $ressourceController) {}
 
     public function router() : void {
-                $route = $_GET['route'] ?? 'liste';
+
+        $route = $_GET['route'] ?? 'liste';
 
         switch ($route) {
             case 'formulaire_ajout':
@@ -14,14 +16,17 @@ class RessourceRouteur {
                 break;
             case 'ajouter':
                 $this->ressourceController->ajouter();
-		break;
-        case 'recherche':
+		    break;
+            case 'recherche':
                 $this->ressourceController->rechercher();
                 break;
-        case 'telecharger':
-   		$this->ressourceController->telecharger();
-   		break;
-        default:
+            case 'telecharger':
+   		        $this->ressourceController->telecharger();
+   		        break;
+            case 'supprimer':
+                $this->ressourceController->supprimer();
+                break;
+            default:
                 $this->ressourceController->liste();
                 break;
         }
