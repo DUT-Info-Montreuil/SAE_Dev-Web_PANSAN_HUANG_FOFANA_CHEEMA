@@ -26,6 +26,9 @@ class RessourceRouteur {
             case 'supprimer':
                 $this->ressourceController->supprimer();
                 break;
+            case 'mes_ressources':
+                $this->ressourceController->mesRessources();
+                break;
             default:
                 $this->ressourceController->liste();
                 break;

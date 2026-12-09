@@ -70,7 +70,8 @@ class RessourceController {
         $this->ressourceView->afficherFormulaireAjout($langages, $succes);
     }
 
-    public function listeUtilisateur() : void{
+    public function mesRessources() : void {
+        $idUtilisateur = $this->exigerConnecte();
         $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
         $this->ressourceView->afficherListe($ressources);
     }
