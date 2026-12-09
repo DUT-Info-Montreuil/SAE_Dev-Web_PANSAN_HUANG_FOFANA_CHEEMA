@@ -17,7 +17,7 @@ class RessourceRouteur {
             case 'ajouter':
                 $this->ressourceController->ajouter();
 		    break;
-            case 'recherche':
+            case 'rechercher':
                 $this->ressourceController->rechercher();
                 break;
             case 'telecharger':

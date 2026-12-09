@@ -59,29 +59,15 @@ class RessourceController {
 
     echo $contenu;
     exit();
-}
-
-    private function contexte(int $idUtilisateur) : array {
-        $utilisateur = $this->utilisateurRepository->findById($idUtilisateur);
-
-        if ($utilisateur === null) {
-            header('Location: index.php?module=utilisateur&route=formulaire_connexion');
-            exit();
-        }
-
-        return [
-            'connecte' => true,
-            'nom' => $utilisateur->getNom(),
-        ];
     }
 
     public function formulaireAjout() : void {
-        $idUtilisateur = $this->exigerConnecte();
+        $this->exigerConnecte();
 
         $langages = $this->ressourceRepository->findLangages();
         $succes = ($_GET['succes'] ?? null) === '1';
 
-        $this->ressourceView->afficherFormulaireAjout($langages, $succes, $this->contexte($idUtilisateur));
+        $this->ressourceView->afficherFormulaireAjout($langages, $succes);
     }
 
     public function listeUtilisateur() : void{

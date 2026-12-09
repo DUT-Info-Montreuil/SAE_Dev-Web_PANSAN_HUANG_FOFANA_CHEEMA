@@ -1,4 +1,3 @@
-<?php $connecte = $contexte['connecte'] ?? null; ?>
 
 <header>
     <nav class="nav-header-main">
@@ -30,9 +29,9 @@
         </a>
 
         <ul class="nav-header-connexion">
-            <?php if($connecte != null && $connecte) :  ?>
+            <?php if ($utilisateurConnecte !== null) : ?>
                 <li>
-                    <p class="header-user-name"> <?= e($contexte['nom']) ?></p>
+                    <p class="header-user-name"> <?= e($utilisateurConnecte->getNom()) ?></p>
                 </li>
                 <li>
                     <form action="index.php?module=utilisateur&route=deconnecter" method="post">
