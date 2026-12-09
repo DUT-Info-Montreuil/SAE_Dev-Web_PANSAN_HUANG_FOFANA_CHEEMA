@@ -110,18 +110,19 @@ class RessourceView extends Vue {
 
         else {
         echo '
-        <form action="index.php" method="get">
+        <form class="form-search-detailled" action="index.php" method="get">
             <input type="hidden" name="module" value="ressource">
             <input type="hidden" name="route" value="rechercher">
             <div class="search-bar-ressources">
                 <input type="text" name="query" id="query" placeholder="Recherchez une ressource...">
+                <i class="fa-solid fa-magnifying-glass"></i>
                 <select name="filtre" id="filtre">
                     <option value="tous">Mots-clés</option>
                     <option value="titre">Titre uniquement</option>
                     <option value="description">Description uniquement</option>
                     <option value="contenu">Contenu uniquement</option>
                 </select>
-                <button type="submit">Rechercher</button>
+                <button class="btn btn-search" type="submit">Rechercher</button>
             </div>
         </form>
         ';

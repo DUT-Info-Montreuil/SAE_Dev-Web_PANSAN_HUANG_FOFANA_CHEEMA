@@ -369,7 +369,12 @@ header {
     border: 2.5px solid rgba(0, 0, 0, 0.4);
 }
 
+.form-search-detailled {
+    padding: 2rem;
+}
+
 /* Formulaire inscription erreur pour les champs */
 .erreur {
     color: red;
 }
+

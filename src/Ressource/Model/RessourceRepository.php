@@ -127,9 +127,9 @@ class RessourceRepository extends BDD {
           break;
         case 'tous':
           $filtreChaineSQl .= 'titre REGEXP :titre OR description REGEXP :description OR contenu REGEXP :contenu';
-          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
-          $marqueurs['description'] = '[[:<:]]' .  preg_quote($query, '/');
-          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['titre'] = '\\b' . preg_quote($query, '/');
+          $marqueurs['description'] = '\\b' .  preg_quote($query, '/');
+          $marqueurs['contenu'] = '\\b' . preg_quote($query, '/');
           break;
     }
 
