@@ -23,10 +23,8 @@
                 </button>
             </div>
         </form>
-
-        <a class="btn" href="index.php?module=ressource&amp;route=formulaire_ajout">
-            Créer une ressource
-        </a>
+        <a href="index.php?module=dossier&amp;route=liste">Mes dossiers</a>
+        <a href="index.php?module=ressource&amp;route=formulaire_ajout">Créer une ressource</a>
         <a href="index.php?module=ressource&amp;route=mes_ressources">Mes ressources</a>
         <ul class="nav-header-connexion">
             <?php if ($utilisateurConnecte !== null) : ?>
