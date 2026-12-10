@@ -20,7 +20,6 @@ class DossierView extends Vue {
             echo '<a href="' . $lienRetour . '">&larr; Retour</a>';
         }
 
-        // Création d'un dossier à cet endroit
         echo '
             <form class="form-login wrapper-create-ressource" action="index.php?module=dossier&amp;route=ajouter" method="post">
                 <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
