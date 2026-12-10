@@ -241,7 +241,7 @@ header {
     background-color: transparent;
 }
 
-/* Le bouton supprimer reprend .btn (arrondi 30px, texte blanc) en rouge */
+
 .ressource-card-options .btn-delete {
     background-color: #c32525;
     color: white;
@@ -372,4 +372,17 @@ header {
 /* Formulaire inscription erreur pour les champs */
 .erreur {
     color: red;
+}
+
+.btn-create-ressource {
+    width: fit-content;
+    margin: 20px auto 0;
+    background-color: #107510;
+    color: white;
+}
+
+.message-succes {
+    color: #107510;
+    text-align: center;
+    margin: 20px 0;
 }
