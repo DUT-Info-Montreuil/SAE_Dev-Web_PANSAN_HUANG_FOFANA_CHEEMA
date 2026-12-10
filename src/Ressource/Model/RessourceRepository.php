@@ -53,7 +53,7 @@ class RessourceRepository extends BDD {
 
 
     
-    public function duppliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
+    public function dupliquerRessource(int $idRessource,int $idUtilisateur) : ?int {
     	$ressourceCopiee = $this->findById($idRessource);
     	
     	if ($ressourceCopiee === null) {
@@ -66,6 +66,20 @@ class RessourceRepository extends BDD {
     	return self::$pdo->lastInsertId();
     }
 
+    public function findByDossier(int $idUtilisateur, ?int $idDossier) : array {
+        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu, r.date_creation, u.id_utilisateur, u.nom, u.prenom 
+        FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_utilisateur = :id_utilisateur AND id_dossier <=> :id_dossier ORDER BY titre';
+        $requete = self::$pdo->prepare($sql);
+        $requete->execute([
+            'id_utilisateur' => $idUtilisateur,
+            'id_dossier' => $idDossier,
+        ]);
+
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        return array_map([Ressource::class, 'fromLigne'], $lignes);
+    }
+
     public function findLangages() : array {
         $requete = self::$pdo->query('SELECT id_langage, libelle FROM langage ORDER BY libelle');
         $langages = [];
@@ -76,16 +90,16 @@ class RessourceRepository extends BDD {
     }
 
 
-    public function ajouter(Ressource $ressource, int $idLangage) : int {
-        $requete = self::$pdo->prepare(
-            'INSERT INTO ressource (titre, description, contenu, id_utilisateur, date_creation) 
-                    VALUES (:titre, :description, :contenu, :id_utilisateur, :date_creation)'
+    public function ajouter(Ressource $ressource, int $idLangage, ?int $idDossier = null) : int {
+        $requete = self::$pdo->prepare('INSERT INTO ressource (titre, description, contenu, id_utilisateur, id_dossier, date_creation) 
+            VALUES (:titre, :description, :contenu, :id_utilisateur, :id_dossier, :date_creation)'
         );
         $requete->execute([
             'titre' => $ressource->getTitre(),
             'description' => $ressource->getDescription(),
             'contenu' => $ressource->getContenu(),
             'id_utilisateur' => $ressource->getIdUtilisateur(),
+            'id_dossier' => $idDossier,
             'date_creation' => $ressource->getDateCreation()->format('Y-m-d H:i:s'),
         ]);
         $idRessource = (int) self::$pdo->lastInsertId();

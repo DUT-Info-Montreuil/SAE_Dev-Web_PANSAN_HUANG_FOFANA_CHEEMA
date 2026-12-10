@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../../Commun/Csrf.php';
 require_once __DIR__ . '/../Model/RessourceRepository.php';
+require_once __DIR__ . '/../../Dossier/Model/DossierRepository.php';
 require_once __DIR__ . '/../../Utilisateur/Model/UtilisateurRepository.php';
 require_once __DIR__ . '/../View/RessourceView.php';
 
@@ -9,10 +10,12 @@ class RessourceController {
     private RessourceRepository $ressourceRepository;
     private RessourceView $ressourceView;
     private UtilisateurRepository $utilisateurRepository;
-    public function __construct(RessourceRepository $ressourceRepository, RessourceView $ressourceView, UtilisateurRepository $utilisateurRepository) {
+    private DossierRepository $dossierRepository;
+    public function __construct(RessourceRepository $ressourceRepository, RessourceView $ressourceView, UtilisateurRepository $utilisateurRepository, DossierRepository $dossierRepository) {
         $this->ressourceRepository = $ressourceRepository;
         $this->ressourceView = $ressourceView;
         $this->utilisateurRepository = $utilisateurRepository;
+        $this->dossierRepository = $dossierRepository;
     }
 
     private function exigerConnecte() : int {
@@ -62,18 +65,26 @@ class RessourceController {
     }
 
     public function formulaireAjout() : void {
-        $this->exigerConnecte();
+        $idUtilisateur = $this->exigerConnecte();
 
         $langages = $this->ressourceRepository->findLangages();
         $succes = ($_GET['succes'] ?? null) === '1';
 
-        $this->ressourceView->afficherFormulaireAjout($langages, $succes);
+        $dossiers = $this->dossierRepository->findByUtilisateur($idUtilisateur);
+        $idDossierChoisi = filter_var($_GET['id_dossier'] ?? null, FILTER_VALIDATE_INT);
+
+        $this->ressourceView->afficherFormulaireAjout(
+            $langages,
+            $succes,
+            $dossiers,
+            $idDossierChoisi === false ? null : $idDossierChoisi
+        );
     }
 
-    public function mesRessources() : void {
+    public function listeUtilisateur() : void {
         $idUtilisateur = $this->exigerConnecte();
         $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
-        $this->ressourceView->afficherListe($ressources);
+        $this->ressourceView->afficherListe($ressources, true);
     }
 
     public function liste() : void {
@@ -118,6 +129,19 @@ class RessourceController {
             die('Erreur : le langage choisi n\'existe pas.');
         }
 
+        $idDossier = null;
+        $dossierPost = $_POST['id_dossier'] ?? '';
+
+        if ($dossierPost !== '') {
+            $idDossier = filter_var($dossierPost, FILTER_VALIDATE_INT);
+            $dossier = $idDossier === false ? null : $this->dossierRepository->findById($idDossier);
+
+            if ($dossier === null || $dossier->getIdUtilisateur() !== $idUtilisateur) {
+                http_response_code(400);
+                die('Erreur : le dossier choisi n\'existe pas.');
+            }
+        }
+
         $ressource = Ressource::fromFormulaire([
             'titre' => $titre,
             'description' => $description,
@@ -126,7 +150,7 @@ class RessourceController {
         ]);
 
         try {
-            $this->ressourceRepository->ajouter($ressource, $idLangage);
+            $this->ressourceRepository->ajouter($ressource, $idLangage, $idDossier);
         } catch (PDOException $e) {
             http_response_code(500);
             die('Erreur : impossible d\'enregistrer la ressource.');

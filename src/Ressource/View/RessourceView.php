@@ -6,12 +6,16 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 
 class RessourceView extends Vue {
 
-    public function afficherListe(array $ressources) {
+    public function afficherListe(array $ressources, bool $espacePersonnel = false) {
 
         $this->debutePage();
         $idUtilisateurConnecte = filter_var($_SESSION['id_utilisateur'] ?? null, FILTER_VALIDATE_INT);
 
-        echo '<div class="container-ressources"><h1 class="home-title-welcome">Liste des ressources</h1><ul>';
+        echo '<div class="container-ressources">';
+        if ($espacePersonnel) {
+            echo '<a class="btn btn-create-ressource" href="index.php?module=ressource&amp;route=formulaire_ajout">Créer une ressource</a>';
+        }
+        echo '<h1 class="home-title-welcome">Liste des ressources</h1><ul>';
         foreach ($ressources as $ressource) {
             echo '<li class="ressource-card">
                     <div class="ressource-card-header">
@@ -45,11 +49,17 @@ class RessourceView extends Vue {
         $this->affichePage('Ressources');
     }
 
-    public function afficherFormulaireAjout(array $langages, bool $succes = false, array $contexte = []) : void {
+    public function afficherFormulaireAjout(array $langages, bool $succes = false, array $dossiers = [], ?int $idDossierChoisi = null) : void {
         $this->debutePage();
 
+        $optionsDossiers = '<option value="">Aucun dossier</option>';
+        foreach ($dossiers as $dossier) {
+            $selected = $dossier->getId() === $idDossierChoisi ? ' selected' : '';
+            $optionsDossiers .= '<option value="' . (int) $dossier->getId() . '"' . $selected . '>' . e($dossier->getNom()) . '</option>';
+        }
+
         if ($succes) {
-            echo '<p>Ressource enregistrée.</p>';
+            echo '<p class="message-succes">Ressource enregistrée.</p>';
         }
 
         if (count($langages) === 0) {
@@ -75,6 +85,9 @@ class RessourceView extends Vue {
             echo '
             </select>
             
+            <label for="id_dossier">Dossier</label>
+            <select name="id_dossier" id="id_dossier">' . $optionsDossiers . '</select>
+            
             <div class="form-column">
               <label for="description">Description</label>
               <textarea name="description" id="description" rows="4" required></textarea>
@@ -89,12 +102,12 @@ class RessourceView extends Vue {
             </form>';
         }
 
-        $this->affichePage('Créer une ressource', $contexte);
+        $this->affichePage('Créer une ressource');
     }
 
     public function afficherRecherche(array $ressources, string $query) {
         $this->debutePage();
-        
+
         echo '
         <div class="container-ressources">
         <h1 class="home-title-welcome" >Page d\'accueil</h1><ul class="wrapper-result-list">
@@ -143,11 +156,11 @@ class RessourceView extends Vue {
                     </li>
                 ';
         }
-        
+
         echo '</ul></div>';
     }
 
         $this->affichePage('Liste de ressources');
     }
 }
-      
+
