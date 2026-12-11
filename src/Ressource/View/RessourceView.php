@@ -13,7 +13,12 @@ class RessourceView extends Vue {
 
         echo '<div class="container-ressources">';
         if ($espacePersonnel) {
-            echo '<a class="btn btn-create-ressource" href="index.php?module=ressource&amp;route=formulaire_ajout">Créer une ressource</a>';
+            if (($_GET['route'] ?? '') === 'corbeille') {
+        echo '<a class="btn btn-create-ressource" href="index.php?module=ressource&amp;route=mes_ressources">Accéder aux ressources</a>';
+    } else {
+        echo '<a class="btn btn-create-ressource" href="index.php?module=ressource&amp;route=formulaire_ajout">Créer une ressource</a>';
+        echo '<a class="btn btn-create-ressource btn-corbeille" href="index.php?module=ressource&amp;route=corbeille">Accéder à la corbeille</a>';
+    }
         }
         echo '<h1 class="home-title-welcome">Liste des ressources</h1><ul>';
         foreach ($ressources as $ressource) {
@@ -25,20 +30,43 @@ class RessourceView extends Vue {
                         <p class="ressource-card-author-name">Auteur : ' . e($ressource->getNomUtilisateur()) . ', a ' . e($ressource->getDateCreation()->format('H:i:s d/m/Y')) . ' </p>
                     </div>
                     <p class="ressource-card-description">' . e($ressource->getDescription()) . '</p>
-                    <pre class="ressource-card-code"><code class="result-ressource-code">' . e($ressource->getContenu()) . '</code></pre>
+                    <details class="ressource-card-details">
+    <summary>Afficher le code</summary>
+    <pre class="ressource-card-code"><code class="result-ressource-code">' . e($ressource->getContenu()) . '</code></pre>
+</details>
                  
                     <div class="ressource-card-options">
                         <button class="btn btn-copy" type="button">Copier</button>
                         <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() . '">Télécharger</a>';
 
-            if ($idUtilisateurConnecte !== false && $idUtilisateurConnecte === $ressource->getIdUtilisateur()) {
-                echo '
-                        <form action="index.php?module=ressource&amp;route=supprimer" method="post" onsubmit="return confirm(\'Voulez-vous vraiment supprimer cette ressource ?\');">
-                            <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
-                            <input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
-                            <button class="btn btn-delete" type="submit">Supprimer</button>
-                        </form>';
-            }
+if ($idUtilisateurConnecte !== false && $idUtilisateurConnecte === $ressource->getIdUtilisateur()) {
+
+    if ($ressource->getDateSuppression() === null) {
+        // Ressource active : suppression temporaire
+        echo '
+            <form action="index.php?module=ressource&amp;route=supprimer" method="post"
+                  onsubmit="return confirm(\'Voulez-vous vraiment déplacer cette ressource dans la corbeille ?\');">
+                <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+                <input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
+                <button class="btn btn-delete" type="submit">Supprimer</button>
+            </form>';
+    } else {
+        // Ressource dans la corbeille : restauration ou suppression définitive
+        echo '
+            <form action="index.php?module=ressource&amp;route=restaurer" method="post">
+ 		<input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+    		<input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
+    		<button class="btn btn-restaurer" type="submit">Restaurer</button>
+	      </form>
+
+            <form action="index.php?module=ressource&amp;route=supprimer_definitivement" method="post"
+                  onsubmit="return confirm(\'Voulez-vous vraiment supprimer définitivement cette ressource ?\');">
+                <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+                <input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
+                <button class="btn btn-delete" type="submit">Supprimer définitivement</button>
+            </form>';
+    }
+}
 
             echo '
                     </div>

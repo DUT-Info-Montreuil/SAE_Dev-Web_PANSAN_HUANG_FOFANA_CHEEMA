@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS dossier
     id_dossier INT NOT NULL AUTO_INCREMENT,
     nom VARCHAR(50) NOT NULL,
     date_creation DATETIME NOT NULL,
+    date_suppression DATETIME DEFAULT NULL,
     id_utilisateur INT NOT NULL,
     id_dossier_parent INT NULL,
     PRIMARY KEY (id_dossier),
@@ -49,6 +50,7 @@ CREATE TABLE IF NOT EXISTS ressource
     id_utilisateur INT NOT NULL,
     id_dossier INT NULL,
     date_creation DATETIME NOT NULL,
+    date_suppression DATETIME DEFAULT NULL,
     PRIMARY KEY (id_ressource),
     CONSTRAINT fk_ressource_utilisateur FOREIGN KEY (id_utilisateur)
     REFERENCES utilisateur2 (id_utilisateur),

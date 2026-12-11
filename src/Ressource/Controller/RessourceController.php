@@ -81,9 +81,15 @@ class RessourceController {
         );
     }
 
-    public function listeUtilisateur() : void {
+    public function listeUtilisateur(bool $corbeille = false) : void {
         $idUtilisateur = $this->exigerConnecte();
-        $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur);
+        $ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur,$corbeille);
+        $this->ressourceView->afficherListe($ressources, true);
+    }
+    
+    public function listeCorbeilleUtilisateur() : void {
+    	$idUtilisateur = $this->exigerConnecte();
+    	$ressources = $this->ressourceRepository->findByUtilisateur($idUtilisateur,true);
         $this->ressourceView->afficherListe($ressources, true);
     }
 
@@ -149,12 +155,13 @@ class RessourceController {
             'id_utilisateur' => $idUtilisateur,
         ]);
 
-        try {
-            $this->ressourceRepository->ajouter($ressource, $idLangage, $idDossier);
-        } catch (PDOException $e) {
-            http_response_code(500);
-            die('Erreur : impossible d\'enregistrer la ressource.');
-        }
+try {
+    $this->ressourceRepository->ajouter($ressource, $idLangage, $idDossier);
+} catch (PDOException $e) {
+    http_response_code(500);
+
+    die('Erreur SQL : ' . $e->getMessage());
+}
 
         header('Location: index.php?module=ressource&route=formulaire_ajout&succes=1');
         exit();
@@ -183,41 +190,11 @@ class RessourceController {
         $this->ressourceView->afficherRecherche($ressource, $query);
     }
 
-    public function supprimer() : void {
-
-        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            http_response_code(405);
-            die('Erreur : accès à la page refusé.');
-        }
-
-        $idUtilisateur = $this->exigerConnecte();
-
-        if (!Csrf::verifier($_POST['csrf'] ?? null)) {
-            http_response_code(403);
-            die('Erreur : Jeton CSRF invalide.');
-        }
-
-        $idRessource = filter_var($_POST['id_ressource'] ?? null, FILTER_VALIDATE_INT);
-
-        if (!$idRessource || $idRessource <= 0) {
-            http_response_code(400);
-            die('Erreur : Identifiant de ressource invalide.');
-        }
-
-        $ressource = $this->ressourceRepository->findById($idRessource);
-
-        if ($ressource === null) {
-            http_response_code(404);
-            die('Erreur : Ressource introuvable.');
-        }
-
-        if ($ressource->getIdUtilisateur() !== $idUtilisateur) {
-            http_response_code(403);
-            die('Erreur : Vous n\'avez pas le droit de supprimer cette ressource.');
-        }
+    public function supprimerDefinitivement() : void {
+    	$ressource  = $this->recupererRessourceUtilisateur();
 
         try {
-            $this->ressourceRepository->supprimer($idRessource);
+            $this->ressourceRepository->supprimerDefinitivement($ressource->getId());
         } catch (PDOException $e) {
             http_response_code(500);
             die('Erreur : impossible de supprimer la ressource.');
@@ -226,6 +203,66 @@ class RessourceController {
         header('Location: index.php?module=ressource&route=liste');
         exit();
     }
+    
+    public function supprimer() : void {
+	$ressource  = $this->recupererRessourceUtilisateur();
+	if ($ressource->getDateSuppression() !== null) {
+       		http_response_code(400);
+        	die('Cette ressource est déjà dans la corbeille.');
+	}
+    	$this->ressourceRepository->supprimer($ressource->getId());
+    	header('Location: index.php?module=ressource&route=liste');
+    	exit();
+    }
+    
+    
+	private function recupererRessourceUtilisateur(): Ressource {
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+			http_response_code(405);
+			die('Erreur : accès à la page refusé.');
+		}
+
+		$idUtilisateur = $this->exigerConnecte();
+
+		if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+			http_response_code(403);
+   	         die('Erreur : Jeton CSRF invalide.');
+   	     }
+
+		$idRessource = filter_var($_POST['id_ressource'] ?? null,FILTER_VALIDATE_INT);
+
+		if ($idRessource === false || $idRessource === null) {
+			http_response_code(400);
+			die('Identifiant invalide.');
+		}
+
+		$ressource = $this->ressourceRepository->findById($idRessource);
+
+		if ($ressource === null) {
+			http_response_code(404);
+		    	die('Erreur : Ressource introuvable.');
+		}
+
+		if ($ressource->getIdUtilisateur() !== $idUtilisateur) {
+			http_response_code(403);
+			die('Erreur : Vous n\'avez pas le droit de supprimer cette ressource.');
+		}
+
+		return $ressource;
+	}
+	
+	public function restaurer(): void {
+		$ressource = $this->recupererRessourceUtilisateur();
+
+		if ($ressource->getDateSuppression() === null) {
+			http_response_code(400);
+			die('Cette ressource n\'est pas dans la corbeille.');
+		}
+		
+		$this->ressourceRepository->restaurer($ressource->getId());
+		header('Location: index.php?module=ressource&route=corbeille');
+		exit();
+	}
 
 
 

@@ -386,3 +386,160 @@ header {
     text-align: center;
     margin: 20px 0;
 }
+
+
+/* Le summary et details de mon espace dans le header */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 6px 12px;
+    background-color: #263B50;
+    color: white;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown details[open] summary {
+    background-color: #3B82F6;
+    color: white;
+}
+
+.dropdown summary:hover {
+    background-color: #4F91F7;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Summary details du contenu des ressources */
+/* Conteneur du code */
+.ressource-card-details {
+    width: 100%;
+    margin: 15px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #334155;
+}
+
+/* Bouton Afficher le code */
+.ressource-card-details summary {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #263B50;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease;
+}
+
+/* Enlever le triangle par défaut */
+.ressource-card-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Ajouter notre propre flèche */
+.ressource-card-details summary::before {
+    content: "▶";
+    font-size: 11px;
+    margin-right: 10px;
+    transition: transform 0.2s ease;
+}
+
+/* Tourner la flèche quand le code est ouvert */
+.ressource-card-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Effet au survol */
+.ressource-card-details summary:hover {
+    background-color: #3B82F6;
+}
+
+/* Bloc contenant le code */
+.ressource-card-code {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 18px;
+    background-color: #334155;
+    color: #F1F5F9;
+    border-radius: 0;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* Texte du code */
+.ressource-card-code code {
+    display: block;
+    color: inherit;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Quand le bloc est ouvert */
+.ressource-card-details[open] {
+    border-radius: 10px;
+}
+
+/* Petite séparation entre le titre et le code */
+.ressource-card-details[open] summary {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-corbeille {
+    background-color: #c32525;
+    color: white;
+    border: 1px solid #dc3545;
+}
+
+.btn-corbeille:hover {
+    background-color: #b02a37;
+    border-color: #b02a37;
+}
+
+
+/* Bouton restaurer */
+
+.ressource-card-options form .btn-restaurer {
+    background-color: #107510;
+    color: white;
+    transition: opacity .2s;
+}
+
+.ressource-card-options form .btn-restaurer:hover {
+    opacity: .7;
+}

@@ -23,8 +23,21 @@
                 </button>
             </div>
         </form>
-        <a href="index.php?module=dossier&amp;route=mes_dossiers">Mes dossiers</a>
-        <a href="index.php?module=ressource&amp;route=mes_ressources">Mes ressources</a>
+        <div class="dropdown">
+    <details>
+        <summary>Mon espace ▾</summary>
+
+        <div class="dropdown-menu">
+            <a href="index.php?module=dossier&route=mes_dossiers">
+                Mes dossiers
+            </a>
+
+            <a href="index.php?module=ressource&route=mes_ressources">
+                Mes ressources
+            </a>
+        </div>
+    </details>
+</div>
         <ul class="nav-header-connexion">
             <?php if ($utilisateurConnecte !== null) : ?>
                 <li>

@@ -6,8 +6,8 @@ require_once __DIR__ . '/Ressource.php';
 class RessourceRepository extends BDD {
 	
 	public function findById(int $id) : ?Ressource {
-		$sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
-            FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_ressource = :id_ressource';
+		$sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation,r.date_suppression, u.id_utilisateur, u.nom, u.prenom
+            FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE r.id_ressource = :id_ressource';
 		$requete = self::$pdo->prepare($sql);
 		$requete->execute([
 		    'id_ressource' => $id,
@@ -21,7 +21,7 @@ class RessourceRepository extends BDD {
   
     public function findAll() : array {
         $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
-    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur)';
+    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE r.date_suppression IS NULL';
 
 		$requete = self::$pdo->query($sql);
 
@@ -29,19 +29,32 @@ class RessourceRepository extends BDD {
 
 		return array_map([Ressource::class, 'fromLigne'], $lignes);
 	}
+	
 
-    public function findByUtilisateur(int $idUtilisateur) : array {
-        $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
-        FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE id_utilisateur = :id_utilisateur';
-        $requete = self::$pdo->prepare($sql);
-        $requete->execute([
-            'id_utilisateur' => $idUtilisateur,
-        ]);
+	public function findByUtilisateur(int $idUtilisateur, bool $supprimees = false): array {
+	    $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,
+        	r.date_creation, r.date_suppression,
+        	u.id_utilisateur, u.nom, u.prenom
+        	FROM ressource r
+        	INNER JOIN utilisateur2 u USING(id_utilisateur)
+        	WHERE r.id_utilisateur = :id_utilisateur';
 
-        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+	    if ($supprimees) {
+		$sql .= ' AND r.date_suppression IS NOT NULL';
+	    } else {
+		$sql .= ' AND r.date_suppression IS NULL';
+	    }
 
-        return array_map([Ressource::class, 'fromLigne'], $lignes);
-    }
+	    $requete = self::$pdo->prepare($sql);
+	    $requete->execute([
+		'id_utilisateur' => $idUtilisateur,
+	    ]);
+
+	    $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+	    return array_map([Ressource::class, 'fromLigne'], $lignes);
+	}
+    
+    
     
     public function findExtensionById(int $idRessource) : ?string {
     	$sql = 'SELECT extension FROM ressource INNER JOIN ressource_langage USING(id_ressource) INNER JOIN langage USING(id_langage) WHERE id_ressource = :id_ressource';
@@ -157,7 +170,7 @@ class RessourceRepository extends BDD {
     public function rechercher(string $query, string $filtre = 'tous') : array {
 
     $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
-    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE ';
+    FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE r.date_suppression IS NULL AND ';
 
     $filtreTab = $this->filtrer($query, $filtre);
     $sql .= $filtreTab['filtre_chaine'];
@@ -171,15 +184,25 @@ class RessourceRepository extends BDD {
 
     }
 
-    public function supprimer(int $idRessource) : bool {
-        $requetePartage = self::$pdo->prepare('DELETE FROM partager_ressource WHERE id_ressource = :id_ressource');
-        $requetePartage->execute(['id_ressource' => $idRessource]);
+	public function supprimer(int $idRessource) : bool {
+		$requete = self::$pdo->prepare('UPDATE ressource SET date_suppression = NOW() WHERE id_ressource = :id_ressource');
+		return $requete->execute(['id_ressource' => $idRessource]);
+	}
+	
+	public function restaurer(int $idRessource) : bool {
+		$requete = self::$pdo->prepare('UPDATE ressource SET date_suppression = NULL WHERE id_ressource = :id_ressource');
+		return $requete->execute(['id_ressource' => $idRessource]);
+	}
+	
+        public function supprimerDefinitivement(int $idRessource) : bool {
+		$requetePartage = self::$pdo->prepare('DELETE FROM partager_ressource WHERE id_ressource = :id_ressource');
+		$requetePartage->execute(['id_ressource' => $idRessource]);
 
-        $requeteLangage = self::$pdo->prepare('DELETE FROM ressource_langage WHERE id_ressource = :id_ressource');
-        $requeteLangage->execute(['id_ressource' => $idRessource]);
+		$requeteLangage = self::$pdo->prepare('DELETE FROM ressource_langage WHERE id_ressource = :id_ressource');
+		$requeteLangage->execute(['id_ressource' => $idRessource]);
 
-        $requete = self::$pdo->prepare('DELETE FROM ressource WHERE id_ressource = :id_ressource');
-        return $requete->execute(['id_ressource' => $idRessource]);
-    }
+		$requete = self::$pdo->prepare('DELETE FROM ressource WHERE id_ressource = :id_ressource');
+		return $requete->execute(['id_ressource' => $idRessource]);
+   	 }
 
 }
