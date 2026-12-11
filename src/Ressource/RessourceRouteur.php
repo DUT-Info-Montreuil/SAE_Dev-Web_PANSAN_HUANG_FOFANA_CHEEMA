@@ -21,13 +21,22 @@ class RessourceRouteur {
                 $this->ressourceController->rechercher();
                 break;
             case 'telecharger':
-   		        $this->ressourceController->telecharger();
-   		        break;
+		$this->ressourceController->telecharger();
+		break;
             case 'supprimer':
                 $this->ressourceController->supprimer();
                 break;
+            case 'restaurer':
+		$this->ressourceController->restaurer();
+		break;
+            case 'supprimer_definitivement':
+            	$this->ressourceController->supprimerDefinitivement();
+            	break;
             case 'mes_ressources':
                 $this->ressourceController->listeUtilisateur();
+                break;
+            case 'corbeille':
+            	$this->ressourceController->listeUtilisateur(true);
                 break;
             default:
                 $this->ressourceController->liste();
