@@ -519,3 +519,27 @@ header {
 .ressource-card-details[open] summary {
     border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
+
+.btn-corbeille {
+    background-color: #c32525;
+    color: white;
+    border: 1px solid #dc3545;
+}
+
+.btn-corbeille:hover {
+    background-color: #b02a37;
+    border-color: #b02a37;
+}
+
+
+/* Bouton restaurer */
+
+.ressource-card-options form .btn-restaurer {
+    background-color: #107510;
+    color: white;
+    transition: opacity .2s;
+}
+
+.ressource-card-options form .btn-restaurer:hover {
+    opacity: .7;
+}
