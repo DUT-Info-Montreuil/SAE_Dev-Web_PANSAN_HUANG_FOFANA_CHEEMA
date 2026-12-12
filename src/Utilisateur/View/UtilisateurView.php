@@ -99,66 +99,73 @@ class UtilisateurView extends Vue {
 
 
     // Formulaire de demande de réinitialisation du mot de passe
-    public function afficherFormulaireMotDePasseOublie(array $contexte): void {
-        $this->debutePage();
+	public function afficherFormulaireMotDePasseOublie(array $contexte): void {
+		$this->debutePage();
 
-        $erreurs = $contexte['erreurs'] ?? [];
+		$erreurs = $contexte['erreurs'] ?? [];
 
-        echo '
-        <form class="form-login wrapper-sign-in" action="index.php?module=utilisateur&route=envoyer_lien_reinitialisation" method="post">
-            <h1>Mot de passe oublié ?</h1>
+		echo '
+		<form class="form-login wrapper-sign-in" action="index.php?module=utilisateur&route=envoyer_lien_reinitialisation" method="post">
+		    <h1>Mot de passe oublié ?</h1>
 
-            <p>Indiquez votre adresse email pour recevoir un lien de réinitialisation.</p>
+		    <p>Indiquez votre adresse email pour recevoir un lien de réinitialisation.</p>
 
-            <input type="hidden" name="csrf" value="'.e(Csrf::jeton()).'">
+		    <input type="hidden" name="csrf" value="'.e(Csrf::jeton()).'">
 
-            <div class="form-column">
-                <label for="email">Adresse email</label>
-                <input placeholder="jean@example.com" type="email" name="email" id="email" required>
-                '.(!empty($erreurs['email']) ? '<p class="erreur">'.e($erreurs['email']).'</p>' : '').'
-            </div>
+		    <div class="form-column">
+		        <label for="email">Adresse email</label>
+		        <input placeholder="jean@example.com" type="email" name="email" id="email" required>
+		        '.(!empty($erreurs['email']) ? '<p class="erreur">'.e($erreurs['email']).'</p>' : '').'
+		    </div>
 
-            '.(!empty($contexte['message']) ? '<p class="message-succes">'.e($contexte['message']).'</p>' : '').'
+		    '.(!empty($contexte['message']) ? '<p class="message-succes">'.e($contexte['message']).'</p>' : '').'
 
-            <button class="btn form-sign-btn" type="submit">Envoyer le lien</button>
+		    <button class="btn form-sign-btn" type="submit">Envoyer le lien</button>
 
-            <div class="sign-complementary">
-                <a href="index.php?module=utilisateur&route=formulaire_connexion">Retour à la connexion</a>
-            </div>
-        </form>';
+		    <div class="sign-complementary">
+		        <a href="index.php?module=utilisateur&route=formulaire_connexion">Retour à la connexion</a>
+		    </div>
+		</form>';
 
-        $this->affichePage('Mot de passe oublié', $contexte);
-    }
+		$this->affichePage('Mot de passe oublié', $contexte);
+	}
 
 
     // Formulaire de saisie du nouveau mot de passe
-    public function afficherFormulaireReinitialisation(array $contexte): void {
-        $this->debutePage();
+	public function afficherFormulaireReinitialisation(array $contexte): void {
+		$this->debutePage();
 
-        $erreurs = $contexte['erreurs'] ?? [];
+		$erreurs = $contexte['erreurs'] ?? [];
 
-        echo '
-        <form class="form-login wrapper-sign-in" action="index.php?module=utilisateur&route=reinitialiser" method="post">
-            <h1>Nouveau mot de passe</h1>
+		echo '
+		<form class="form-login wrapper-sign-in" action="index.php?module=utilisateur&route=reinitialiser" method="post">
+		    <h1>Nouveau mot de passe</h1>
 
-            <p>Choisissez votre nouveau mot de passe.</p>
+		    <p>Choisissez votre nouveau mot de passe.</p>
 
-            <input type="hidden" name="csrf" value="'.e(Csrf::jeton()).'">
-            <input type="hidden" name="token" value="'.e($contexte['token'] ?? '').'">
+		    <input type="hidden" name="csrf" value="'.e(Csrf::jeton()).'">
+		    <input type="hidden" name="token" value="'.e($contexte['token'] ?? '').'">
 
-            <div class="form-column">
-                <label for="mdp">Nouveau mot de passe</label>
-                <input type="password" name="mdp" id="mdp" required>
-                '.(!empty($erreurs['mdp']) ? '<p class="erreur">'.e($erreurs['mdp']).'</p>' : '').'
-            </div>
+		    <div class="form-column">
+		        <label for="mdp">Nouveau mot de passe</label>
+		        <input type="password" name="mdp" id="mdp" required>
+		        '.(!empty($erreurs['mdp']) ? '<p class="erreur">'.e($erreurs['mdp']).'</p>' : '').'
+		    </div>
 
-            <div class="form-column">
-                <label for="mdpVerif">Confirmer le mot de passe</label>
-                <input type="password" name="mdpVerif" id="mdpVerif" required>
-                '.(!empty($erreurs['mdpVerif']) ? '<p class="erreur">'.e($erreurs['mdpVerif']).'</p>' : '').'
-            </div>
+		    <div class="form-column">
+		        <label for="mdpVerif">Confirmer le mot de passe</label>
+		        <input type="password" name="mdpVerif" id="mdpVerif" required>
+		        '.(!empty($erreurs['mdpVerif']) ? '<p class="erreur">'.e($erreurs['mdpVerif']).'</p>' : '').'
+		    </div>
 
-            <button class="btn form-sign-btn" type="submit">Réinitialiser mon mot de passe</button>
+		    <button class="btn form-sign-btn" type="submit">Réinitialiser mon mot de passe</button>
 
-            <div class="sign-complementary">
-                <a href="index?module=utilisateur&route=formulaire_connexion">Retour à la connexion</a>             </div>         </form>';          $this->affichePage('Nouveau mot de passe', $contexte);     } }  ?>
+		    <div class="sign-complementary">
+	    		<a href="index?module=utilisateur&route=formulaire_connexion">Retour à la connexion</a>
+		     </div>
+		</form>';
+
+		$this->affichePage('Nouveau mot de passe', $contexte);
+	}
+}
+?>
