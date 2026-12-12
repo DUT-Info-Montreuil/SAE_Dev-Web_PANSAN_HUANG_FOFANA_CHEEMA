@@ -1,4 +1,10 @@
+
 <?php
+require_once __DIR__ . '/../../../vendor/autoload.php';
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
 
 class UtilisateurController {
     public function __construct(private UtilisateurRepository $utilisateurRepository, private UtilisateurView $utilisateurView) {}
@@ -185,4 +191,216 @@ class UtilisateurController {
 				exit();
 			}
 	}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	public function formulaireMotDePasseOublie(): void {
+    $contexte = [
+        'connecte' => isset($_SESSION['id_utilisateur']),
+        'nom' => ''
+    ];
+
+    $this->utilisateurView->afficherFormulaireMotDePasseOublie($contexte);
+}
+	
+
+public function envoyerLienReinitialisation(): void {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(404);
+        die('Erreur : accès à la page refusée.');
+    }
+
+    if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+        http_response_code(403);
+        die('Erreur : Jeton CSRF invalide.');
+    }
+
+    $email = trim($_POST['email'] ?? '');
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreurs['email'] = "Veuillez saisir une adresse e-mail valide.";
+
+        $this->utilisateurView->afficherFormulaireMotDePasseOublie([
+            'connecte' => false,
+            'nom' => '',
+            'erreurs' => $erreurs
+        ]);
+
+        return;
+    }
+
+    $utilisateur = $this->utilisateurRepository->findByEmail($email);
+    
+    if ($utilisateur !== null) {
+        $token = bin2hex(random_bytes(32));
+        $tokenHash = hash('sha256', $token);
+
+        $dateExpiration = gmdate(
+            'Y-m-d H:i:s',
+            time() + 1800
+        );
+
+        $this->utilisateurRepository->enregistrerTokenReinitialisation(
+            $utilisateur->getId(),
+            $tokenHash,
+            $dateExpiration
+        );
+
+        $this->envoyerEmailReinitialisation($email, $token);
+    }
+
+    $this->utilisateurView->afficherFormulaireMotDePasseOublie([
+        'connecte' => false,
+        'nom' => '',
+        'message' => 'Si cette adresse correspond à un compte, un email de récupération va être envoyé.'
+    ]);
+}
+
+private function envoyerEmailReinitialisation(
+    string $email,
+    string $token
+): void {
+    $mail = new PHPMailer(true);
+
+    try {
+        $mail->isSMTP();
+        $mail->Host = 'smtp.gmail.com';
+        $mail->SMTPAuth = true;
+        $mail->Username = 'codeshelfofficial@gmail.com';
+        $mail->Password = 'fekm dpfc qhot wamz ';
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port = 587;
+
+        $mail->CharSet = 'UTF-8';
+
+        $mail->setFrom(
+            'codeshelfofficial@gmail.com',
+            'CodeShelf'
+        );
+
+        $mail->addAddress($email);
+
+        $lien = 'http://localhost/~cheema/sae2/SAE_Dev-Web_PANSAN_HUANG_FOFANA_CHEEMA/public/index.php?module=utilisateur&route=formulaire_reinitialisation&token='
+    . urlencode($token);
+
+        $mail->isHTML(true);
+        $mail->Subject = 'Réinitialisation de votre mot de passe - CodeShelf';
+
+        $mail->Body = '
+            <h2>Réinitialisation de votre mot de passe</h2>
+            <p>Vous avez demandé à réinitialiser votre mot de passe.</p>
+            <p>Cliquez sur le lien suivant pour en choisir un nouveau :</p>
+            <a href="' . htmlspecialchars($lien, ENT_QUOTES, 'UTF-8') . '">
+                Réinitialiser mon mot de passe
+            </a>
+            <p>Ce lien est valable pendant 30 minutes.</p>
+            <p>Si vous n\'êtes pas à l\'origine de cette demande, ignorez cet email.</p>
+        ';
+
+        $mail->AltBody = 'Pour réinitialiser votre mot de passe, rendez-vous ici : ' . $lien;
+
+        $mail->send();
+
+    } catch (Exception $e) {
+        error_log('Erreur envoi email : ' . $mail->ErrorInfo);
+    }
+}
+	
+	
+	public function formulaireReinitialisation(): void {
+    $token = $_GET['token'] ?? '';
+
+    $tokenHash = hash('sha256', $token);
+
+    $demande = $this->utilisateurRepository
+        ->findByTokenReinitialisation($tokenHash);
+
+    if ($demande === null) {
+        http_response_code(400);
+        die('Lien invalide ou expiré.');
+    }
+
+    $this->utilisateurView->afficherFormulaireReinitialisation([
+        'connecte' => false,
+        'nom' => '',
+        'token' => $token
+    ]);
+}
+	
+	public function reinitialiserMotDePasse(): void {
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+        http_response_code(404);
+        die('Erreur : accès à la page refusée.');
+    }
+
+    if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+        http_response_code(403);
+        die('Erreur : Jeton CSRF invalide.');
+    }
+
+    $token = $_POST['token'] ?? '';
+    $mdp = $_POST['mdp'] ?? '';
+    $mdpVerif = $_POST['mdpVerif'] ?? '';
+
+    $erreurs = [];
+
+    if ($mdp === '') {
+        $erreurs['mdp'] = 'Le mot de passe est obligatoire.';
+    } elseif (strlen($mdp) < 8) {
+        $erreurs['mdp'] = 'Le mot de passe doit contenir au moins 8 caractères.';
+    }
+
+    if ($mdpVerif === '') {
+        $erreurs['mdpVerif'] = 'Veuillez confirmer votre mot de passe.';
+    } elseif ($mdp !== $mdpVerif) {
+        $erreurs['mdpVerif'] = 'Les mots de passe ne correspondent pas.';
+    }
+
+    if (!empty($erreurs)) {
+        $this->utilisateurView->afficherFormulaireReinitialisation([
+            'connecte' => false,
+            'nom' => '',
+            'token' => $token,
+            'erreurs' => $erreurs
+        ]);
+
+        return;
+    }
+
+    $nouveauMotDePasseHash = password_hash(
+        $mdp,
+        PASSWORD_DEFAULT
+    );
+
+    $succes = $this->utilisateurRepository->reinitialiserMotDePasse(
+        hash('sha256', $token),
+        $nouveauMotDePasseHash
+    );
+
+    if (!$succes) {
+        http_response_code(400);
+        die('Ce lien est invalide, expiré ou a déjà été utilisé.');
+    }
+
+    header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+    exit();
+}
+	
 }
