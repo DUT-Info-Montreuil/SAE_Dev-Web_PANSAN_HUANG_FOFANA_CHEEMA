@@ -192,215 +192,183 @@ class UtilisateurController {
 			}
 	}
 	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	public function formulaireMotDePasseOublie(): void {
-    $contexte = [
-        'connecte' => isset($_SESSION['id_utilisateur']),
-        'nom' => ''
-    ];
 
-    $this->utilisateurView->afficherFormulaireMotDePasseOublie($contexte);
-}
+	
+	//Gestion Reinitialisation MDP
+	function formulaireMotDePasseOublie(): void {
+		$contexte = [
+		'connecte' => isset($_SESSION['id_utilisateur']),
+  	      'nom' => ''
+		];
+
+		$this->utilisateurView->afficherFormulaireMotDePasseOublie($contexte);
+	}
 	
 
-public function envoyerLienReinitialisation(): void {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(404);
-        die('Erreur : accès à la page refusée.');
-    }
+	public function envoyerLienReinitialisation(): void {
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+	  	      http_response_code(404);
+	  	      die('Erreur : accès à la page refusée.');
+		}
 
-    if (!Csrf::verifier($_POST['csrf'] ?? null)) {
-        http_response_code(403);
-        die('Erreur : Jeton CSRF invalide.');
-    }
+		if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+			http_response_code(403);
+			die('Erreur : Jeton CSRF invalide.');
+		}
 
-    $email = trim($_POST['email'] ?? '');
+		$email = trim($_POST['email'] ?? '');
 
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreurs['email'] = "Veuillez saisir une adresse e-mail valide.";
+		if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+			$erreurs['email'] = "Veuillez saisir une adresse e-mail valide.";
 
-        $this->utilisateurView->afficherFormulaireMotDePasseOublie([
-            'connecte' => false,
-            'nom' => '',
-            'erreurs' => $erreurs
-        ]);
+			$this->utilisateurView->afficherFormulaireMotDePasseOublie([
+			'connecte' => false,
+			'nom' => '',
+			'erreurs' => $erreurs
+			]);
+		}
+		else {
+			$utilisateur = $this->utilisateurRepository->findByEmail($email);
+	    
+			if ($utilisateur !== null) {
+				$token = bin2hex(random_bytes(32));
+				$tokenHash = hash('sha256', $token);
 
-        return;
-    }
+				$dateExpiration = gmdate('Y-m-d H:i:s',time() + 1800);
 
-    $utilisateur = $this->utilisateurRepository->findByEmail($email);
-    
-    if ($utilisateur !== null) {
-        $token = bin2hex(random_bytes(32));
-        $tokenHash = hash('sha256', $token);
+				$this->utilisateurRepository->enregistrerTokenReinitialisation($utilisateur->getId(),$tokenHash,$dateExpiration);
 
-        $dateExpiration = gmdate(
-            'Y-m-d H:i:s',
-            time() + 1800
-        );
+				$this->envoyerEmailReinitialisation($email, $token);
+			}
+		}
 
-        $this->utilisateurRepository->enregistrerTokenReinitialisation(
-            $utilisateur->getId(),
-            $tokenHash,
-            $dateExpiration
-        );
+		$this->utilisateurView->afficherFormulaireMotDePasseOublie([
+		'connecte' => false,
+		'nom' => '',
+		'message' => 'Si cette adresse correspond à un compte, un email de récupération va être envoyé.'
+		]);
+	}
 
-        $this->envoyerEmailReinitialisation($email, $token);
-    }
+	private function envoyerEmailReinitialisation(string $email,string $token) : void {
+		$mail = new PHPMailer(true);
 
-    $this->utilisateurView->afficherFormulaireMotDePasseOublie([
-        'connecte' => false,
-        'nom' => '',
-        'message' => 'Si cette adresse correspond à un compte, un email de récupération va être envoyé.'
-    ]);
-}
+		try {
+			$mail->isSMTP();
+			$mail->Host = 'smtp.gmail.com';
+			$mail->SMTPAuth = true;
+			$mail->Username = 'codeshelfofficial@gmail.com';
+			$mail->Password = 'fekm dpfc qhot wamz ';
+			$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+			$mail->Port = 587;
 
-private function envoyerEmailReinitialisation(
-    string $email,
-    string $token
-): void {
-    $mail = new PHPMailer(true);
+			$mail->CharSet = 'UTF-8';
 
-    try {
-        $mail->isSMTP();
-        $mail->Host = 'smtp.gmail.com';
-        $mail->SMTPAuth = true;
-        $mail->Username = 'codeshelfofficial@gmail.com';
-        $mail->Password = 'fekm dpfc qhot wamz ';
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port = 587;
+			$mail->setFrom(
+			    'codeshelfofficial@gmail.com',
+			    'CodeShelf'
+			);
 
-        $mail->CharSet = 'UTF-8';
+			$mail->addAddress($email);
 
-        $mail->setFrom(
-            'codeshelfofficial@gmail.com',
-            'CodeShelf'
-        );
+			$lien = 'http://localhost/~cheema/sae2/SAE_Dev-Web_PANSAN_HUANG_FOFANA_CHEEMA/public/index.php?module=utilisateur&route=formulaire_reinitialisation&token='
+		    . urlencode($token);
 
-        $mail->addAddress($email);
+			$mail->isHTML(true);
+			$mail->Subject = 'Réinitialisation de votre mot de passe - CodeShelf';
 
-        $lien = 'http://localhost/~cheema/sae2/SAE_Dev-Web_PANSAN_HUANG_FOFANA_CHEEMA/public/index.php?module=utilisateur&route=formulaire_reinitialisation&token='
-    . urlencode($token);
+			$mail->Body = '
+			    <h2>Réinitialisation de votre mot de passe</h2>
+			    <p>Vous avez demandé à réinitialiser votre mot de passe.</p>
+			    <p>Cliquez sur le lien suivant pour en choisir un nouveau :</p>
+			    <a href="' . htmlspecialchars($lien, ENT_QUOTES, 'UTF-8') . '">
+				Réinitialiser mon mot de passe
+			    </a>
+			    <p>Ce lien est valable pendant 30 minutes.</p>
+			    <p>Si vous n\'êtes pas à l\'origine de cette demande, ignorez cet email.</p>
+			';
 
-        $mail->isHTML(true);
-        $mail->Subject = 'Réinitialisation de votre mot de passe - CodeShelf';
+			$mail->AltBody = 'Pour réinitialiser votre mot de passe, rendez-vous ici : ' . $lien;
 
-        $mail->Body = '
-            <h2>Réinitialisation de votre mot de passe</h2>
-            <p>Vous avez demandé à réinitialiser votre mot de passe.</p>
-            <p>Cliquez sur le lien suivant pour en choisir un nouveau :</p>
-            <a href="' . htmlspecialchars($lien, ENT_QUOTES, 'UTF-8') . '">
-                Réinitialiser mon mot de passe
-            </a>
-            <p>Ce lien est valable pendant 30 minutes.</p>
-            <p>Si vous n\'êtes pas à l\'origine de cette demande, ignorez cet email.</p>
-        ';
+			$mail->send();
 
-        $mail->AltBody = 'Pour réinitialiser votre mot de passe, rendez-vous ici : ' . $lien;
-
-        $mail->send();
-
-    } catch (Exception $e) {
-        error_log('Erreur envoi email : ' . $mail->ErrorInfo);
-    }
-}
+		} catch (Exception $e) {
+			error_log('Erreur envoi email : ' . $mail->ErrorInfo);
+		}
+	}
 	
 	
 	public function formulaireReinitialisation(): void {
-    $token = $_GET['token'] ?? '';
+		$token = $_GET['token'] ?? '';
 
-    $tokenHash = hash('sha256', $token);
+		$tokenHash = hash('sha256', $token);
 
-    $demande = $this->utilisateurRepository
-        ->findByTokenReinitialisation($tokenHash);
+ 		$demande = $this->utilisateurRepository->findByTokenReinitialisation($tokenHash);
 
-    if ($demande === null) {
-        http_response_code(400);
-        die('Lien invalide ou expiré.');
-    }
+		if ($demande === null) {
+			http_response_code(400);
+			die('Lien invalide ou expiré.');
+		}
 
-    $this->utilisateurView->afficherFormulaireReinitialisation([
-        'connecte' => false,
-        'nom' => '',
-        'token' => $token
-    ]);
-}
+    		$this->utilisateurView->afficherFormulaireReinitialisation([
+        	'connecte' => false,
+        	'nom' => '',
+        	'token' => $token
+    		]);
+	}
 	
 	public function reinitialiserMotDePasse(): void {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-        http_response_code(404);
-        die('Erreur : accès à la page refusée.');
-    }
+		if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+			http_response_code(404);
+			die('Erreur : accès à la page refusée.');
+		}
 
-    if (!Csrf::verifier($_POST['csrf'] ?? null)) {
-        http_response_code(403);
-        die('Erreur : Jeton CSRF invalide.');
-    }
+		if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+			http_response_code(403);
+			die('Erreur : Jeton CSRF invalide.');
+		}
 
-    $token = $_POST['token'] ?? '';
-    $mdp = $_POST['mdp'] ?? '';
-    $mdpVerif = $_POST['mdpVerif'] ?? '';
+		$token = $_POST['token'] ?? '';
+		$mdp = $_POST['mdp'] ?? '';
+		$mdpVerif = $_POST['mdpVerif'] ?? '';
 
-    $erreurs = [];
+		$erreurs = [];
 
-    if ($mdp === '') {
-        $erreurs['mdp'] = 'Le mot de passe est obligatoire.';
-    } elseif (strlen($mdp) < 8) {
-        $erreurs['mdp'] = 'Le mot de passe doit contenir au moins 8 caractères.';
-    }
+		if ($mdp === '') {
+			$erreurs['mdp'] = 'Le mot de passe est obligatoire.';
+		} 
+		elseif (strlen($mdp) < 8) {
+			$erreurs['mdp'] = 'Le mot de passe doit contenir au moins 8 caractères.';
+		}
 
-    if ($mdpVerif === '') {
-        $erreurs['mdpVerif'] = 'Veuillez confirmer votre mot de passe.';
-    } elseif ($mdp !== $mdpVerif) {
-        $erreurs['mdpVerif'] = 'Les mots de passe ne correspondent pas.';
-    }
+		if ($mdpVerif === '') {
+			$erreurs['mdpVerif'] = 'Veuillez confirmer votre mot de passe.';
+		} 
+		elseif ($mdp !== $mdpVerif) {
+			$erreurs['mdpVerif'] = 'Les mots de passe ne correspondent pas.';
+		}
 
-    if (!empty($erreurs)) {
-        $this->utilisateurView->afficherFormulaireReinitialisation([
-            'connecte' => false,
-            'nom' => '',
-            'token' => $token,
-            'erreurs' => $erreurs
-        ]);
+		if (!empty($erreurs)) {
+			$this->utilisateurView->afficherFormulaireReinitialisation([
+			'connecte' => false,
+			'nom' => '',
+			'token' => $token,
+			'erreurs' => $erreurs
+			]);
+		}
+		else {
+			$nouveauMotDePasseHash = password_hash($mdp,PASSWORD_DEFAULT);
 
-        return;
-    }
+			$succes = $this->utilisateurRepository->reinitialiserMotDePasse(hash('sha256', $token),
+$nouveauMotDePasseHash);
 
-    $nouveauMotDePasseHash = password_hash(
-        $mdp,
-        PASSWORD_DEFAULT
-    );
+			if (!$succes) {
+				http_response_code(400);
+				die('Ce lien est invalide, expiré ou a déjà été utilisé.');
+			}
 
-    $succes = $this->utilisateurRepository->reinitialiserMotDePasse(
-        hash('sha256', $token),
-        $nouveauMotDePasseHash
-    );
-
-    if (!$succes) {
-        http_response_code(400);
-        die('Ce lien est invalide, expiré ou a déjà été utilisé.');
-    }
-
-    header('Location: index.php?module=utilisateur&route=formulaire_connexion');
-    exit();
-}
+			header('Location: index.php?module=utilisateur&route=formulaire_connexion');
+			exit();
+		}
+	}
 	
 }
