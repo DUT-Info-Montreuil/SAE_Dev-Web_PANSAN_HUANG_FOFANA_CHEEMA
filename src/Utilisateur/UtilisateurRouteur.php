@@ -26,6 +26,18 @@ class UtilisateurRouteur {
             case 'deconnecter':
                 $this->utilisateurController->deconnecter();
                 break;
+            case 'mot_de_passe_oublie':
+    		$this->utilisateurController->formulaireMotDePasseOublie();
+    		break;
+            case 'envoyer_lien_reinitialisation':
+		$this->utilisateurController->envoyerLienReinitialisation();
+    		break;
+            case 'formulaire_reinitialisation':
+    		$this->utilisateurController->formulaireReinitialisation();
+    		break;
+            case 'reinitialiser':
+    		$this->utilisateurController->reinitialiserMotDePasse();
+    		break;    
             default:
                 http_response_code(404);
                 die('Erreur : aucune route correspondante.');
