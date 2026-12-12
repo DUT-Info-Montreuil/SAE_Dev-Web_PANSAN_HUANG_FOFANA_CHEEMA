@@ -84,6 +84,16 @@ CREATE TABLE IF NOT EXISTS partager_ressource
     CONSTRAINT partage_ressource_utilisateur FOREIGN KEY (id_utilisateur)
     REFERENCES utilisateur2 (id_utilisateur)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    
+CREATE TABLE IF NOT EXISTS reinitialisation_mot_de_passe (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilisateur INT NOT NULL,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    date_expiration DATETIME NOT NULL,
+    CONSTRAINT reinitialisation_mot_de_passe_utilisateur FOREIGN KEY (id_utilisateur)
+    REFERENCES utilisateur2(id_utilisateur)
+);    
+    
 
 INSERT INTO langage (libelle,extension) VALUES ('PHP','php'), ('JavaScript','js'), ('Java','java'), ('Python','py'), ('SQL','sql'), ('HTML','html'), ('CSS','css'), ('C','c');
 
