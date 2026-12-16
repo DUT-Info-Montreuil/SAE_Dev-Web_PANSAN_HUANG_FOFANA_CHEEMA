@@ -10,6 +10,7 @@
             <li><a href="index.php">Accueil</a></li>
             <li><a href="">À propos</a></li>
             <li><a href="">Nous contacter</a></li>
+            <li><a href="index.php?module=ressource&amp;route=mes_favoris">Mes favoris</a></li>
         </ul>
 
 

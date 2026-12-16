@@ -92,7 +92,18 @@ CREATE TABLE IF NOT EXISTS reinitialisation_mot_de_passe (
     date_expiration DATETIME NOT NULL,
     CONSTRAINT reinitialisation_mot_de_passe_utilisateur FOREIGN KEY (id_utilisateur)
     REFERENCES utilisateur2(id_utilisateur)
-);    
+);  
+
+CREATE TABLE IF NOT EXISTS favori
+(
+    id_utilisateur INT NOT NULL,
+    id_ressource INT NOT NULL,
+    PRIMARY KEY (id_utilisateur, id_ressource),
+    CONSTRAINT fk_favori_utilisateur FOREIGN KEY (id_utilisateur)
+    REFERENCES utilisateur2 (id_utilisateur) ON DELETE CASCADE,
+    CONSTRAINT fk_favori_ressource FOREIGN KEY (id_ressource)
+    REFERENCES ressource (id_ressource) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     
 
 INSERT INTO langage (libelle,extension) VALUES ('PHP','php'), ('JavaScript','js'), ('Java','java'), ('Python','py'), ('SQL','sql'), ('HTML','html'), ('CSS','css'), ('C','c');

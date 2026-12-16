@@ -6,8 +6,7 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 
 class RessourceView extends Vue {
 
-    public function afficherListe(array $ressources, bool $espacePersonnel = false) {
-
+    public function afficherListe(array $ressources, bool $espacePersonnel = false, string $titre = 'Liste des ressources', array $favoris = []) {
         $this->debutePage();
         $idUtilisateurConnecte = filter_var($_SESSION['id_utilisateur'] ?? null, FILTER_VALIDATE_INT);
 
@@ -20,7 +19,7 @@ class RessourceView extends Vue {
         echo '<a class="btn btn-create-ressource btn-corbeille" href="index.php?module=ressource&amp;route=corbeille">Accéder à la corbeille</a>';
     }
         }
-        echo '<h1 class="home-title-welcome">Liste des ressources</h1><ul>';
+        echo '<h1 class="home-title-welcome">' . e($titre) . '</h1><ul>';
         foreach ($ressources as $ressource) {
             echo '<li class="ressource-card">
                     <div class="ressource-card-header">
@@ -38,7 +37,19 @@ class RessourceView extends Vue {
                     <div class="ressource-card-options">
                         <button class="btn btn-copy" type="button">Copier</button>
                         <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() . '">Télécharger</a>';
+if ($idUtilisateurConnecte !== false) {
+    $estFavori = in_array((int) $ressource->getId(), $favoris, true);
+    $action = $estFavori ? 'retirer' : 'ajouter';
+    $icone = $estFavori ? 'fa-solid fa-star' : 'fa-regular fa-star';
+    $infobulle = $estFavori ? 'Retirer des favoris' : 'Ajouter aux favoris';
 
+    echo '<form method="post" action="index.php?module=ressource&amp;route=favori">';
+    echo '<input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">';
+    echo '<input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">';
+    echo '<input type="hidden" name="retour" value="' . e($_SERVER['QUERY_STRING'] ?? 'module=ressource') . '">';
+    echo '<button class="btn btn-favori" type="submit" name="action" value="' . $action . '" title="' . $infobulle . '" aria-label="' . $infobulle . '"><i class="' . $icone . '"></i></button>';
+    echo '</form>';
+}
 if ($idUtilisateurConnecte !== false && $idUtilisateurConnecte === $ressource->getIdUtilisateur()) {
 
     if ($ressource->getDateSuppression() === null) {
