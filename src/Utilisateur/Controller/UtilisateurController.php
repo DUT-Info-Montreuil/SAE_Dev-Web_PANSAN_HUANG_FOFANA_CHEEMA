@@ -196,11 +196,7 @@ class UtilisateurController {
 	
 	//Gestion Reinitialisation MDP
 	function formulaireMotDePasseOublie(): void {
-		$contexte = [
-		'connecte' => isset($_SESSION['id_utilisateur']),
-  	      'nom' => ''
-		];
-
+		$contexte = ['connecte' => isset($_SESSION['id_utilisateur'])];
 		$this->utilisateurView->afficherFormulaireMotDePasseOublie($contexte);
 	}
 	
@@ -243,57 +239,50 @@ class UtilisateurController {
 		}
 
 		$this->utilisateurView->afficherFormulaireMotDePasseOublie([
-		'connecte' => false,
-		'nom' => '',
 		'message' => 'Si cette adresse correspond à un compte, un email de récupération va être envoyé.'
 		]);
 	}
 
 	private function envoyerEmailReinitialisation(string $email,string $token) : void {
-		$mail = new PHPMailer(true);
+		$mail = new PHPMailer();
 
-		try {
-			$mail->isSMTP();
-			$mail->Host = 'smtp.gmail.com';
-			$mail->SMTPAuth = true;
-			$mail->Username = 'codeshelfofficial@gmail.com';
-			$mail->Password = 'fekm dpfc qhot wamz ';
-			$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-			$mail->Port = 587;
+		$mail->isSMTP();
+		$mail->Host = 'smtp.gmail.com';
+		$mail->SMTPAuth = true;
+		$mail->Username = 'codeshelfofficial@gmail.com';
+		$mail->Password = 'fekm dpfc qhot wamz ';
+		$mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+		$mail->Port = 587;
 
-			$mail->CharSet = 'UTF-8';
+		$mail->CharSet = 'UTF-8';
 
-			$mail->setFrom(
-			    'codeshelfofficial@gmail.com',
-			    'CodeShelf'
-			);
+		$mail->setFrom(
+		    'codeshelfofficial@gmail.com',
+		    'CodeShelf'
+		);
 
-			$mail->addAddress($email);
+		$mail->addAddress($email);
 
-			$lien = 'http://localhost/~cheema/sae2/SAE_Dev-Web_PANSAN_HUANG_FOFANA_CHEEMA/public/index.php?module=utilisateur&route=formulaire_reinitialisation&token='
-		    . urlencode($token);
+		$lien = 'http://localhost/~cheema/sae2/SAE_Dev-Web_PANSAN_HUANG_FOFANA_CHEEMA/public/index.php?module=utilisateur&route=formulaire_reinitialisation&token='
+	    . urlencode($token);
 
-			$mail->isHTML(true);
-			$mail->Subject = 'Réinitialisation de votre mot de passe - CodeShelf';
+		$mail->isHTML(true);
+		$mail->Subject = 'Réinitialisation de votre mot de passe - CodeShelf';
 
-			$mail->Body = '
-			    <h2>Réinitialisation de votre mot de passe</h2>
-			    <p>Vous avez demandé à réinitialiser votre mot de passe.</p>
-			    <p>Cliquez sur le lien suivant pour en choisir un nouveau :</p>
-			    <a href="' . htmlspecialchars($lien, ENT_QUOTES, 'UTF-8') . '">
-				Réinitialiser mon mot de passe
-			    </a>
-			    <p>Ce lien est valable pendant 30 minutes.</p>
-			    <p>Si vous n\'êtes pas à l\'origine de cette demande, ignorez cet email.</p>
-			';
+		$mail->Body = '
+		    <h2>Réinitialisation de votre mot de passe</h2>
+		    <p>Vous avez demandé à réinitialiser votre mot de passe.</p>
+		    <p>Cliquez sur le lien suivant pour en choisir un nouveau :</p>
+		    <a href="' . htmlspecialchars($lien, ENT_QUOTES, 'UTF-8') . '">
+			Réinitialiser mon mot de passe
+		    </a>
+		    <p>Ce lien est valable pendant 30 minutes.</p>
+		    <p>Si vous n\'êtes pas à l\'origine de cette demande, ignorez cet email.</p>
+		';
 
-			$mail->AltBody = 'Pour réinitialiser votre mot de passe, rendez-vous ici : ' . $lien;
+		$mail->AltBody = 'Pour réinitialiser votre mot de passe, rendez-vous ici : ' . $lien;
 
-			$mail->send();
-
-		} catch (Exception $e) {
-			error_log('Erreur envoi email : ' . $mail->ErrorInfo);
-		}
+		$mail->send();
 	}
 	
 	
@@ -309,11 +298,7 @@ class UtilisateurController {
 			die('Lien invalide ou expiré.');
 		}
 
-    		$this->utilisateurView->afficherFormulaireReinitialisation([
-        	'connecte' => false,
-        	'nom' => '',
-        	'token' => $token
-    		]);
+    		$this->utilisateurView->afficherFormulaireReinitialisation(['token' => $token]);
 	}
 	
 	public function reinitialiserMotDePasse(): void {
@@ -349,16 +334,14 @@ class UtilisateurController {
 
 		if (!empty($erreurs)) {
 			$this->utilisateurView->afficherFormulaireReinitialisation([
-			'connecte' => false,
-			'nom' => '',
 			'token' => $token,
 			'erreurs' => $erreurs
 			]);
 		}
 		else {
 			$nouveauMotDePasseHash = password_hash($mdp,PASSWORD_DEFAULT);
-
-			$succes = $this->utilisateurRepository->reinitialiserMotDePasse(hash('sha256', $token),
+			$tokenHash = hash('sha256', $token);
+			$succes = $this->utilisateurRepository->reinitialiserMotDePasse($tokenHash,
 $nouveauMotDePasseHash);
 
 			if (!$succes) {
