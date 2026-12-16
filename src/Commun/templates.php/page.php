@@ -16,5 +16,8 @@
         <?= $contenu ?>
     </main>
     <?php require __DIR__ . '/footer.php'; ?>
+    
+    <script src="js/jquery-4.0.0.min.js"></script>
+    <script src="js/connexion.js"></script>
 </body>
 </html>
