@@ -54,6 +54,48 @@ class RessourceRepository extends BDD {
 	    return array_map([Ressource::class, 'fromLigne'], $lignes);
 	}
     
+        public function ajouterFavori(int $idUtilisateur, int $idRessource) : void {
+        $requete = self::$pdo->prepare('INSERT IGNORE INTO favori (id_utilisateur, id_ressource)
+            VALUES (:id_utilisateur, :id_ressource)');
+        $requete->execute([
+            'id_utilisateur' => $idUtilisateur,
+            'id_ressource' => $idRessource,
+        ]);
+    }
+
+    public function retirerFavori(int $idUtilisateur, int $idRessource) : void {
+        $requete = self::$pdo->prepare('DELETE FROM favori
+            WHERE id_utilisateur = :id_utilisateur AND id_ressource = :id_ressource');
+        $requete->execute([
+            'id_utilisateur' => $idUtilisateur,
+            'id_ressource' => $idRessource,
+        ]);
+    }
+
+    public function findFavorisByUtilisateur(int $idUtilisateur) : array {
+        $requete = self::$pdo->prepare('SELECT r.id_ressource, r.titre, r.description, r.contenu,
+                u.id_utilisateur, u.nom, u.prenom
+            FROM favori f
+            INNER JOIN ressource r ON r.id_ressource = f.id_ressource
+            INNER JOIN utilisateur2 u ON u.id_utilisateur = r.id_utilisateur
+            WHERE f.id_utilisateur = :id_utilisateur AND r.date_suppression IS NULL');
+        $requete->execute([
+            'id_utilisateur' => $idUtilisateur,
+        ]);
+
+        $lignes = $requete->fetchAll(PDO::FETCH_ASSOC);
+
+        return array_map([Ressource::class, 'fromLigne'], $lignes);
+    }
+    
+    public function findIdsFavorisByUtilisateur(int $idUtilisateur) : array {
+    $requete = self::$pdo->prepare('SELECT id_ressource FROM favori WHERE id_utilisateur = :id_utilisateur');
+    $requete->execute([
+        'id_utilisateur' => $idUtilisateur,
+    ]);
+
+    return array_map('intval', $requete->fetchAll(PDO::FETCH_COLUMN));
+}
     
     
     public function findExtensionById(int $idRessource) : ?string {

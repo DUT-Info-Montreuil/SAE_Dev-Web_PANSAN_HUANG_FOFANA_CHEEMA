@@ -38,6 +38,12 @@ class RessourceRouteur {
             case 'corbeille':
             	$this->ressourceController->listeUtilisateur(true);
                 break;
+            case 'favori':
+                $this->ressourceController->basculerFavori();
+                break;
+            case 'mes_favoris':
+                $this->ressourceController->mesFavoris();
+                break;
             default:
                 $this->ressourceController->liste();
                 break;

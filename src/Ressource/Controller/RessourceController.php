@@ -94,8 +94,13 @@ class RessourceController {
     }
 
     public function liste() : void {
-        $this->ressourceView->afficherListe($this->ressourceRepository->findAll());
-    }
+    $idUtilisateur = filter_var($_SESSION['id_utilisateur'] ?? null, FILTER_VALIDATE_INT);
+    $favoris = $idUtilisateur !== false
+        ? $this->ressourceRepository->findIdsFavorisByUtilisateur($idUtilisateur)
+        : [];
+
+    $this->ressourceView->afficherListe($this->ressourceRepository->findAll(), false, 'Liste des ressources', $favoris);
+}
 
     public function ajouter() : void {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -263,6 +268,41 @@ try {
 		header('Location: index.php?module=ressource&route=corbeille');
 		exit();
 	}
+
+    public function basculerFavori() : void {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            http_response_code(405);
+            die('Erreur : accès à la page refusée.');
+        }
+
+        $idUtilisateur = $this->exigerConnecte();
+
+        if (!Csrf::verifier($_POST['csrf'] ?? null)) {
+            http_response_code(403);
+            die('Erreur : Jeton CSRF invalide.');
+        }
+
+        $idRessource = (int) ($_POST['id_ressource'] ?? 0);
+        $action = $_POST['action'] ?? '';
+
+        if ($action === 'ajouter') {
+            $this->ressourceRepository->ajouterFavori($idUtilisateur, $idRessource);
+        } elseif ($action === 'retirer') {
+            $this->ressourceRepository->retirerFavori($idUtilisateur, $idRessource);
+        }
+
+        header('Location: index.php?' . ($_POST['retour'] ?? 'module=ressource'));
+        exit;
+    }
+
+    public function mesFavoris() : void {
+    $idUtilisateur = $this->exigerConnecte();
+    $ressources = $this->ressourceRepository->findFavorisByUtilisateur($idUtilisateur);
+
+    $favoris = array_map(fn($ressource) => (int) $ressource->getId(), $ressources);
+
+    $this->ressourceView->afficherListe($ressources, false, 'Mes favoris', $favoris);
+}
 
 
 
