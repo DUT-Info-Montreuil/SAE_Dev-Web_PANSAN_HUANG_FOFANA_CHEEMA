@@ -181,24 +181,31 @@ class RessourceRepository extends BDD {
     $filtreChaineSQl = '';
     $marqueurs = [];
 
+    if ($query === '') {
+        return [
+            'filtre_chaine' => '',
+            'marqueurs' => [],
+        ];
+    }
+
     switch ($filtre) {
         case 'titre':
           $filtreChaineSQl .= 'titre REGEXP :titre';
-          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['titre'] = '\\b' . preg_quote(strtolower($query), '/');
           break;
         case 'description':
           $filtreChaineSQl .= 'description REGEXP :description';
-          $marqueurs['description'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['description'] = '\\b' . preg_quote(strtolower($query), '/');
           break;
         case 'contenu':
           $filtreChaineSQl .= 'contenu REGEXP :contenu';
-          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['contenu'] = '\\b' . preg_quote(strtolower($query), '/');
           break;
         case 'tous':
           $filtreChaineSQl .= 'titre REGEXP :titre OR description REGEXP :description OR contenu REGEXP :contenu';
-          $marqueurs['titre'] = '[[:<:]]' . preg_quote($query, '/');
-          $marqueurs['description'] = '[[:<:]]' .  preg_quote($query, '/');
-          $marqueurs['contenu'] = '[[:<:]]' . preg_quote($query, '/');
+          $marqueurs['titre'] = '\\b' . preg_quote(strtolower($query), '/');
+          $marqueurs['description'] = '\\b' .  preg_quote(strtolower($query), '/');
+          $marqueurs['contenu'] = '\\b' . preg_quote(strtolower($query), '/');
           break;
     }
 
@@ -209,7 +216,7 @@ class RessourceRepository extends BDD {
 
     }
 
-    public function rechercher(string $query, string $filtre = 'tous') : array {
+    public function rechercher(string $query, string $filtre) : array {
 
     $sql = 'SELECT r.id_ressource, r.titre, r.description, r.contenu,r.date_creation, u.id_utilisateur, u.nom, u.prenom
     FROM ressource r INNER JOIN utilisateur2 u USING(id_utilisateur) WHERE r.date_suppression IS NULL AND ';

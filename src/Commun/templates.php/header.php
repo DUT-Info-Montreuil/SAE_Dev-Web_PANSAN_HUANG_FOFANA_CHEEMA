@@ -18,7 +18,7 @@
             <input type="hidden" name="module" value="ressource">
             <input type="hidden" name="route" value="rechercher">
             <div class="search-bar-ressources">
-                <input class="search-bar-input" type="search" name="titre" id="titre" placeholder="Recherchez une ressource...">
+                <input class="search-bar-input" type="search" name="query" id="query" placeholder="Recherchez une ressource...">
                 <button type="submit">
                     <i class="fa-solid fa-magnifying-glass"></i>
                 </button>

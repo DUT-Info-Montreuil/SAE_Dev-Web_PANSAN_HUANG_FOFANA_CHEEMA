@@ -355,6 +355,160 @@ header {
     font-family: 'JetBrains Mono';
 }
 
+.form-search-advanced {
+    padding: 1rem;
+    border-radius: 30px;
+    background-color: #F5F8FB;
+    margin-bottom: 40px;
+    box-shadow:  0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-search-advanced .search-advanced-bar {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: .7rem;
+    border: 2.5px solid #dbe3f0;
+    border-radius: 5px;
+    background-color: white;
+    transition: border-color .3s;
+}
+
+.form-search-advanced .search-advanced-bar:has(input:focus) {
+    border-color: green;
+}
+
+
+.form-search-advanced .search-advanced-bar i {
+    font-size: 1.2em;
+    order: 1;
+    transition: transform .5s;
+}
+
+.form-search-advanced .search-advanced-bar input {
+    order: 2;
+    font-size: 1.1em;
+    width: 70%;
+}
+
+.form-search-advanced .search-advanced-bar input:focus + i {
+    transform: rotate(90deg);
+    color: #107510;
+}
+
+.form-search-advanced .search-advanced-bar button {
+    order: 3;
+}
+
+.search-advanced-bar .btn-search-advanced {
+    background-color: #107510;
+    color: white;
+}
+
+.btn-additional-info {
+    display: inline-block;
+    margin-top: 40px;
+    text-align: right;
+    background-color: #67AF51;
+    color: white;
+    padding: 0.8em 1em;
+    border-radius: 5px;
+    transition: opacity .2s;
+}
+
+.search-additional-info {
+    margin-top: 40px;
+}
+
+.search-additional-info fieldset {
+    border: 0;
+    outline: 0;
+}
+
+.search-choices-container legend {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.wrap-radio {
+    margin-bottom: 20px;
+}
+
+.wrap-additional-search-submit {
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.wrap-additional-search-submit .additional-close-btn {
+    display: block;
+    border-radius: 5px;
+    font-size: 1em;
+    padding: 1.1rem;
+    color: #1e64af;
+    cursor: pointer;
+}
+
+.wrap-additional-search-submit .additional-search {
+    font-size: 0.9em;
+    display: block;
+    cursor: pointer;
+    color: white;
+    padding: 1.1rem;
+    border-radius: 5px;
+    width: 12%;
+    transition: background-color .3s;
+    background-color: #107510;
+    color: white;
+}
+
+.wrap-additional-search-submit .additional-search i {
+    margin-right: 20px;
+}
+
+.wrapper-search-additional{
+    max-height: 0px;
+    overflow: hidden;
+    transition: max-height .5s ease;
+}
+
+.add-active {
+    max-height: 1000px;
+}
+
+.is-hidden {
+    visibility: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+.wrapper-no-results {
+    width: 50%;
+    text-align: center;
+    background-color: #F5F8FB;
+    margin: 0 auto;
+    padding: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 5px;
+}
+
+.wrapper-no-results i {
+    font-size: 9em;
+    color: #cb2222;
+    margin-bottom: 20px;
+}
+
+.wrapper-no-results h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+.wrapper-no-results p {
+    margin-bottom: 20px;
+}
+
 /* Les boutons et lien des ressource*/
 .ressource-card-options {
     display: flex;
@@ -506,10 +660,15 @@ header {
     border: 2.5px solid rgba(0, 0, 0, 0.4);
 }
 
+.form-search-detailled {
+    padding: 2rem;
+}
+
 /* Formulaire inscription erreur pour les champs */
 .erreur {
     color: red;
 }
+
 
 .btn-create-ressource {
     width: fit-content;

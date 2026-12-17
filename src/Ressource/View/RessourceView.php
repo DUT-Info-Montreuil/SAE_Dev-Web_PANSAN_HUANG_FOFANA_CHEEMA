@@ -149,34 +149,69 @@ if ($idUtilisateurConnecte !== false && $idUtilisateurConnecte === $ressource->g
 
         echo '
         <div class="container-ressources">
-        <h1 class="home-title-welcome" >Page d\'accueil</h1><ul class="wrapper-result-list">
+        <h1 class="home-title-welcome" >Page d\'accueil</h1>
         ';
 
         if (empty($ressources)) {
             echo '
-            <h2 class="no-results-found-header">C\'est ballot...</h2>
-            <p class="no-results-found-para">Aucun résultat trouvé pour "' . e($query) . '"</p>
-            <p>Essayez avec un autre terme.</p>
+            <div class="wrapper-no-results">
+                <i class="fa-solid fa-magnifying-glass-minus"></i>
+                <h2 class="no-results-found-header">C\'est ballot...</h2>
+                <p class="no-results-found-para">Aucun résultat trouvé pour "' . e($query) . '"</p>
+                <p>Essayez avec un autre terme.</p>
+            </div>
             ';
         }
 
         else {
-        echo '
-        <form action="index.php" method="get">
-            <input type="hidden" name="module" value="ressource">
-            <input type="hidden" name="route" value="rechercher">
-            <div class="search-bar-ressources">
-                <input type="text" name="query" id="query" placeholder="Recherchez une ressource...">
-                <select name="filtre" id="filtre">
-                    <option value="tous">Mots-clés</option>
-                    <option value="titre">Titre uniquement</option>
-                    <option value="description">Description uniquement</option>
-                    <option value="contenu">Contenu uniquement</option>
-                </select>
-                <button type="submit">Rechercher</button>
-            </div>
-        </form>
-        ';
+            echo '
+            <ul class="wrapper-result-list">
+            <div class="form-search-advanced">
+                <form class="form-search-detailled" action="index.php" method="get">
+                    <input type="hidden" name="module" value="ressource">
+                    <input type="hidden" name="route" value="rechercher">
+
+                    <div class="search-advanced-bar">
+                        <input type="text" name="query" id="query" placeholder="Recherchez une ressource...">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <button class="btn btn-search-advanced" type="submit">Rechercher</button>
+                    </div>
+
+                    <a href="#" class="btn-additional-info">
+                        <i class="fa-solid fa-plus"></i>
+                        Plus d\'options de recherche
+                    </a>
+                    
+                    <div class="wrapper-search-additional">
+                        <div class="search-additional-info">
+                            <fieldset class="search-choices-container">
+                                <legend>Effectuer des recherches pour</legend>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="titre" value="titre" checked="">
+                                    <label for="titre">Titre uniquement</label>
+                                </div>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="description" value="description">
+                                    <label for="description">Description uniquement</label>
+                                </div>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="contenu" value="contenu">
+                                    <label for="contenu">Contenu du code uniquement</label>
+                                </div>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="tous" value="tous">
+                                    <label for="tous">Titre, description et contenu de code</label>
+                                </div>
+                            </fieldset>
+                        </div>
+
+                        <div class="wrap-additional-search-submit">
+                            <button class="additional-close-btn" type="button">Annuler</button>
+                            <button class="additional-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Rechercher</button>
+                        </div>
+                    </div>
+                </form>
+            </div>';
             foreach ($ressources as $ressource) {
                 echo '<li class="ressource-card">
                     <div class="ressource-card-header">
