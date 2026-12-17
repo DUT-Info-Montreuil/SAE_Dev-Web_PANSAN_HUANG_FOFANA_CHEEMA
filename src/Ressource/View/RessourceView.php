@@ -6,9 +6,20 @@ require_once __DIR__ . '/../../Commun/Csrf.php';
 
 class RessourceView extends Vue {
 
-    public function afficherListe(array $ressources) {
+    public function afficherListe(array $ressources, bool $espacePersonnel = false, string $titre = 'Liste des ressources', array $favoris = []) {
         $this->debutePage();
-        echo '<div class="container-ressources"><h1 class="home-title-welcome">Liste des ressources</h1><ul>';
+        $idUtilisateurConnecte = filter_var($_SESSION['id_utilisateur'] ?? null, FILTER_VALIDATE_INT);
+
+        echo '<div class="container-ressources">';
+        if ($espacePersonnel) {
+            if (($_GET['route'] ?? '') === 'corbeille') {
+        echo '<a class="btn btn-create-ressource" href="index.php?module=ressource&amp;route=mes_ressources">Accéder aux ressources</a>';
+    } else {
+        echo '<a class="btn btn-create-ressource" href="index.php?module=ressource&amp;route=formulaire_ajout">Créer une ressource</a>';
+        echo '<a class="btn btn-create-ressource btn-corbeille" href="index.php?module=ressource&amp;route=corbeille">Accéder à la corbeille</a>';
+    }
+        }
+        echo '<h1 class="home-title-welcome">' . e($titre) . '</h1><ul>';
         foreach ($ressources as $ressource) {
             echo '<li class="ressource-card">
                     <div class="ressource-card-header">
@@ -18,12 +29,57 @@ class RessourceView extends Vue {
                         <p class="ressource-card-author-name">Auteur : ' . e($ressource->getNomUtilisateur()) . ', a ' . e($ressource->getDateCreation()->format('H:i:s d/m/Y')) . ' </p>
                     </div>
                     <p class="ressource-card-description">' . e($ressource->getDescription()) . '</p>
-                    <pre class="ressource-card-code"><code class="result-ressource-code">' . e($ressource->getContenu()) . '</code></pre>
+                    <details class="ressource-card-details">
+    <summary>Afficher le code</summary>
+    <pre class="ressource-card-code"><code class="result-ressource-code">' . e($ressource->getContenu()) . '</code></pre>
+</details>
                  
                     <div class="ressource-card-options">
                         <button class="btn btn-copy" type="button">Copier</button>
-                            <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() .'">Télécharger
-   				</a>
+                        <a class="btn btn-download" href="index.php?module=ressource&amp;route=telecharger&amp;id=' . (int) $ressource->getId() . '">Télécharger</a>';
+if ($idUtilisateurConnecte !== false) {
+    $estFavori = in_array((int) $ressource->getId(), $favoris, true);
+    $action = $estFavori ? 'retirer' : 'ajouter';
+    $icone = $estFavori ? 'fa-solid fa-star' : 'fa-regular fa-star';
+    $infobulle = $estFavori ? 'Retirer des favoris' : 'Ajouter aux favoris';
+
+    echo '<form method="post" action="index.php?module=ressource&amp;route=favori">';
+    echo '<input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">';
+    echo '<input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">';
+    echo '<input type="hidden" name="retour" value="' . e($_SERVER['QUERY_STRING'] ?? 'module=ressource') . '">';
+    echo '<button class="btn btn-favori" type="submit" name="action" value="' . $action . '" title="' . $infobulle . '" aria-label="' . $infobulle . '"><i class="' . $icone . '"></i></button>';
+    echo '</form>';
+}
+if ($idUtilisateurConnecte !== false && $idUtilisateurConnecte === $ressource->getIdUtilisateur()) {
+
+    if ($ressource->getDateSuppression() === null) {
+        // Ressource active : suppression temporaire
+        echo '
+            <form action="index.php?module=ressource&amp;route=supprimer" method="post"
+                  onsubmit="return confirm(\'Voulez-vous vraiment déplacer cette ressource dans la corbeille ?\');">
+                <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+                <input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
+                <button class="btn btn-delete" type="submit">Supprimer</button>
+            </form>';
+    } else {
+        // Ressource dans la corbeille : restauration ou suppression définitive
+        echo '
+            <form action="index.php?module=ressource&amp;route=restaurer" method="post">
+ 		<input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+    		<input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
+    		<button class="btn btn-restaurer" type="submit">Restaurer</button>
+	      </form>
+
+            <form action="index.php?module=ressource&amp;route=supprimer_definitivement" method="post"
+                  onsubmit="return confirm(\'Voulez-vous vraiment supprimer définitivement cette ressource ?\');">
+                <input type="hidden" name="csrf" value="' . e(Csrf::jeton()) . '">
+                <input type="hidden" name="id_ressource" value="' . (int) $ressource->getId() . '">
+                <button class="btn btn-delete" type="submit">Supprimer définitivement</button>
+            </form>';
+    }
+}
+
+            echo '
                     </div>
                     </li>
                 ';
@@ -32,11 +88,17 @@ class RessourceView extends Vue {
         $this->affichePage('Ressources');
     }
 
-    public function afficherFormulaireAjout(array $langages, bool $succes = false, array $contexte = []) : void {
+    public function afficherFormulaireAjout(array $langages, bool $succes = false, array $dossiers = [], ?int $idDossierChoisi = null) : void {
         $this->debutePage();
 
+        $optionsDossiers = '<option value="">Aucun dossier</option>';
+        foreach ($dossiers as $dossier) {
+            $selected = $dossier->getId() === $idDossierChoisi ? ' selected' : '';
+            $optionsDossiers .= '<option value="' . (int) $dossier->getId() . '"' . $selected . '>' . e($dossier->getNom()) . '</option>';
+        }
+
         if ($succes) {
-            echo '<p>Ressource enregistrée.</p>';
+            echo '<p class="message-succes">Ressource enregistrée.</p>';
         }
 
         if (count($langages) === 0) {
@@ -62,6 +124,9 @@ class RessourceView extends Vue {
             echo '
             </select>
             
+            <label for="id_dossier">Dossier</label>
+            <select name="id_dossier" id="id_dossier">' . $optionsDossiers . '</select>
+            
             <div class="form-column">
               <label for="description">Description</label>
               <textarea name="description" id="description" rows="4" required></textarea>
@@ -76,12 +141,12 @@ class RessourceView extends Vue {
             </form>';
         }
 
-        $this->affichePage('Créer une ressource', $contexte);
+        $this->affichePage('Créer une ressource');
     }
 
     public function afficherRecherche(array $ressources, string $query) {
         $this->debutePage();
-        
+
         echo '
         <div class="container-ressources">
         <h1 class="home-title-welcome" >Page d\'accueil</h1><ul class="wrapper-result-list">
@@ -130,11 +195,11 @@ class RessourceView extends Vue {
                     </li>
                 ';
         }
-        
+
         echo '</ul></div>';
     }
 
         $this->affichePage('Liste de ressources');
     }
 }
-      
+
