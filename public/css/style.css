@@ -330,6 +330,23 @@ header {
     margin-right: 20px;
 }
 
+.wrapper-search-additional{
+    max-height: 0px;
+    overflow: hidden;
+    transition: max-height .5s ease;
+}
+
+.add-active {
+    max-height: 1000px;
+}
+
+.is-hidden {
+    visibility: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+
 .wrapper-no-results {
     width: 50%;
     text-align: center;

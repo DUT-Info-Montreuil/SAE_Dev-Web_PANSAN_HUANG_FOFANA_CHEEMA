@@ -125,36 +125,38 @@ class RessourceView extends Vue {
                         <button class="btn btn-search-advanced" type="submit">Rechercher</button>
                     </div>
 
-                    <a href="" class="btn-additional-info">
+                    <a href="#" class="btn-additional-info">
                         <i class="fa-solid fa-plus"></i>
                         Plus d\'options de recherche
                     </a>
                     
-                    <div class="search-additional-info">
-                        <fieldset class="search-choices-container">
-                            <legend>Effectuer des recherches pour</legend>
-                            <div class="wrap-radio">
-                                <input type="radio" name="filtre" id="titre" value="titre" checked="">
-                                <label for="titre">Titre uniquement</label>
-                            </div>
-                            <div class="wrap-radio">
-                                <input type="radio" name="filtre" id="description" value="description">
-                                <label for="description">Description uniquement</label>
-                            </div>
-                            <div class="wrap-radio">
-                                <input type="radio" name="filtre" id="contenu" value="contenu">
-                                <label for="contenu">Contenu du code uniquement</label>
-                            </div>
-                            <div class="wrap-radio">
-                                <input type="radio" name="filtre" id="tous" value="tous">
-                                <label for="tous">Titre, description et contenu de code</label>
-                            </div>
-                        </fieldset>
-                    </div>
+                    <div class="wrapper-search-additional">
+                        <div class="search-additional-info">
+                            <fieldset class="search-choices-container">
+                                <legend>Effectuer des recherches pour</legend>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="titre" value="titre" checked="">
+                                    <label for="titre">Titre uniquement</label>
+                                </div>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="description" value="description">
+                                    <label for="description">Description uniquement</label>
+                                </div>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="contenu" value="contenu">
+                                    <label for="contenu">Contenu du code uniquement</label>
+                                </div>
+                                <div class="wrap-radio">
+                                    <input type="radio" name="filtre" id="tous" value="tous">
+                                    <label for="tous">Titre, description et contenu de code</label>
+                                </div>
+                            </fieldset>
+                        </div>
 
-                    <div class="wrap-additional-search-submit">
-                        <button class="additional-close-btn" type="button">Annuler</button>
-                        <button class="additional-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Rechercher</button>
+                        <div class="wrap-additional-search-submit">
+                            <button class="additional-close-btn" type="button">Annuler</button>
+                            <button class="additional-search" type="submit"><i class="fa-solid fa-magnifying-glass"></i>Rechercher</button>
+                        </div>
                     </div>
                 </form>
             </div>';
