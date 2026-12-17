@@ -24,7 +24,6 @@ class UtilisateurController {
 		    'connecte' => $connecte,
 		    'nom' => $nom,
 		];
-		
 		$this->utilisateurView->afficherFormulaireConnexion($contexte);
         }
 
@@ -263,7 +262,7 @@ class UtilisateurController {
 
 		$mail->addAddress($email);
 
-		$lien = 'http://localhost/~cheema/sae2/SAE_Dev-Web_PANSAN_HUANG_FOFANA_CHEEMA/public/index.php?module=utilisateur&route=formulaire_reinitialisation&token='
+		$lien = 'http://localhost/~mcheema/SAE_Dev-Web_PANSAN_HUANG_FOFANA_CHEEMA/public/index.php?module=utilisateur&route=formulaire_reinitialisation&token='
 	    . urlencode($token);
 
 		$mail->isHTML(true);
