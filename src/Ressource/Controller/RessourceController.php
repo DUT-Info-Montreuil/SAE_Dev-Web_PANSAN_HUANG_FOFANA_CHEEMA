@@ -160,14 +160,14 @@ class RessourceController {
         }
 
         $query = filter_input(INPUT_GET, 'query');
-        if ($query === null || !$query) {
+        if ($query === null || $query === false) {
             http_response_code(400);
             die('Erreur : aucune requête effectuée.');
         }
 
         $filtre = $_GET['filtre'] ?? 'tous';
 
-        $ressource = $this->ressourceRepository->rechercher($query);
+        $ressource = $this->ressourceRepository->rechercher($query, $filtre);
 
         $this->ressourceView->afficherRecherche($ressource, $query);
     }
