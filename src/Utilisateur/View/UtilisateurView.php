@@ -11,7 +11,7 @@ class UtilisateurView extends Vue {
         $erreurs = $contexte['erreurs'] ?? [];
 
         echo '
-        <form class="form-login wrapper-sign-in" action="index.php?module=utilisateur&route=connecter" method="post">
+        <form id="form-connexion" class="form-login wrapper-sign-in" action="index.php?module=utilisateur&route=connecter" method="post">
             <h1>Connexion</h1>
 
             <input type="hidden" name="csrf" value="'.e(Csrf::jeton()).'">
@@ -26,6 +26,7 @@ class UtilisateurView extends Vue {
                 <input placeholder="********" type="password" name="mdp" id="mdp">
                 '.(!empty($erreurs['connexion']) ? '<p class="erreur">'.e($erreurs['connexion']).'</p>' : '').'
             </div>
+            <p id="erreur-connexion"></p>
 
             <button class="btn form-sign-btn" type="submit">Se connecter</button>
 
