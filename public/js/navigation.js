@@ -11,6 +11,7 @@ additionalContentBtnOpen.addEventListener('click', () => {
 additionalContentBtnClose.addEventListener('click', () => {
 	additionalContentBtnOpen.style.display = 'inline-block';
 	additionalContentDiv.classList.remove('add-active');
+})
 
 const hamburgerMobileNavBtn = document.querySelector('header .hamburger-btn');
 const windowPanelHamburger = document.querySelector('header .navigation-mobile');
