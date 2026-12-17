@@ -22,7 +22,9 @@ class Ressource {
         $ressource->contenu = $ligne['contenu'];
         $ressource->utilisateur = Utilisateur::fromLigneRessource($ligne);
         $ressource->dateCreation = new DateTimeImmutable($ligne['date_creation']);
-	$ressource->dateSuppression = $ligne['date_suppression'] !== null ? new DateTimeImmutable($ligne['date_suppression']) : null;
+	$ressource->dateSuppression = !empty($ligne['date_suppression']) 
+    ? new DateTimeImmutable($ligne['date_suppression']) 
+    : null;
         return $ressource;
     }
 
