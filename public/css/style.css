@@ -7,7 +7,7 @@
 
 body {
     font-family: 'Inter';
-    font-size: 1.05rem;
+    font-size: 1.06rem;
     background-color: #DCEAF9;
 }
 
@@ -75,6 +75,31 @@ header {
     gap: 30px;
 }
 
+.nav-header-contact a {
+    font-size: 1.2rem;
+    transition: opacity 1s;
+}
+
+.nav-header-contact a:hover {
+    opacity: .7;
+}
+
+/*
+.nav-header-contact a::after {
+    content: '';
+    display: block;
+    height: 2px;
+    width: 0%;
+    background-color: #1e64af;
+    transition: width .5s;
+}
+
+.nav-header-contact a:hover::after {
+    width: 100%;
+}
+*/
+
+
 .nav-header-connexion {
     display: flex;
     align-items: center;
@@ -128,6 +153,115 @@ header {
     max-width: 600px;
 }
 
+.hamburger-btn {
+    font-size: 2.3rem;
+    display: none;
+    cursor: pointer;
+}
+
+.navigation-mobile {
+    width: 0px;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    height: 100%;
+    background-color: #BFDBFE;
+    transition: width .5s;
+    border-radius: 5px;
+}
+
+.navigation-mobile .mobile-window-section {
+    display: flex;
+    justify-content: space-between;
+    padding: 2rem 2rem;
+    border-bottom: 1px solid #60A5FA;
+    transition: all .4s;
+    white-space: nowrap;
+}
+
+.navigation-mobile .close-section {
+    background-color: #3c6eab;
+}
+
+.navigation-mobile .close-section .close-mobile-window i {
+    cursor: pointer;
+    transition: transform 1s;
+}
+
+.navigation-mobile .close-section .close-mobile-window i:hover {
+    transform: rotate(180deg);
+}
+
+
+.navigation-mobile .mobile-window-section:not(.close-section):not(.mobile-user-section:has(details[open])):hover {
+    background-color: #5197ee;
+    border-bottom: 1px solid #5197ee;
+}
+
+
+.navigation-mobile i {
+    font-size: 1.3rem;
+}
+
+.navigation-mobile ul {
+    display: flex;
+    flex-direction: column;
+}
+
+.navigation-mobile span, 
+.navigation-mobile i,
+.navigation-mobile button,
+.navigation-mobile summary {
+    font-weight: bold;
+    color: #24292D;
+}
+
+.navigation-mobile button {
+    font-size: inherit;
+}
+
+
+.mobile-user-section details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.mobile-user-section details[open] {
+    gap: 30px;
+}
+
+.mobile-user-section details[open] > summary {
+    background-color: white;
+}
+
+.mobile-user-section summary {
+    cursor: pointer;
+}
+
+.mobile-user-section summary{
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    list-style: none;
+}
+
+.mobile-user-section ul a {
+    padding: 2rem;
+    transition: background-color .4s;
+}
+
+.mobile-user-section ul a:hover {
+    background-color: #5197ee;
+}
+
+.mobile-user-sub-section {
+    display: flex;
+    justify-content: space-between;
+}
+
 .search-bar-ressources {
     position: relative;
     border-radius: 30px;
@@ -171,6 +305,8 @@ header {
     background-color: rgb(24, 22, 22);
 }
 
+
+
 /* Ressources */
 .container-ressources {
     width: 90%;
@@ -184,10 +320,11 @@ header {
 }
 
 .container-ressources .ressource-card {
+    max-width: 1100px;
     padding: 1rem 2rem;
     border-radius: 30px;
     background-color: #F5F8FB;
-    margin-bottom: 40px;
+    margin: 0 auto 40px;
     box-shadow:  0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
@@ -199,7 +336,7 @@ header {
 }
 
 .ressource-card-author-name {
-    color: #cadaeb;
+    color: #3481d6;
 }
 
 .ressource-card-author-name,
@@ -395,7 +532,7 @@ header {
     background-color: transparent;
 }
 
-/* Le bouton supprimer reprend .btn (arrondi 30px, texte blanc) en rouge */
+
 .ressource-card-options .btn-delete {
     background-color: #c32525;
     color: white;
@@ -532,3 +669,186 @@ header {
     color: red;
 }
 
+
+.btn-create-ressource {
+    width: fit-content;
+    margin: 20px auto 0;
+    background-color: #107510;
+    color: white;
+}
+
+.message-succes {
+    color: #107510;
+    text-align: center;
+    margin: 20px 0;
+}
+
+
+/* Le summary et details de mon espace dans le header */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown summary {
+    list-style: none;
+    cursor: pointer;
+    padding: .8rem 1rem;
+    background-color: #263B50;
+    color: white;
+    font-size: 1.05rem;
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown details[open] summary {
+    background-color: #3B82F6;
+    color: white;
+}
+
+.dropdown summary:hover {
+    background-color: #4F91F7;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 15px;
+    text-decoration: none;
+    color: black;
+}
+
+.dropdown-menu a:hover {
+    background-color: #f0f0f0;
+}
+
+/* Summary details du contenu des ressources */
+/* Conteneur du code */
+.ressource-card-details {
+    width: 100%;
+    margin: 15px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #334155;
+}
+
+/* Bouton Afficher le code */
+.ressource-card-details summary {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    background-color: #263B50;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    transition: background-color 0.2s ease;
+}
+
+/* Enlever le triangle par défaut */
+.ressource-card-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Ajouter notre propre flèche */
+.ressource-card-details summary::before {
+    content: "▶";
+    font-size: 11px;
+    margin-right: 10px;
+    transition: transform 0.2s ease;
+}
+
+/* Tourner la flèche quand le code est ouvert */
+.ressource-card-details[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* Effet au survol */
+.ressource-card-details summary:hover {
+    background-color: #3B82F6;
+}
+
+/* Bloc contenant le code */
+.ressource-card-code {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 18px;
+    background-color: #334155;
+    color: #F1F5F9;
+    border-radius: 0;
+    overflow-x: auto;
+    white-space: pre;
+}
+
+/* Texte du code */
+.ressource-card-code code {
+    display: block;
+    color: inherit;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Quand le bloc est ouvert */
+.ressource-card-details[open] {
+    border-radius: 10px;
+}
+
+/* Petite séparation entre le titre et le code */
+.ressource-card-details[open] summary {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.btn-corbeille {
+    background-color: #c32525;
+    color: white;
+    border: 1px solid #dc3545;
+}
+
+.btn-corbeille:hover {
+    background-color: #b02a37;
+    border-color: #b02a37;
+}
+
+
+/* Bouton restaurer */
+
+.ressource-card-options form .btn-restaurer {
+    background-color: #107510;
+    color: white;
+    transition: opacity .2s;
+}
+
+.ressource-card-options form .btn-restaurer:hover {
+    opacity: .7;
+}
+
+
+@media screen and (max-width: 1600px) {
+    .nav-header-main .nav-header-contact,
+    .header-search,
+    .nav-header-connexion {
+        display: none;
+    }
+
+    .hamburger-btn {
+        display: block;
+    }
+}

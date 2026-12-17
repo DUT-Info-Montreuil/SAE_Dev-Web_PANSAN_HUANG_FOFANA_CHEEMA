@@ -8,7 +8,8 @@ class Ressource {
     private ?string $description;
     private string $contenu;
     private Utilisateur $utilisateur;
-    private DateTimeImmutable $dateCreation; 
+    private DateTimeImmutable $dateCreation;
+    private ?DateTimeImmutable $dateSuppression = null;
 
     public function __construct(?int $id = NULL) {
         $this->id = $id;
@@ -21,7 +22,9 @@ class Ressource {
         $ressource->contenu = $ligne['contenu'];
         $ressource->utilisateur = Utilisateur::fromLigneRessource($ligne);
         $ressource->dateCreation = new DateTimeImmutable($ligne['date_creation']);
-
+	$ressource->dateSuppression = !empty($ligne['date_suppression']) 
+    ? new DateTimeImmutable($ligne['date_suppression']) 
+    : null;
         return $ressource;
     }
 
@@ -70,5 +73,9 @@ class Ressource {
     }
     
     public function getDateCreation() : DateTimeImmutable { return $this->dateCreation; }
+    
+    public function getDateSuppression(): ?DateTimeImmutable {
+        return $this->dateSuppression;
+    }
 
 }

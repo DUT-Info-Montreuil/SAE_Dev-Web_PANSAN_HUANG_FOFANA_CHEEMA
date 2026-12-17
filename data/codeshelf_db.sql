@@ -26,6 +26,21 @@ CREATE TABLE IF NOT EXISTS langage
     CONSTRAINT unique_langage_extension UNIQUE (extension)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS dossier
+(
+    id_dossier INT NOT NULL AUTO_INCREMENT,
+    nom VARCHAR(50) NOT NULL,
+    date_creation DATETIME NOT NULL,
+    date_suppression DATETIME DEFAULT NULL,
+    id_utilisateur INT NOT NULL,
+    id_dossier_parent INT NULL,
+    PRIMARY KEY (id_dossier),
+    CONSTRAINT fk_dossier_utilisateur FOREIGN KEY (id_utilisateur)
+    REFERENCES utilisateur2 (id_utilisateur),
+    CONSTRAINT fk_dossier_parent FOREIGN KEY (id_dossier_parent)
+    REFERENCES dossier (id_dossier) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE IF NOT EXISTS ressource
 (
     id_ressource INT NOT NULL AUTO_INCREMENT,
@@ -33,10 +48,14 @@ CREATE TABLE IF NOT EXISTS ressource
     description TEXT NOT NULL,
     contenu MEDIUMTEXT NOT NULL,
     id_utilisateur INT NOT NULL,
+    id_dossier INT NULL,
     date_creation DATETIME NOT NULL,
+    date_suppression DATETIME DEFAULT NULL,
     PRIMARY KEY (id_ressource),
     CONSTRAINT fk_ressource_utilisateur FOREIGN KEY (id_utilisateur)
-    REFERENCES utilisateur2 (id_utilisateur)
+    REFERENCES utilisateur2 (id_utilisateur),
+    CONSTRAINT fk_ressource_dossier FOREIGN KEY (id_dossier)
+    REFERENCES dossier (id_dossier) ON DELETE SET NULL
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS ressource_langage
@@ -65,6 +84,27 @@ CREATE TABLE IF NOT EXISTS partager_ressource
     CONSTRAINT partage_ressource_utilisateur FOREIGN KEY (id_utilisateur)
     REFERENCES utilisateur2 (id_utilisateur)
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    
+CREATE TABLE IF NOT EXISTS reinitialisation_mot_de_passe (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_utilisateur INT NOT NULL,
+    token_hash CHAR(64) NOT NULL UNIQUE,
+    date_expiration DATETIME NOT NULL,
+    CONSTRAINT reinitialisation_mot_de_passe_utilisateur FOREIGN KEY (id_utilisateur)
+    REFERENCES utilisateur2(id_utilisateur)
+);  
+
+CREATE TABLE IF NOT EXISTS favori
+(
+    id_utilisateur INT NOT NULL,
+    id_ressource INT NOT NULL,
+    PRIMARY KEY (id_utilisateur, id_ressource),
+    CONSTRAINT fk_favori_utilisateur FOREIGN KEY (id_utilisateur)
+    REFERENCES utilisateur2 (id_utilisateur) ON DELETE CASCADE,
+    CONSTRAINT fk_favori_ressource FOREIGN KEY (id_ressource)
+    REFERENCES ressource (id_ressource) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+    
 
 INSERT INTO langage (libelle,extension) VALUES ('PHP','php'), ('JavaScript','js'), ('Java','java'), ('Python','py'), ('SQL','sql'), ('HTML','html'), ('CSS','css'), ('C','c');
 
