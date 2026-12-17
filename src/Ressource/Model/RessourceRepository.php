@@ -122,15 +122,15 @@ class RessourceRepository extends BDD {
     switch ($filtre) {
         case 'titre':
           $filtreChaineSQl .= 'WHERE titre REGEXP :titre';
-          $marqueurs['titre'] = '[[:<:]]' . preg_quote(strtolower($query), '/');
+          $marqueurs['titre'] = '\\b' . preg_quote(strtolower($query), '/');
           break;
         case 'description':
           $filtreChaineSQl .= 'WHERE description REGEXP :description';
-          $marqueurs['description'] = '[[:<:]]' . preg_quote(strtolower($query), '/');
+          $marqueurs['description'] = '\\b' . preg_quote(strtolower($query), '/');
           break;
         case 'contenu':
           $filtreChaineSQl .= 'WHERE contenu REGEXP :contenu';
-          $marqueurs['contenu'] = '[[:<:]]' . preg_quote(strtolower($query), '/');
+          $marqueurs['contenu'] = '\\b' . preg_quote(strtolower($query), '/');
           break;
         case 'tous':
           $filtreChaineSQl .= 'WHERE titre REGEXP :titre OR description REGEXP :description OR contenu REGEXP :contenu';
