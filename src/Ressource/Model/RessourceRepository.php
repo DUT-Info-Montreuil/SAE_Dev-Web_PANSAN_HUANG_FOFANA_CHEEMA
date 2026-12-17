@@ -73,7 +73,7 @@ class RessourceRepository extends BDD {
     }
 
     public function findFavorisByUtilisateur(int $idUtilisateur) : array {
-        $requete = self::$pdo->prepare('SELECT r.id_ressource, r.titre, r.description, r.contenu,
+        $requete = self::$pdo->prepare('SELECT r.id_ressource, r.titre, r.description, r.contenu, r.date_creation,
                 u.id_utilisateur, u.nom, u.prenom
             FROM favori f
             INNER JOIN ressource r ON r.id_ressource = f.id_ressource
